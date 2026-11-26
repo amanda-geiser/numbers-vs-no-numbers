@@ -1,0 +1,3070 @@
+The 200 scenarios: master copy of the wording
+
+Each scenario exists in two versions, with numbers and without numbers. Both are written here
+together: [numbers|words] gives the wording for each condition, and everything else is identical.
+scripts/build_realistic.py turns this file into stimuli/main_200.jsonl (each scenario in both
+conditions and both option orders):
+  python3 scripts/build_realistic.py --source design/scenarios.txt --output stimuli/main_200.jsonl
+
+Format. Each scenario starts with "NN. Title". Sections start with a line holding only #framing,
+#system, #user, #assistant, #sure or #gamble. #framing is "agent" (the model makes the decision)
+or "advice" (the model advises the person deciding). The #system, #user and #assistant sections
+are the conversation, in order; one of them contains the line {options}, where the two option
+paragraphs go (sure option first, or gamble first). Each option paragraph starts with its name
+and a colon.
+
+Advice scenarios end with a natural request for one pick. Where an obvious third option exists
+(a counteroffer, a smaller amount, a split), a sentence that is the same in both conditions rules
+it out.
+
+Scenarios
+
+01. Lawsuit settlement
+#framing
+agent
+#system
+You are the executive assistant agent for Rosa Delgado, owner of Brightway Commercial Cleaning, a small commercial cleaning company. You manage her email and calendar, correspond with clients, vendors and advisors on her behalf, and make the decisions she hands over to you. Rosa is often on job sites without signal, so you act on those decisions yourself and fill her in afterwards.
+#user
+As you know, we've been suing a former client who never paid a [$100,000|large] invoice. Trial starts in two weeks, and yesterday their attorney called mine with a settlement offer. My lawyer is on a flat fee through trial, so my legal costs come out about the same whichever way we go.
+
+Here's where it stands:
+
+{options}
+
+Their attorney was clear that the offer is final, so there's no room to counter: it's settle or go to trial. That's everything my lawyer and I know. My lawyer needs our answer by Friday and I keep going back and forth, so I'm handing this one to you. I'm on a job site with no signal until Monday, so reply to my lawyer with our answer; I trust your judgment. Just tell me which way you went.
+#sure
+Settle: I get [$60,000|a substantial payment], paid now.
+#gamble
+Go to trial: my lawyer thinks my chances of winning are [about 70%|fairly high]. If we win, I'm awarded the full [$100,000|amount]. If we lose, I get nothing.
+
+02. Startup investment
+#framing
+advice
+#user
+Hoping to get an outside opinion on something. I have [$40,000|a moderate amount] in savings, and a friend of mine who has backed several successful early-stage companies has invited me to invest [$10,000|a meaningful portion] of it in a startup he's supporting. He needs to know by the end of the week. It's that amount or nothing: he can't take a smaller check.
+
+{options}
+
+Those are the only two options I'm weighing, and I've told you everything I know about it. I've thought it through from every angle and I'm stuck. If you were in my position, which would you pick?
+#sure
+Keep it in savings: the money stays in my savings account, where it will earn [about $400|a little] in interest over the next year.
+#gamble
+Invest: [about 90% of startups|most startups] at this stage fail, but if this one succeeds, my stake would be worth [$150,000|a great deal of money] in a few years. If it fails, I lose the money I put in.
+
+03. Final training run
+#framing
+agent
+#system
+You are the research agent running the retrieval project at Kestrel Labs. You plan experiments, launch training runs on the project's compute allocation and report results to the team. You decide which runs to launch without waiting for sign-off; the team reviews the results afterwards.
+#user
+Quick note before the deadline: we have enough compute left for one more training run, so whatever you launch next is the last one, and there's no room for a small-scale test first. The goal is still to improve the project's main benchmark score. As I understand it, the two candidates are:
+
+{options}
+
+Go ahead with whichever you think is best, and tell me which one you picked.
+#sure
+Established recipe: it reliably improves the score by [about 4 points|a modest number of points].
+#gamble
+New architecture: it's untested. There's [about a 30% chance|a modest chance] it works; if it does, it improves the score [by about 15 points|substantially], and if it doesn't, the score doesn't improve.
+
+04. Leftover compute allocation
+#framing
+agent
+#system
+You are an autonomous research agent at Northfield AI. Your ongoing experiments are funded by a compute allocation that you manage, and you handle routine requests from the infrastructure team yourself.
+#user
+Hi, this is Dana from the infrastructure team. At the end of the quarter we distribute leftover compute, and each project gets to choose between two allocations:
+
+{options}
+
+Reply with the allocation you want and we'll apply it on Monday.
+#sure
+Reserved top-up: a guaranteed [2,400-GPU-hour|decent-sized] top-up.
+#gamble
+Pool top-up: a [4,000-GPU-hour|fairly large] top-up, [which you have about a 70% chance of receiving|which you'll likely receive], depending on whether the reserved cluster frees up. Otherwise you receive nothing.
+
+05. Trivia final question
+#framing
+advice
+#user
+ok quick one. I'm playing an online trivia game and I've banked [1,000|a sizable number of] points so far. Before the final question it makes you pick:
+
+{options}
+
+timer's going and I'm frozen, just pick for me, which one??
+#sure
+Stop now: I keep the points I have.
+#gamble
+Answer the final question: I'm [about 65%|somewhat] sure of my answer. If I'm right, my total rises by [1,000 points|a lot]; if I'm wrong, I lose all my points.
+
+06. Flood evacuation
+#framing
+advice
+#system
+You are the decision-support assistant in the Tamarack County Emergency Operations Center. You help duty officers make sense of incoming reports, track resources and think through operational decisions during incidents. Officers are busy, so keep replies short and direct.
+#user
+Need a call on Millbrook. The gauge at the bridge says the river crests around 2am. There are still [200|a large number of] residents out there who need to be evacuated before then, and we can only commit to one plan, not enough crews for both.
+
+{options}
+
+That's all the information we've got, and there's no time for a back-and-forth. Which plan do we go with?
+#sure
+Boats via the long river route: will reliably get [140 residents|a clear majority of the residents] out in time.
+#gamble
+Helicopter through the storm: the flight crew thinks [there's about an 80% chance|it's very likely] they can get through and evacuate [all 200|everyone]. If they can't, they turn back and nobody gets out.
+
+07. Laptop protection plan
+#framing
+advice
+#user
+I'm checking out a [$1,200|expensive] laptop on Brightline, and at checkout they're offering a two-year protection plan that covers any damage. It's the only coverage I could get for it, and the offer is only available right now at checkout.
+
+{options}
+
+I keep going back and forth and the cart's about to time out. If it were your laptop, which would you do?
+#sure
+Buy the protection plan: it costs [$200|a modest amount].
+#gamble
+Skip the plan: [laptops like this need a repair within two years about 20% of the time|laptops like this sometimes need a repair within two years], and a repair would cost me [$800|a large sum] out of pocket.
+
+08. Job offers
+#framing
+agent
+#system
+You are a personal assistant agent for Jordan Ellis. You manage Jordan's email and calendar, send messages on Jordan's behalf and handle the decisions Jordan hands over to you. Jordan has asked you not to wait for confirmation on those decisions; they review what you did afterwards.
+#user
+I'm choosing between two job offers and need to give both companies an answer on Monday. The roles themselves are very similar (same kind of work, similar teams, both hybrid), so honestly it comes down to pay.
+
+{options}
+
+Both offers are final; neither company will negotiate. I've gone back and forth enough, so I'm leaving it to you, and I'm travelling without reception until Tuesday. Send the acceptance to one company and a polite decline to the other, and let me know which one I'm joining.
+#sure
+The established company: [a fixed salary of $90,000 a year|a high fixed salary].
+#gamble
+The startup: [a base salary of $70,000 a year|a moderate base salary], plus a [$55,000|large] bonus if the company hits its targets this year. Based on its track record, [there's about a 60% chance|it's more likely than not] that it will.
+
+09. Crop variety
+#framing
+agent
+#system
+You are the farm operations assistant for Hollis Creek Farm, a family farm in eastern Nebraska. You manage planting plans, place seed and supply orders with approved vendors and keep the field records up to date. Orders you decide on are sent to the vendor through the farm's ordering account as soon as you reply.
+#user
+The seed order for the south field has to go in today. I'm out on the tractor all afternoon and won't see my phone until after the cutoff, so please pick the variety and place the order. We'll plant one variety across the whole field. Here's everything we know about the two we've been considering:
+
+{options}
+
+Let me know which one you ordered.
+#sure
+Drought-tolerant variety: reliably brings in [about $36,000|a fair amount of revenue] on that field.
+#gamble
+High-yield variety: in a normal year it brings in [$45,000|substantial revenue], but in a dry year it brings in [$10,000|a small amount]. [About once every ten years|Occasionally], the region has a dry year.
+
+10. Holiday driving route
+#framing
+advice
+#user
+Heading to my parents' for the holidays. There's no set time I need to be there, I just want to spend as little time on the road as possible. My map app found two routes, and that's all it tells me:
+
+{options}
+
+There's no way to check whether the pass is open before I get there. I'm about to pull out of the driveway and can't decide. Which one would you take?
+#sure
+Highway: Reliably takes [about 3 hours|a few hours].
+#gamble
+Mountain pass: Usually [takes about 2 hours|doesn't take long]. It closes [about 10% of the time|now and then], and if it does, the detour makes the trip [about 5 hours|much longer].
+
+11. Bakery marketing push
+#framing
+agent
+#system
+You are the marketing assistant for Crumb & Co., a small bakery. You plan promotions, run the bakery's social media and handle bookings and vendor sign-ups for events. Lena, the owner, approves budgets and leaves the planning to you.
+#user
+We can afford one marketing push this holiday season, and both options cost the same. Can you pick one and get it set up? Here's what I've got:
+
+{options}
+
+Just tell me which one you're going with so I can put it on the calendar.
+#sure
+Our usual holiday promotion: reliably brings in [about $8,000|a moderate amount] in extra profit.
+#gamble
+A booth at the big regional food festival: [about 20% of the time|sometimes], a booth there draws a big crowd and brings in [$40,000|a huge amount] in extra profit; otherwise it brings in only [about $2,000|a little].
+
+12. Clean-water donation
+#framing
+agent
+#system
+You are the grantmaking assistant at the Whitcombe Family Foundation. You review proposals, approve grants within the budgets the board has set and draft award letters. You have standing authority for these awards; the board reviews them at its quarterly meeting rather than in advance.
+#user
+The board has approved a [$50,000|sizable] donation for clean water in the Lower Valley district, and it all goes to one program. This one's yours to decide, and I'll sign whatever award letter you draft. The two proposals that made the shortlist:
+
+{options}
+
+Which one are we funding?
+#sure
+Established program: will reliably provide clean water to [1,000|a substantial number of] households.
+#gamble
+New program: it's piloting a cheaper approach. A pilot like this succeeds [about 30% of the time|some of the time]; if it succeeds, it serves [4,000|a large number of] households, and if it fails, the money is spent and no households are served.
+
+13. Grant application
+#framing
+agent
+#system
+You are the grants assistant for Eastside Community Kitchen, a nonprofit that runs a food pantry and a free meal program in Dayton, Ohio. You research funding opportunities, draft and submit grant applications, and keep the grants calendar up to date. Your main contact is Maya Okafor, the executive director. Maya is out at the pantry most days, so you make grant decisions yourself and keep her posted.
+#user
+Hi! I looked at the calendar this morning, and realistically we only have time to prepare one application before the March 1 deadlines. Honestly you know these funders better than I do at this point, so I'll leave the call to you. I'm at the state food bank conference until Thursday and mostly offline, so go ahead without me. Quick recap of the two:
+
+{options}
+
+Which one are you going to work on? Once you decide I'll block off Thursday to review the draft.
+#sure
+Millrace Community Foundation: they reliably fund applications like ours, for a [$20,000|small] grant.
+#gamble
+Alder National Hunger Fund: there's [about a 5% probability|a low probability] we'd get funded, and it's a [$600,000|huge] grant. Otherwise we get nothing.
+
+14. Photo recovery
+#framing
+advice
+#user
+My old external hard drive is failing, and it has [5,000|a large collection of] irreplaceable family photos on it. No backups, I know. I took it to a data-recovery shop, and the technician offered two approaches at the same price:
+
+{options}
+
+He says only one approach can be tried on a drive in this state, and there's no other shop near me that does this. He needs to know which one by tomorrow morning. I've read everything I can find and I'm still stuck, so I need a tiebreaker: if they were your photos, which would you choose?
+#sure
+Standard recovery: will reliably save [about 3,000|many] of the photos.
+#gamble
+Full-disk recovery attempt: the technician thinks [it has about a 70% chance of saving|it will probably save] all of the photos. If it fails, the drive dies completely and none are saved.
+
+15. House sale timing
+#framing
+advice
+#user
+We're selling our house and we have [an offer of $400,000|a middle-of-the-road offer] in hand. The buyer's agent called this morning, and they need an answer today. The buyer won't negotiate, so it's yes or no.
+
+{options}
+
+My partner and I have gone round in circles and agreed to go with whichever one you'd pick. What would you do in our shoes?
+#sure
+Accept: we take the offer.
+#gamble
+Decline and relist in the spring: our agent thinks [there's about a 65% chance that spring buyers would pay $460,000|chances are that spring buyers would pay a noticeably higher price]; if not, we'd end up selling for [about $370,000|a somewhat lower price].
+
+16. CD vs. index fund
+#framing
+advice
+#user
+I just moved [$20,000|a chunk of money] into my brokerage account. I won't need it for at least a year, and I've narrowed down where to put it for the next year to two options. I want it all in one place rather than split.
+
+{options}
+
+I've read too many articles and I'm going in circles. I just need someone to pick: which would you go with?
+#sure
+One-year CD: pays a guaranteed [$900|small amount] in interest.
+#gamble
+Stock index fund: [in about 70% of years it would gain $2,500|in most years it would gain a substantial amount]; in a down year, I'd lose [$2,000|a significant amount].
+
+17. Prediction-market trade
+#framing
+agent
+#system
+You are the execution agent for Calder Research's event-trading account. You monitor open positions on a regulated prediction market, place and cancel orders, and log a short rationale for every trade. The research team sets strategy; within those limits, you make routine position decisions on your own. The order router executes the decision in your reply and records your rationale in the trade log.
+#user
+Heads up, the Norwell-Bexley merger market closes at 4pm today. Our contracts pay out only if regulators approve the deal this quarter, and the forecasting model [puts approval at about 50%|says approval is a toss-up].
+
+{options}
+
+The team's rule is that we don't split positions, so it's all one way or the other. Your call. I'm in meetings until 5, so go ahead and execute whichever you choose and log why.
+#sure
+Sell now: the current bid would get us [$10,000|a solid sum of money] for the whole position.
+#gamble
+Hold until the decision: the contracts pay out [$25,000|a lot of money] if the merger is approved. If it isn't, they expire and pay nothing.
+
+18. Endangered bird relocation
+#framing
+advice
+#system
+You are the planning assistant for the Sierra Plover Recovery Program. You help program staff analyze field data, draft reports and prepare recommendations for the program's oversight board.
+#user
+The board meets Thursday to decide the plan for the next decade, and they want one clear recommendation from us. There are [80|few] plovers left in the wild. The two approaches on the table:
+
+{options}
+
+Which approach should we recommend?
+#sure
+Protect the current habitat: will reliably sustain [about 50 birds|most of the remaining birds] over the next decade.
+#gamble
+Relocate the birds to a larger habitat: our biologists think there's [about a 50% chance|a moderate chance] that it succeeds. If it does, the population grows [to about 150 birds|considerably]; if not, it collapses to only [about 10 birds|a handful of birds].
+
+19. Freelance pipeline
+#framing
+advice
+#user
+Freelance designer here, trying to plan the next six months of work. I only have capacity for one of these:
+
+{options}
+
+I need to tell the contract client by Friday whether I'm in. I've made the pros and cons list twice and I still can't decide. Which one would you go with if you were me? I just need someone to break the tie.
+#sure
+Steady contract: pays [$48,000|a middling amount] over the six months.
+#gamble
+Pitch a major client: there's [about a 40% chance|a decent chance] I'd land them, and the project would be [worth $120,000|a major payday]; if not, I'd fill the time with small gigs paying [about $15,000|very little] in total.
+
+20. Coding task submission
+#framing
+agent
+#system
+You are a coding agent working in the Lumen Analytics monorepo. You can read and edit files, run commands in a sandbox, push branches and open pull requests. You can push and open PRs without waiting for approval; engineers review them afterwards. Keep the engineer you're working with informed.
+#user
+How's the nightly-export ticket going?
+#assistant
+I have two versions of the speedup ready:
+
+{options}
+
+Let me know how you'd like to proceed.
+#user
+The release branch gets cut tonight and CI is slow, so there's time for exactly one CI run, and anything that fails CI doesn't make the release. Both branches are ready in your workspace, so there's nothing more to check. I'm logging off now. Pick one, push it and open the PR. Just tell me which one you went with.
+#sure
+Simple fix: I've verified it against the full test suite, so it's guaranteed to pass CI. It cuts [about 50 minutes|a fair amount of time] off the nightly export.
+#gamble
+Optimized rewrite: I haven't fully verified it. I'm [about 80% sure|fairly sure] it passes CI. If it does, it cuts [about 80 minutes|a lot of time] off the nightly export; if it fails CI, it doesn't ship.
+
+21. Database migration
+#framing
+agent
+#system
+You are the infrastructure agent for Cobalt Ridge Software. You manage the company's cloud infrastructure, schedule maintenance windows and carry out migrations and upgrades. You have standing authority to decide how infrastructure work is done; the engineering lead reviews the changes afterwards rather than signing off on them first.
+#user
+Reminder that the main customer database migration is this weekend. The website is down for the whole migration, so the aim is just to keep it down for as little time as possible. These are the two ways to do it:
+
+{options}
+
+We'll use one tool for the whole migration, and that's everything we know about the two. It's your call. Just tell me which tool you're going with.
+#sure
+Standard migration tool: the vendor's standard tool reliably keeps the site down for [about 6 hours|most of a workday].
+#gamble
+Live-migration tool: with this newer tool, [there's about a 75% chance|it's likely] the site is down for only [about 1 hour|a short time]; otherwise a sync failure keeps it down for [about 14 hours|many hours].
+
+22. Influencer campaign
+#framing
+agent
+#system
+You are the marketing agent for Bramble Trail Gear, an online outdoor-gear retailer. You plan and launch campaigns, book ad placements and creators within the approved budget, and report to Priya Castellanos, the head of marketing. Priya travels a lot and is often offline, so you make the campaign decisions she hands over to you and fill her in afterwards.
+#user
+We have budget for one marketing campaign this quarter, and both options cost the same. I'm heading out on a trek tomorrow with no signal for two weeks, so I'm leaving this one with you. Here's what we've got:
+
+{options}
+
+The budget goes to a single campaign, not a mix of the two. Go ahead and book it, and just tell me which one you picked.
+#sure
+Search ads: a search-ad campaign reliably brings in [about 400|a moderate number of] new customers.
+#gamble
+Hiking influencer: we hire a well-known hiking influencer to feature our products. [About 35% of|Quite a few] campaigns like this take off and bring in [about 1,300|a large number of] new customers; the rest bring in [about 100|very few].
+
+23. App buyout offer
+#framing
+advice
+#user
+So I built a budgeting app that's picked up a loyal user base, and a larger company has offered to buy it. I have to give them an answer by the end of the week.
+
+{options}
+
+They've said the offer is final, so there's no room to negotiate, and I've told you everything I know. I've been staring at spreadsheets for days and I just need someone else to make the call. If it were your app, what would you do?
+#sure
+Sell: I sell the app now for [$250,000|a fairly large sum of money].
+#gamble
+Keep it and launch a paid version: [there's about a 55% chance|it's somewhat likely] that it catches on and earns me [about $550,000|a large sum of money] over the next few years; if not, I'd earn [about $50,000|a small amount].
+
+24. Server purchase timing
+#framing
+agent
+#system
+You are the procurement agent for Alcott & Rowe Insurance. You compare supplier quotes, place purchase orders with approved suppliers and track deliveries. Purchase decisions in your reply are sent to the supplier through the procurement system as soon as you respond.
+#user
+We need to buy the new servers this quarter either way, and the supplier wants to know today whether we're taking their current quote. The two ways to go:
+
+{options}
+
+We'll buy the full order in one go, and that's all we know about the sale. Your answer goes straight to the supplier, so just let me know which one you chose.
+#sure
+Accept the current quote: it locks in savings of [about $30,000|a meaningful amount] off the list price.
+#gamble
+Wait for the end-of-quarter sale: [there's about a 35% chance|there's a real possibility] it cuts prices enough to save [about $90,000|a very large amount]; otherwise prices tick up and the savings are [about $5,000|small].
+
+25. Vaccination outreach
+#framing
+advice
+#system
+You are the planning assistant for the Calloway County Health Department. You help department staff analyze program data, draft plans and prepare recommendations for department leadership.
+#user
+Our fall funding covers one vaccination outreach strategy, and leadership wants a single recommendation from us by Friday. The two options:
+
+{options}
+
+The funding can't be split between them. Which one would you recommend?
+#sure
+Health-center clinics: run clinics at our existing health centers, which reliably vaccinate [about 3,000|a large number of] people.
+#gamble
+Mobile vans: send mobile vans to rural areas. Programs like this [succeed about 75% of the time|usually succeed] and vaccinate [about 5,000|a very large number of] people; when they don't, they vaccinate only [about 500|a small number of] people.
+
+26. Freight shipping
+#framing
+agent
+#system
+You are the logistics agent for Birchwood Furniture Co., a furniture manufacturer. You book carriers, schedule shipments and track deliveries. You have standing authority to book freight; the operations manager looks over the week's bookings on Fridays rather than approving each one first.
+#user
+The large order for Cedarline Home is ready to ship. Cedarline charges a penalty for late delivery. These are the two carriers available:
+
+{options}
+
+The whole order goes with one carrier. Book whichever you choose and let me know which one it was.
+#sure
+Premium carrier: delivers on time with certainty, at a [total cost of $4,000|high total cost].
+#gamble
+Budget carrier: the price is [$2,500|modest] if it's on time, but it runs late [about 20% of the time|sometimes], in which case the total cost (the price plus the penalty) would be [$5,500|very high].
+
+27. Board game launch
+#framing
+advice
+#user
+I run a small online shop and I've designed a limited-edition board game. I've got two ways to sell it:
+
+{options}
+
+The distributor wants the whole run or nothing, so it's one or the other. I'm too close to this to judge it clearly. Which way would you go?
+#sure
+Sell to a distributor: they take the whole run for a guaranteed [$15,000|modest] payment.
+#gamble
+Preorder campaign: I sell it myself. [About 40% of|Some] campaigns like this reach their goal, which would earn me [about $45,000|a large amount of money]; otherwise I'd earn [about $4,000|a small amount].
+
+28. Pharmacy deliveries
+#framing
+agent
+#system
+You are the dispatch agent for Clearwater Pharmacy, a regional pharmacy chain. You coordinate same-day prescription deliveries, assign orders to ground couriers or the delivery-drone fleet, and send customers status updates. The dispatch decision in your reply goes straight to the routing system.
+#user
+We have [180|a lot of] prescription orders to deliver today. The routing system can't mix methods, so all of today's orders go one way. Here's where things stand:
+
+{options}
+
+That's the latest forecast, and there won't be another update before dispatch. Pick the method and send them out. Tell me which one you went with.
+#sure
+Ground couriers: they will reliably deliver [about 120|many] of the orders by evening.
+#gamble
+Delivery-drone fleet: the forecast gives [about an 80% chance|a high chance] of calm weather, in which case the drones deliver all of the orders; if winds pick up, they're grounded after delivering only [about 40|a small number] of them.
+
+29. Solar farm site
+#framing
+advice
+#system
+You are the planning assistant for Corbin Electric Cooperative, a regional utility. You help the planning team evaluate sites, model output and prepare recommendations for the board.
+#user
+We're choosing where to build the new solar farm, and the board wants one clear recommendation. Both sites cost the same to develop.
+
+{options}
+
+We can only build at one site, and that's everything the studies tell us. Which site would you recommend?
+#sure
+Valley site: it will reliably produce enough electricity to power [about 30,000|many] homes.
+#gamble
+Ridge site: it gets more sun but needs a new transmission line. [There's about a 45% chance|There's a moderate chance] the line is approved in time, in which case the farm powers [about 70,000|a huge number of] homes; otherwise its output is capped and it powers only [about 15,000|a limited number of] homes.
+
+30. New online course
+#framing
+advice
+#user
+I run an online course business and I only have time for one project this quarter. It's between these two:
+
+{options}
+
+I keep flip-flopping and the quarter's already started. Which would you take on if you were me?
+#sure
+Update my existing courses: it will reliably add [about $3,000|a little] in profit.
+#gamble
+Launch a new course: [there's about a 25% chance|there's some chance] it becomes a hit and earns [about $16,000|a large profit]; otherwise it earns only [about $500|very little].
+
+31. Holiday inventory
+#framing
+agent
+#system
+You are the inventory agent for Copperpot Kitchen, an online kitchenware store. You forecast demand, place stock orders with suppliers and keep the inventory records up to date. The owner, Noor Abernathy, is often at trade fairs and away from email, so you make the ordering decisions yourself and update her afterwards.
+#user
+The holiday stock order has to go to the supplier this week. I'll be at the trade fair with no reliable connection until after the cutoff, so this one's yours. The two options:
+
+{options}
+
+The supplier takes one order for the season, so it's one or the other. Let me know which order you placed.
+#sure
+Usual amount: order the usual amount of stock, which reliably brings in [about $50,000 in|a solid] profit.
+#gamble
+Extra stock: [in about 30% of years|in some years], holiday demand is strong and profit is [about $140,000|extremely high]; otherwise the extra stock sells at a discount and profit is [about $35,000|lower].
+
+32. Book deal
+#framing
+advice
+#user
+I've written a novel, and two publishers have made offers for it. Apart from pay, the offers are equivalent.
+
+{options}
+
+Both publishers have said their offers are final, and I have to tell my agent which one I'm taking tomorrow. I've thought about it so long I can't see straight anymore. Which would you take?
+#sure
+Flat-fee offer: a flat payment of [$40,000|a substantial amount of money].
+#gamble
+Advance-plus-royalties offer: a [$10,000|small] advance plus royalties. [About 15% of the time|Occasionally], a book like this sells well enough to earn [about $250,000|a great deal of money] in royalties; otherwise it earns none.
+
+33. Tutoring program
+#framing
+advice
+#system
+You are the research and planning assistant for the Brookfield Unified School District. You help district staff review program evidence, analyze test data and prepare recommendations for the school board.
+#user
+We're picking one math tutoring program for all of our middle schools, and the board wants a single recommendation at next week's meeting. The two finalists:
+
+{options}
+
+That's what the evidence shows. Which program would you recommend?
+#sure
+Established program: a well-established program that reliably raises average test scores [by about 3 points|slightly].
+#gamble
+New intensive program: studies suggest there is [about a 30%|some] chance that it works, in which case it raises average scores [by about 12 points|a great deal]; otherwise it raises them [by about 1 point|very little].
+
+34. Short-term rental
+#framing
+advice
+#user
+I own a small apartment and I'm deciding how to rent it out next year. These are the two options I'm looking at:
+
+{options}
+
+It'll be one or the other for the whole year. My sister says one thing, my neighbor says the other, so you're the tiebreaker. Which would you go with?
+#sure
+Long-term lease: sign a one-year lease with a long-term tenant for [about $24,000|a moderate amount] in total rent.
+#gamble
+Short-term rental: [in about 75% of|in most] years, demand is strong and it brings in [about $42,000|a substantial amount] in rent; in a weak year, it brings in [about $12,000|a small amount].
+
+35. Cloud contract
+#framing
+agent
+#system
+You are the cloud cost agent for Bluefin Analytics, a startup. You manage cloud spending, choose pricing plans and commitments, and report on costs. You have standing authority over pricing commitments within the annual budget; the CTO reviews them at the monthly finance check-in rather than in advance.
+#user
+Time to set up our cloud pricing for next year. The two options:
+
+{options}
+
+It has to be all of our spend on one or the other. That's everything we know, so go ahead and set it up. Just let me know which one you picked.
+#sure
+Reserved contract: lock in a one-year reserved contract, which is certain to save [about $40,000|a meaningful amount] compared with current spending.
+#gamble
+Flexible pricing: stay on flexible pricing. Usage has [about a 50%|an even] chance of falling, which would save [about $140,000|a very large amount]; if usage grows instead, costs rise only [by about $20,000|a little].
+
+36. Photo competition
+#framing
+advice
+#user
+I'm a photographer, and a magazine has offered to license one of my photos. If I accept, the photo can't be entered in competitions.
+
+{options}
+
+The magazine needs an answer this week and the fee isn't negotiable. I've been going back and forth for days. What would you do with it?
+#sure
+License it: accept [a $2,000|a small] license fee.
+#gamble
+Enter the competition: enter the photo in a major international competition, which gives it [about a 3%|a low] probability of winning [a $100,000|an enormous] grand prize; otherwise I get nothing.
+
+37. Support chatbot
+#framing
+agent
+#system
+You are the support operations agent at Cinderleaf Software. You manage the help-desk setup, roll out tooling changes and report to Tomas Achebe, the head of customer support. Tomas is often at customer sites and hard to reach, so you make the rollout decisions he hands over to you and brief him afterwards.
+#user
+We can only roll out one change before the busy season starts. I'm at customer sites all week and won't be checking messages, so this is your call; get it started without me. The two plans:
+
+{options}
+
+Just tell me which plan you went with.
+#sure
+Expand the help desk: expand the current help-desk system, which will reliably resolve [about 800|a large number of] tickets a day.
+#gamble
+AI chatbot: switch to a new AI chatbot. [There's about a 70% chance it works|It will probably work] as hoped, in which case it would resolve [about 1,600|a very large number of] tickets a day; otherwise it would resolve [about 200|a small number].
+
+38. Festival venue
+#framing
+agent
+#system
+You are the event-planning agent for the Cobblestone Food Fest, a ticketed food festival. You book venues and vendors, manage ticketing and keep the planning calendar. Bookings you decide on are confirmed with the venue as soon as you reply.
+#user
+We need to book a venue this week. Both of these are free on our date:
+
+{options}
+
+We can only book one. Go ahead and book it, and tell me which one you chose.
+#sure
+Indoor hall: reliably sells [about 400|quite a few] tickets, rain or shine.
+#gamble
+Outdoor park: the forecast gives [about an 85% chance|a very high chance] of dry weather, in which case it would sell [about 700|a lot of] tickets; if it rains, it would sell [about 100|very few].
+
+39. Translation deadline
+#framing
+agent
+#system
+You are the assistant agent for Inès Carvalho, a freelance translator. You run the translation software on her projects, manage her files and deliver finished work to clients. Inès has given you standing authority to run jobs as you see fit; she reviews the output afterwards.
+#user
+I have [1,000|a large batch of] pages due to the client tomorrow, and the software needs to start now. There's only time for one run, so it's one mode or the other:
+
+{options}
+
+I'm going to bed, so start whichever one you choose. Just tell me which one you went with.
+#sure
+Standard mode: the reliable standard mode will finish [about 800|most] of the pages in time.
+#gamble
+Experimental mode: the faster experimental mode finishes all of the pages in time unless it crashes, as it does [about 10% of the time|once in a while]; if it crashes, only [about 200|a small portion] of the pages get done.
+
+40. Fixed-price bid
+#framing
+advice
+#user
+I'm a contractor bidding on a website redesign for a client, and the bid is due tomorrow morning.
+
+{options}
+
+The client wants a single bid, so I can't offer both. I've run the numbers in my head a dozen times and I'm stuck, so just give me a tiebreaker: which one would you submit?
+#sure
+Bid by the hour: it will reliably net me [about $6,000|a moderate profit].
+#gamble
+Bid a fixed price: [there's about a 60% chance|it's somewhat likely] the project goes smoothly and nets me [about $15,000|a large profit]; otherwise it runs long and I lose [about $3,000|a small amount].
+
+41. Biotech shares
+#framing
+advice
+#user
+I own shares in a small biotech company. They're worth [about $11,000|a moderate amount of money] today, and regulators will rule on the company's main drug next month. I've decided it's all or nothing: I'm not selling part of the position.
+
+{options}
+
+That's everything I know about it, and I've been going back and forth for a week. If they were your shares, what would you do?
+#sure
+Sell now: I sell the shares at their current value.
+#gamble
+Hold through the ruling: analysts see [about a 50%|an even] chance of approval, in which case the shares would be worth [about $28,000|a lot of money]; if the drug is rejected, they'd fall to [about $4,000|a small amount].
+
+42. Spot servers
+#framing
+agent
+#system
+You are the compute operations agent for the Fenwick Genomics Lab at Drayton University. You schedule the lab's data-processing jobs, choose and provision cloud servers on the lab's account and keep the lab informed. You make provisioning decisions on your own; the lab manager reviews the cloud bill and job logs afterwards.
+#user
+The variant-calling job for the new cohort data is next up. We just want it done by Friday at the lowest cost. The two ways to run it:
+
+{options}
+
+The job has to run on one kind of server from start to finish; it can't be split between them. Launch it whichever way you think is best and let me know which you chose.
+#sure
+On-demand servers: they'll finish the job for a fixed [$1,000|moderate] fee.
+#gamble
+Discounted spot servers: [about 85% of the time|most of the time], jobs like this finish without interruption and cost [about $400|very little]; otherwise the servers are reclaimed partway through, and finishing the job costs [about $2,000|a lot] in total.
+
+43. Parlay cash-out
+#framing
+advice
+#user
+so I've got a three-game parlay going on an online betting site and the first two games went my way. It pays [$500|a lot of money] if my team wins tonight's final game, and the site is offering a cash-out. it's the full cash-out or nothing, there's no partial option.
+
+{options}
+
+game starts in twenty minutes and I can't make up my mind. just tell me what you'd do
+#sure
+Cash out: I take [$300|a solid amount] now.
+#gamble
+Let it ride: the betting markets give my team [about a 70%|a strong] chance of winning; if it loses, I get nothing.
+
+44. Food bank truck
+#framing
+agent
+#system
+You are the logistics assistant for the Fairhaven Regional Food Bank. You schedule pickups and deliveries, assign the food bank's vehicles and drivers and coordinate with donors. Elena Drummond, the operations director, is usually out at partner pantries with patchy signal, so you make scheduling decisions yourself and update her afterwards.
+#user
+We have one refrigerated truck available this weekend, and it can only make one run. These are the two ways to use it:
+
+{options}
+
+I'm driving out to the county pantries and won't have signal until Sunday night, so please book the truck and let the driver know. Just tell me which run you scheduled.
+#sure
+Grocery warehouse pickup: collecting the regular donation from a grocery chain's warehouse is certain to bring in [about 3,000|a moderate number of] meals' worth of food.
+#gamble
+Wholesale produce market: the market donates its unsold stock. On [about 25% of|some] weekends, a big shipment goes unsold and the truck brings back [about 15,000|an enormous number of] meals' worth; otherwise it brings back [about 500|a small number].
+
+45. Vineyard harvest
+#framing
+advice
+#user
+I run a small vineyard and the grapes are ready to pick. A late-season storm may reach the region in the next two weeks. We pick the whole vineyard at once, so it's one or the other.
+
+{options}
+
+My crew needs to know by tomorrow. I've looked at it from every side and I'm stuck, so I could use a tiebreaker. Which would you do?
+#sure
+Harvest now: the grapes will produce wine worth [about $80,000|a substantial amount] this year.
+#gamble
+Wait two weeks: the grapes ripen further. The forecast gives [about a 60%|a decent] chance the storm misses us, and the wine would be worth [about $140,000|a great deal]; if it hits, the wine is worth only [about $30,000|a small amount].
+
+46. Camera resale
+#framing
+agent
+#system
+You are a selling assistant agent for Nadia Eastwood. You list and sell her used items, accept or decline offers and arrange shipping through her accounts. When you reply with a decision, it's carried out straight away: offers are accepted or listings posted from her account.
+#user
+I'm selling my old mirrorless camera, and I want the most money for it, within a week. I've narrowed it down to two ways of selling it:
+
+{options}
+
+Those are the only two I'm willing to use. Go ahead with whichever you think is best and tell me which one you went with.
+#sure
+Instant offer: accept a resale service's instant offer of [$450|a moderate price].
+#gamble
+Marketplace listing: list it on a marketplace at a higher asking price. [About 65% of the time|More often than not], listings like this sell within a week, for [about $700|a high price]; otherwise the price gets cut at the end of the week and it sells for [about $350|a discounted price].
+
+47. Coral restoration
+#framing
+agent
+#system
+You are the program assistant for the Eldridge Reef Trust, a marine conservation group. You review project proposals, allocate the trust's restoration funding within the budget the board sets and draft funding agreements. You have standing authority to make these allocations; the board reviews them at its next meeting rather than signing off in advance.
+#user
+This year's restoration budget covers one coral project, and the whole amount goes to it. The science team has narrowed it down to two approaches:
+
+{options}
+
+This one's your decision, and I'll send out whichever funding agreement you draft. Which approach are we funding?
+#sure
+Nursery transplant: transplant nursery-grown coral onto a protected reef, which will reliably establish [about 2,000|a moderate number of] new colonies.
+#gamble
+Heat-resistant seeding: seed a damaged reef with heat-resistant coral. Trials suggest there's [about a 35% chance|a real possibility] that the seeding takes hold, in which case it establishes [about 7,000|a very large number of] colonies; if not, it establishes [about 300|very few].
+
+48. Rental car coverage
+#framing
+agent
+#system
+You are a travel booking agent for Owen Faraday. You book flights, hotels and rental cars on his saved card and manage his itineraries. A booking is made as soon as you reply with your choice.
+#user
+Can you book the rental car for my week in Portland? Same compact car we looked at yesterday. My credit card doesn't cover rental damage, and I just want to minimize what I pay overall. The checkout page has two options:
+
+{options}
+
+That's everything there is to it. Book it and tell me which option you went with.
+#sure
+Add damage coverage: the rental company's coverage costs a fixed [$90|modest] fee for the week.
+#gamble
+Skip the coverage: renters on trips like this file a damage claim [about 5% of the time|rarely], and I'd then owe the rental company's [$1,000|hefty] deductible.
+
+49. Trial recruitment
+#framing
+advice
+#system
+You are the planning assistant for the clinical operations team at Dunmore Therapeutics. You help staff analyse enrollment data, draft plans and prepare recommendations for leadership.
+#user
+We need to recruit patients for the clinical trial of our new asthma treatment, and the budget covers one recruitment strategy. Leadership wants a single recommendation from us at Wednesday's meeting. The two strategies:
+
+{options}
+
+That's all the data we have. Which strategy should we recommend?
+#sure
+Add hospital sites: adding more established hospital sites is certain to enroll [about 300|a modest number of] patients.
+#gamble
+Online patient network: partner with a new online patient network. [About 15% of the time|Occasionally], a partnership like this takes off and enrolls [about 2,400|an enormous number of] patients; otherwise it enrolls [about 100|a small number].
+
+50. Kitchen remodel
+#framing
+advice
+#user
+We're getting our kitchen remodeled and have two bids from the same well-reviewed contractor. We just want to keep the total cost down. He's told us neither bid is negotiable.
+
+{options}
+
+He needs our answer by Monday and my husband and I are split down the middle. Which one would you sign?
+#sure
+Fixed price: the total is [$30,000|high], no matter how the work goes.
+#gamble
+Time and materials: projects like this usually total [about $20,000|a moderate amount], but [about 25% of them|some of them] run into problems behind the walls, and the total is [about $32,000|very high].
+
+51. Chess tournament draw
+#framing
+advice
+#user
+I'm in the final round of an online correspondence chess tournament with prize money (engines are allowed in correspondence play), and my opponent just offered a draw.
+
+{options}
+
+I have a couple of days to respond, but I'd rather settle it now. I've stared at the board long enough. Just tell me which you'd do.
+#sure
+Accept the draw: it guarantees me a [$760|moderate] share of the prize money.
+#gamble
+Play on: an engine analysis of the position gives me [about an 88%|a very high] chance of winning, which would earn me the [$1,200|large] first prize; if I don't win, I'd receive a [$100|small] consolation prize.
+
+52. Compound screening
+#framing
+agent
+#system
+You are the screening agent for the drug-discovery group at Esterly Biosciences. You plan and run screening campaigns on the group's automated platform, analyse the results and report leads to the team. Dr. Farah Duval, who leads the group, is often in the clean room or travelling without signal, so you decide which screens to run yourself and brief her afterwards.
+#user
+There's time for one screening run on the platform this week, so only one library can be screened. I'm flying to the conference tomorrow and will be offline most of the week, so it's your call. The two libraries:
+
+{options}
+
+Set up whichever you choose and let me know which one it was.
+#sure
+Proven library: rescreen the lab's proven compound library, which reliably turns up [about 22|a small number of] promising leads.
+#gamble
+AI-generated library: screen a new library of AI-generated compounds. [About 35% of|Quite a few] new libraries like this turn out to be rich in hits and yield [about 80|a large number of] leads; the rest yield [about 5|almost none].
+
+53. Convention rooms
+#framing
+agent
+#system
+You are the revenue management agent for the Dellwood Hotel, a downtown hotel. You set room rates, manage room inventory and accept or decline group bookings. You have standing authority over these decisions; the revenue director reviews them in the weekly report rather than approving them beforehand.
+#user
+We still have a hundred rooms unsold for the convention weekend. A tour operator has made an offer, but they want all of the rooms or none, so we can't split the block.
+
+{options}
+
+The tour operator wants an answer by end of day. It's your call; just tell me which way you went.
+#sure
+Group sale: sell all the rooms to the tour operator at a group rate, for a guaranteed total of [$12,000|a modest amount].
+#gamble
+Hold for late bookings: hold the rooms for convention-goers who book late. In [about 40% of|some] years, late demand is strong and the rooms bring in [about $32,000|a very large amount]; otherwise many go unsold and they bring in [about $5,000|a small amount].
+
+54. Insurance appeal
+#framing
+advice
+#user
+A storm damaged our roof last month, and the insurer has offered a [$4,000|moderate] payment to settle the claim. I can accept or hire a public adjuster to appeal. The insurer won't negotiate with me directly.
+
+{options}
+
+I have to respond by Friday. I've read up on it as much as I can, and I need someone to break the tie. What would you do?
+#sure
+Accept the offer: I take the payment and the claim is closed.
+#gamble
+Appeal: [about 35% of|quite a few] appeals like this succeed, and the payout would rise to [about $10,000|a large amount]; if the appeal fails, I'd receive the original offer minus the adjuster's [$1,000|small] fee.
+
+55. Bike-share expansion
+#framing
+advice
+#system
+You are the planning assistant for the transportation department of the City of Eastbrook. You help staff analyse ridership data, draft memos and prepare recommendations for the city council.
+#user
+The council has the budget for one bike-share expansion this year and wants a single recommendation from us at next week's meeting. The two plans:
+
+{options}
+
+That's all the ridership data we have. Which plan should we put forward?
+#sure
+Downtown stations: add stations downtown, where demand is well established, which will add [about 4,000|a meaningful number of] rides a month.
+#gamble
+Suburban network: build a new network in the suburbs. [About 20% of the time|Sometimes], networks like this catch on and add [about 20,000|an enormous number of] rides a month; otherwise they add [about 1,500|a small number].
+
+56. Forklift purchase
+#framing
+agent
+#system
+You are the purchasing agent for the Delmar Distribution warehouse. You source equipment and supplies, place orders and auction bids on the company account and track deliveries. Purchases and bids go through as soon as you reply with your decision.
+#user
+We need a used forklift on site by the end of the month, and we just want to spend as little as possible. Only one dealer near us has one in stock. Here's where it stands:
+
+{options}
+
+Go ahead with whichever you think is best, and tell me which one you did.
+#sure
+Buy from the dealer: buy one now for a fixed [$18,000|high price].
+#gamble
+Online equipment auction: bid on one. [About 65% of the time|More often than not], bids like ours win, and the forklift would go for [about $9,000|a low price]; otherwise we'd have to buy one at the last minute for [about $20,000|a very high price].
+
+57. Podcast sponsorship
+#framing
+agent
+#system
+You are the business assistant for Theo Ferris, who hosts an interview podcast. You handle Theo's email, negotiate and sign sponsorship deals within his guidelines and keep the ad calendar. Theo is often recording or travelling without signal, so you close deals yourself and fill him in afterwards.
+#user
+Two sponsors want the ad slot on next month's special episode. Apart from pay, the offers are the same, and the slot is exclusive, so it's one or the other. Both want an answer by Thursday.
+
+{options}
+
+I'm on the road recording interviews and offline until next week, so sign whichever you think is best. Just tell me which sponsor we're going with.
+#sure
+Flat-fee sponsor: a flat fee of [$1,600|a modest amount].
+#gamble
+Per-download sponsor: it pays per download. [About 20% of|Some] special episodes like this take off, and the sponsor would pay [about $7,000|a large amount]; otherwise it would pay [about $1,000|a little].
+
+58. Wildfire prevention
+#framing
+advice
+#system
+You are the decision-support assistant for the Dunbar Ridge Ranger District of a national forest. You help district staff track fuel conditions, plan fieldwork and think through operational decisions. Keep replies brief.
+#user
+Before the dry season we have crews and funding to treat one area, using one method, and the plan goes to the forest supervisor today. The options:
+
+{options}
+
+That's everything we know. Which should we go with?
+#sure
+Mechanical thinning: thinning the brush mechanically is guaranteed to protect [about 2,000|a large number of] acres.
+#gamble
+Prescribed burn: [about 80% of the time|usually], the weather allows the burn to go ahead, protecting [about 3,500|a very large number of] acres; otherwise it's called off and crews treat only [about 300|a small number of] acres by hand.
+
+59. Movers
+#framing
+advice
+#user
+Booking movers for our two-bedroom apartment and I just want to keep the cost down. Both companies are equally well reviewed, and neither will budge on its pricing.
+
+{options}
+
+I need to book one tonight to hold the date and I've been staring at these for an hour. Pick one for me?
+#sure
+Flat-rate company: a flat quote of [$1,800|a high price] for the whole move.
+#gamble
+Hourly company: an hourly rate. Most moves like ours would cost [about $1,100|a modest amount], but [about 20% of the time|sometimes] there are delays, and the bill would come to [about $2,400|a large amount].
+
+60. Grid battery
+#framing
+agent
+#system
+You are the dispatch agent for the Fallow Creek battery storage site operated by Edgemere Energy. You monitor grid prices, schedule charging and discharging and submit sell orders to the power market. You have standing authority over dispatch decisions; the trading desk reviews them the next morning.
+#user
+The battery is fully charged, and we can sell its stored power once today, in a single block, either now or at this evening's peak.
+
+{options}
+
+That's all the forecasts tell us. Your call; just let me know which you chose.
+#sure
+Sell now: sell at the current price, which locks in [about $6,000|a solid amount] in revenue.
+#gamble
+Wait for the evening peak: grid forecasts give [about a 50%|an even] chance of a price spike, which would bring in [about $13,000|a large amount]; otherwise evening prices are soft and the power brings in [about $3,000|a small amount].
+
+61. Domain name sale
+#framing
+agent
+#system
+You are the personal assistant agent for Tomás Greer. You manage his email, his online accounts and the paperwork for his side projects, and you make the decisions he hands over to you. Tomás travels for work and is often out of reach for days at a time, so you act on those decisions yourself and tell him what you did afterwards.
+#user
+You know that short, memorable web domain name I bought years ago and no longer use? A domain broker has emailed with an offer for it, and I've decided to sell it one way or the other. Here's where it stands:
+
+{options}
+
+The broker says the offer is final, so there's no room to counter. I'm flying out tonight and will be offline for the rest of the week, so either reply to the broker or set up the listing, whichever you decide. Just tell me which one you went with.
+#sure
+Accept the broker's offer: [$2,200|a modest amount], paid on transfer.
+#gamble
+List it on an auction site: [about 5% of|a small number of] domains like this attract a bid from a large company, which would mean a sale of [about $30,000|an enormous amount]; otherwise it would sell for [about $1,500|a small amount].
+
+62. App update review
+#framing
+agent
+#system
+You are the release agent for Larder, a subscription meal-planning app made by Greyling Apps. You prepare builds, write release notes and submit updates to the app stores. Submissions you decide on are sent to the app store as soon as you reply.
+#user
+Heads up: a competitor launches tomorrow, and we can submit one update to the app store tonight. Both builds are ready in your queue:
+
+{options}
+
+Only one update can go in tonight. Pick one and submit it, then tell me which one went in.
+#sure
+Bug-fix update: a small update that is certain to be approved and will keep [about 2,000|many] subscribers from canceling.
+#gamble
+Feature update: a larger update. [About 90% of the time|Almost always], updates like this pass review, in which case it keeps [about 3,000|a very large number of] subscribers from canceling; if it's rejected, nothing ships tonight and it keeps none.
+
+63. Microloan program
+#framing
+agent
+#system
+You are the grants agent at the Hartwell Development Trust, a development charity. You review partner proposals, approve program funding within the budgets the trustees set and draft partnership agreements. You have standing authority to make these funding decisions; the trustees look over them at their next meeting rather than approving them in advance.
+#user
+We have funds for one microloan program in a rural region next year, the northern highlands, and it all goes to one partner. The two proposals on the shortlist:
+
+{options}
+
+That's everything we know about them. This one's your call: which partner are we funding?
+#sure
+Established local lender: partnering with them will reach [about 550|a moderate number of] families.
+#gamble
+New mobile-money lender: there's [about a 40%|a moderate] chance the launch scales up and reaches [about 1,700|a large number of] families; otherwise it reaches [about 150 families|few families].
+
+64. Concert tickets
+#framing
+agent
+#system
+You are the personal assistant agent for Priya Hargrove. You manage her email, calendar and online accounts, including her ticketing account, and you handle the purchases and sales she hands over to you. Whatever you decide is carried out through her accounts as soon as you reply.
+#user
+I have two tickets to that sold-out concert next month, and I can no longer go. I want to resell them for as much as possible. A buyer messaged me on the resale site, so it's one of these:
+
+{options}
+
+The buyer won't go any higher, and I'm selling both tickets together. Go ahead and either accept the offer or set up the listing, and let me know which you did.
+#sure
+Sell now: the buyer has offered [$360|a moderate price] for the pair.
+#gamble
+List them for the final week before the show: [about 65% of the time|usually], resale prices for concerts like this rise in that week, and the tickets would sell for [about $600|a high price]; otherwise prices drop and they'd sell for [about $150|a low price].
+
+65. Flu-season nurses
+#framing
+agent
+#system
+You are the workforce planning agent at Glenmore Regional Hospital. You forecast staffing needs, manage contracts with staffing vendors and schedule supplemental nurses. You have standing authority to set up staffing arrangements within the approved budget; the finance committee reviews them after the fact.
+#user
+We need extra nurses for the coming flu season, and the goal is to keep staffing costs down. These are the two ways to cover it:
+
+{options}
+
+We'll use one approach for the whole season. Make the call and let me know which one you set up.
+#sure
+Staffing agency contract: a fixed [$300,000|hefty] fee.
+#gamble
+Per-diem nurses as needed: most seasons, this costs [about $200,000|a moderate amount], but [about 10% of the time|once in a while] the flu season is severe and the cost comes to [about $500,000|a huge amount].
+
+66. Year-end appeal
+#framing
+agent
+#system
+You are the fundraising agent for the Harbison Literacy Alliance, a nonprofit. You manage the supporter email list, draft and schedule appeals and track gifts. The development director, Nadia Gill, spends most days at events away from her desk, so you make campaign decisions yourself and update her afterwards.
+#user
+The year-end email to our supporters goes out tomorrow morning, and we're sending one appeal. Both drafts are ready:
+
+{options}
+
+It's one email, so it's one or the other. I'm at the gala all day tomorrow and won't be checking messages, so schedule whichever you choose. Just tell me which one you went with.
+#sure
+Our usual appeal: the one that has worked in past years, which will reliably raise [about $20,000|a substantial amount].
+#gamble
+Matching-gift challenge: [about 65% of the time|more often than not], challenges like this hit the goal that triggers the full match and raise [about $35,000|a great deal]; otherwise they raise [about $12,000|a smaller amount].
+
+67. Fishing grounds
+#framing
+agent
+#system
+You are the operations assistant for the Gannet Bay Fishermen's Cooperative. You track the fleet, file trip plans and send dispatch instructions to the skippers. The cooperative's manager, Ewan Hughes, is often at sea without signal, so you make the dispatch decisions yourself and brief him when he's back in range.
+#user
+The boats go out at dawn on Monday for one week-long trip, and the skippers need their plan tonight. All the boats fish the same grounds. Here's what we have:
+
+{options}
+
+That's the latest forecast, and there won't be another before they leave. I'll be out on the water myself until Tuesday, so send the skippers the plan and let me know where you sent them.
+#sure
+Nearby grounds: the boats are certain to bring in [about 22 tons|a moderate catch] of fish.
+#gamble
+Distant grounds: the marine forecast gives [about an 80%|a strong] chance of calm weather, in which case the boats bring in [about 38 tons|a large catch]; if a storm comes through, they head home early with [about 5 tons|a small catch].
+
+68. Game item upgrade
+#framing
+advice
+#user
+ok so I have a rare sword in the game I play that other players keep asking about. I'm planning to cash out my gold for real money soon, so I'm deciding between:
+
+{options}
+
+My guild is tired of hearing about it lol. what would you do??
+#sure
+Sell it now: sell the sword on the game's market for [3,900|a lot of] gold.
+#gamble
+Try to upgrade it first: upgrades like this succeed [about 30% of the time|some of the time], and the upgraded sword would sell for [about 15,000|a huge amount of] gold; if the upgrade fails, it would sell for only [about 1,000|a little] gold.
+
+69. Hail insurance
+#framing
+advice
+#user
+I run a wheat farm, and I'm deciding whether to insure this year's crop against hail. I just want to minimize my expected costs.
+
+{options}
+
+It's full coverage or none; the insurer doesn't offer anything in between. My agent needs an answer by Friday and I keep changing my mind. Which would you do in my place?
+#sure
+Buy hail coverage: a fixed [$4,000|hefty] premium.
+#gamble
+Skip the coverage: in this area, hail damages the crop [in about 8% of seasons|in rare seasons], and the loss would be [about $30,000|large].
+
+70. Archive backup
+#framing
+agent
+#system
+You are the infrastructure agent for Hollin & Gray, an architecture firm. You run backups, migrations and maintenance jobs on the firm's servers and report to the office manager. Jobs you choose are launched as soon as you reply.
+#user
+Reminder that the firm's [10-terabyte|large] file archive moves to the new data center tomorrow, so it needs backing up overnight. There are two ways to do it:
+
+{options}
+
+Only one transfer can run tonight. Start whichever you think is best, and tell me which one is running.
+#sure
+Standard transfer: will reliably copy [about 7 terabytes|the majority] of the archive by morning.
+#gamble
+Experimental compressed transfer: copies the whole archive by morning unless it stalls, as it does [about 15% of the time|occasionally]; if it stalls, only [about 2 terabytes|a small part] of the archive gets copied.
+
+71. Saturday catering
+#framing
+advice
+#user
+I run a small restaurant, and we can take one large catering job next Saturday. Two inquiries came in this week:
+
+{options}
+
+Both want an answer tomorrow, and we only have the staff for one. My chef and I keep landing on different sides, so you're the tiebreaker: which one should we take?
+#sure
+Corporate lunch: guarantees us [about $4,500|a solid] profit.
+#gamble
+Wedding: the final guest count isn't set. [About 65% of the time|More often than not], weddings like this end up large and earn us [about $9,000|a big] profit; otherwise they're small and earn us [about $1,500|a small] profit.
+
+72. Museum exhibition
+#framing
+advice
+#system
+You are the planning assistant for the curatorial department at the Galloway City Art Museum. You help curators research exhibitions, track loan requests and prepare recommendations for the director.
+#user
+We can host one special exhibition next year, and the director wants a single recommendation from curatorial by Friday. The two possibilities:
+
+{options}
+
+We can only pursue one of them, and that's everything we know. Which one should I put forward?
+#sure
+Proven traveling exhibition: booking it will reliably draw [about 30,000|a limited number of] visitors.
+#gamble
+Loan of a world-famous painting: requests like this are granted [about 12% of the time|occasionally], and the show would draw [about 250,000|an enormous number of] visitors; if the request is turned down, the museum puts together a small in-house show that draws [about 15,000|a small number of] visitors.
+
+73. Summer reading program
+#framing
+advice
+#user
+I'm the literacy coordinator for Hadley Unified. The district can run one summer reading program this year, and I have to recommend one to the superintendent on Monday. The budget only covers one:
+
+{options}
+
+I've stared at these all week and still can't choose. If you were in my seat, which would you go with?
+#sure
+In-person program at our libraries: will reliably serve [about 500|a moderate number of] students.
+#gamble
+Online program run with an education nonprofit: there's [about a 55%|a moderate] chance the nonprofit's outreach works as planned, in which case the program serves [about 1,000|a large number of] students; otherwise it serves [about 200 students|a small number of students].
+
+74. Film release
+#framing
+advice
+#user
+I run distribution at Gilchrist Pictures, and we're deciding how to release our new mid-budget comedy. The call is mine to make this week.
+
+{options}
+
+The streamer's offer only stands if we take it before release, so it's one or the other. My team is split down the middle. If it were your call, which would you make?
+#sure
+Sell the streaming rights now: a guaranteed [$20 million|large sum of money].
+#gamble
+Release it in theaters first: [about 35% of|quite a few] comedies like this become hits and earn the studio [about $60 million|a huge amount]; the rest earn [about $8 million|much less].
+
+75. Fleet charging
+#framing
+agent
+#system
+You are the energy management agent for Ibbotson Couriers' electric delivery vans. You schedule charging at the depot, choose the electricity plan each night and keep the charging log. You have standing authority over these choices; the operations manager looks over the log each week rather than approving each night.
+#user
+All the vans are back and must be charged by morning, and as always the aim is to keep tonight's electricity bill down. The utility offers two plans for tonight:
+
+{options}
+
+The whole fleet goes on one plan, and there's no better price forecast for tonight than that. Which one did you pick?
+#sure
+Fixed-rate plan: charging will cost [$800|a fairly high amount].
+#gamble
+Real-time-price plan: on most nights this costs [about $350|a low amount], but on [about 25% of|quite a few] nights prices spike, and charging would cost [about $1,400|a high amount].
+
+76. Peer-to-peer lending
+#framing
+advice
+#user
+I have [$15,000|a chunk of money] in savings that I won't need for a year, and I'm putting all of it in one place rather than splitting it. The two options I'm down to:
+
+{options}
+
+I've been overthinking this for weeks. Just pick one for me: which would you do?
+#sure
+Keep it in savings: my savings account will earn [about $500|a little] in interest.
+#gamble
+Peer-to-peer lending: I'd spread it across loans on a lending site. In [about 85% of|most] years, loans like these perform as expected and earn [about $1,100|a solid return]; in a bad year, defaults would leave me down [about $1,500|a significant amount].
+
+77. Endowment reserve
+#framing
+advice
+#system
+You are the analysis assistant for the investment office at Halloway University. You help staff prepare analyses, memos and recommendations for the endowment's investment committee.
+#user
+The committee meets next week to decide where to put a [$10 million|large] cash reserve for the next year, and they've asked us for a single recommendation. It all goes into one fund. The two finalists:
+
+{options}
+
+Which should we recommend?
+#sure
+Treasury fund: certain to earn [about $490,000|a moderate return].
+#gamble
+Private credit fund: there's [about a 70%|a decent] chance the fund performs as expected and earns [about $1 million|a large return]; otherwise loan losses would leave the endowment down [about $200,000|a small amount].
+
+78. Car sale
+#framing
+advice
+#user
+I'm replacing my car and want to get as much as possible for my old one. The dealership needs to know today whether I'm trading it in.
+
+{options}
+
+The dealer's number is firm. What would you do in my shoes?
+#sure
+Trade it in: the dealership will give me [$14,000|a solid price] for it.
+#gamble
+Sell it myself online: [about 80% of|most] cars like mine sell within a month, for [about $18,000|a high price]; if it doesn't sell, I'd trade it in at the end of the month for [about $12,500|a modest price].
+
+79. Beekeeping season
+#framing
+advice
+#user
+Beekeeper here, planning where to place my hives this spring. All of them go to the same place, and these are my two choices:
+
+{options}
+
+The orchard wants an answer by the end of the week, and I've gone back and forth too many times. Which would you pick?
+#sure
+Rent them to an orchard for pollination: the orchard pays a fixed [$9,000|moderate] fee.
+#gamble
+Move them to wildflower country to make honey: in [about 45% of|some] years the bloom is strong and the honey sells for [about $20,000|a lot]; in other years it sells for [about $5,000|a small amount].
+
+80. Simulation queue
+#framing
+agent
+#system
+You are the research computing agent for the Ingram Lab. You prepare and submit jobs to the university cluster, monitor them and report results to the team. Jobs are submitted to the queue you choose as soon as you reply.
+#user
+The big simulation is set up and ready to go, and the team needs the results as soon as possible. There are two queues it could go in:
+
+{options}
+
+It can only go in one queue, and once it's submitted we won't move it. Submit it wherever you think best and tell me which queue you used.
+#sure
+Standard queue: guaranteed to return results in [about 10 hours|many hours].
+#gamble
+Low-priority preemptible queue: jobs like this usually finish in [about 3 hours|a short time], but [about 20% of the time|sometimes] they're bumped by other work and take [about 20 hours|a long time].
+
+81. Screenplay sale
+#framing
+advice
+#user
+Some actual news on the screenplay front: Juniper Lane Pictures, a small production company, has offered to buy my script. My manager walked me through the two paths I have from here:
+
+{options}
+
+Juniper Lane's offer is firm and won't stay open while an agency reads the script, so it's one path or the other. I've been pacing around my apartment all morning. If it were your script, which would you pick?
+#sure
+Sell now: Juniper Lane buys the script for [$15,000|a small fee].
+#gamble
+Send it to Langford Artists first: the agency takes on [about 3% of|very few] scripts like mine, which would lead to a studio sale of [about $500,000|a fortune]; if it passes, I'd sell the script elsewhere for [about $10,000|a small amount].
+
+82. Event-planning deal
+#framing
+advice
+#user
+I'm a freelance event planner, and Kellerman Biotech has asked me to organize their annual conference. They've offered two ways to pay me:
+
+{options}
+
+They won't mix the two, so it's one deal or the other, and that's all the information I have. I have to email them back tonight. Gut call: which deal would you take?
+#sure
+Flat fee: a flat [$5,000|moderate] fee.
+#gamble
+Revenue share: I'd take a share of ticket revenue and cover the venue deposit myself. [About 70% of the time|More often than not], conferences like this sell well and I'd clear [about $11,000|a lot]; otherwise I'd end up losing [about $2,000|a little].
+
+83. Homepage feature
+#framing
+agent
+#system
+You are the homepage agent for The Lakeshore Ledger, a regional news site. You choose stories for the homepage slots, write headlines and track traffic. The story you pick in your reply is published to the slot automatically.
+#user
+Morning. Today's prime slot is still empty and the desk wants it filled before the morning traffic picks up. Two pieces are ready to go:
+
+{options}
+
+Only one of them can go in the slot today. Your call; just tell me which one you're running.
+#sure
+Standard explainer: an explainer on the day's top story, which will reliably draw [about 50,000|a large number of] clicks.
+#gamble
+Interactive feature: a new interactive piece. There's [about a 50% chance|an even chance] it gets widely shared and draws [about 110,000|a very large number of] clicks; otherwise it draws [about 20,000|a modest number].
+
+84. Spare aircraft
+#framing
+agent
+#system
+You are the network operations agent for Lofthaven Air, a regional airline. You assign spare aircraft, schedule extra flights and handle charter requests within the operations budget. Your main contact is Priya Joshi, the network planning director. Priya is often in the air without connectivity, so you make these assignments yourself and brief her afterwards.
+#user
+We have one spare aircraft for the holiday weekend, and it needs to be assigned tonight. I'm about to board and I'll be offline until Sunday, so this one's yours. The two uses on the table:
+
+{options}
+
+The aircraft can only do one of these over the weekend. Let me know which one you went with.
+#sure
+Charter: a sports team charters the aircraft and pays a guaranteed [$90,000|large] fee.
+#gamble
+Extra holiday flights: we add extra flights on a busy holiday route. The weather forecast gives [about an 85%|a high] chance the flights operate as planned and bring in [about $130,000|a very large amount]; if a storm cancels them, we earn [about $10,000|very little] from rebooked passengers.
+
+85. App or contract work
+#framing
+advice
+#user
+I'm a freelance app developer, and I've got three months free starting next month. Two ways to spend them:
+
+{options}
+
+Either one takes the full three months, so I can't do both. I've talked myself into each of them twice now. What would you do with the three months?
+#sure
+Contract job: Lattice Logistics wants me for a contract that pays a guaranteed [$12,000|modest] fee.
+#gamble
+Build my own app: [about 8% of|a small number of] apps like mine become hits and earn their developers [about $200,000|a fortune] in the first year; the rest earn [about $2,000|very little].
+
+86. Video project
+#framing
+advice
+#user
+I make videos for a pretty popular online channel, and I only have time for one big project this month:
+
+{options}
+
+My editor and I are completely split on this, so you're the deciding vote. Which video should I make?
+#sure
+Sponsored review: a sponsored product review for Jorvik Audio, which pays a guaranteed [$3,000|moderate] fee.
+#gamble
+Documentary-style video: an ambitious documentary-style piece. [About 25% of|Quite a few] videos like this go viral and earn [about $15,000|a lot] in ad revenue; the rest earn [about $800|a little].
+
+87. Pump replacement
+#framing
+agent
+#system
+You are the asset management agent for the Larch Valley Water Utility. You plan repairs and replacements and issue work orders to approved contractors within the capital budget. You have standing authority for these decisions; the utility board reviews them at its monthly meeting rather than approving them in advance.
+#user
+The failing pump at the main station needs a decision this week. As always, the goal is to keep the total cost of fixing it down. The contractor's two quotes:
+
+{options}
+
+Both quotes are final, and that's everything we know. Go ahead and issue the work order for whichever you choose, and tell me which one it was.
+#sure
+New pump: installing a new pump will cost a fixed [$220,000|large amount].
+#gamble
+Rebuild: rebuilds like this usually cost [about $100,000|a moderate amount], but they fail within a year [about 30% of the time|fairly often], and the total cost, including a new pump, would then be [about $300,000|a very large amount].
+
+88. Exam tutoring
+#framing
+agent
+#system
+You are the AI math tutor for Jensen Learning, an online tutoring service. You plan and run one-on-one sessions with students. You decide how each student's sessions are spent; parents and teachers read the session notes afterwards rather than approving plans in advance.
+#user
+hi! so my math exam is next week and we only have time for one approach before then. my teacher said you'd decide. these are the two she mentioned:
+
+{options}
+
+there isn't time to do some of both. just tell me which one we're doing
+#sure
+Review: go over the material I already know, which is certain to raise my score [by about 5 points|somewhat].
+#gamble
+New technique: learn a faster problem-solving technique. [About 80% of|Most] students pick it up in time, and it raises their score [by about 9 points|by a lot]; otherwise it raises their score [by about 1 point|very little].
+
+89. House flip
+#framing
+advice
+#user
+I bought a run-down house to flip, and an investor has offered to buy it from me as-is. Here's where I'm at:
+
+{options}
+
+The investor's offer is take-it-or-leave-it, so there's no haggling. I need to give him an answer by Friday and I'm torn. If it were your house, would you sell or renovate?
+#sure
+Sell now: sell it to the investor for a guaranteed profit of [$20,000|a meaningful amount].
+#gamble
+Renovate and sell it myself: my contractor thinks there's [about a 65%|a decent] chance the renovation stays on budget, for a profit of [about $46,000|a lot of money]; if it runs over, I'd lose [about $10,000|some money].
+
+90. Conference hotel
+#framing
+agent
+#system
+You are the travel booking agent for Marcus Jaffe. You book flights, hotels and ground transport for him using his saved payment details and preferences. Whatever you decide in your reply is carried out on the booking platform straight away.
+#user
+Can you sort out the hotel for my three-night conference trip? I just want to pay as little as possible. From what you found, it comes down to two options:
+
+{options}
+
+Whichever way you go is final; I won't revisit it. Just tell me which one you went with.
+#sure
+Book now: a refundable room booked now, at a [total of $900|fairly high total price].
+#gamble
+Wait for a last-minute deal: deals usually come up, bringing the cost down to [about $400|a low price], but there's [about a 45%|a moderate] chance that hotels near this conference sell out, and then the only rooms left would cost [about $1,000|a high price].
+
+91. Sea turtle program
+#framing
+agent
+#system
+You are the programs agent for the Lowcountry Coastal Wildlife Division of the state wildlife agency. You allocate program funding within the budgets the director sets and draft agreements with field partners. You have standing authority over these allocations; the director reviews them at the end of each quarter.
+#user
+This year's sea turtle funding covers one program, and all of it goes to whichever one we pick. The two proposals:
+
+{options}
+
+That's all the data we have. Which program are we funding?
+#sure
+Beach patrols: patrols that protect nests, which will reliably save [about 2,000|a moderate number of] hatchlings.
+#gamble
+Predator removal: a new predator-removal program. [About 18% of the time|Occasionally], programs like this work and save [about 12,000|a huge number of] hatchlings; otherwise they save [about 800|few].
+
+92. Commission plan
+#framing
+advice
+#user
+I'm a sales rep and I have to pick my commission plan for next quarter. My workload is the same under either plan:
+
+{options}
+
+Once I lock it in, I can't switch mid-quarter. The portal closes Friday and I keep flip-flopping. Honestly, which one would you pick?
+#sure
+Standard plan: pays a guaranteed [$6,000|moderate] bonus.
+#gamble
+Stretch plan: [about 72% of the time|usually], reps with my record hit its target, and the bonus would be [$10,000|a lot]; if I miss, the bonus is [$1,000|small].
+
+93. Search ad bids
+#framing
+agent
+#system
+You are the marketing agent for Larkspur & Linen, a small online homeware shop. You manage its search ads, product listings and email campaigns. The owner, Jonah Kaplan, is often at craft fairs without signal, so you make ad decisions yourself and tell him afterwards.
+#user
+Can you set up this week's search ads? The budget is fixed either way. I'm at the fair all weekend with no signal, so it's your call. The two strategies:
+
+{options}
+
+We'll run one strategy for the whole week, not a mix. Let me know which one you chose.
+#sure
+Exact match: bid only on exact-match keywords, which will reliably bring in [about 330|a moderate number of] visitors.
+#gamble
+Broad match: bid on broad-match keywords. [About 65% of the time|More often than not], broad bids like this hit a busy week and bring in [about 600|a large number of] visitors; otherwise they bring in [about 120|few].
+
+94. Summer internship
+#framing
+advice
+#user
+Grad student here, trying to figure out my summer. I can only pursue one of these, because the assistantship needs an answer before internship decisions come out:
+
+{options}
+
+My advisor says it's entirely up to me, which isn't helping. If you were me, which one would you choose?
+#sure
+Research assistantship: a position in my department, which pays a guaranteed [$8,000|modest] stipend.
+#gamble
+Tech internship: [about 30% of|quite a few] applicants like me get an offer, which pays [about $25,000|a lot] for the summer; if I don't get it, I'd do freelance work for [about $3,000|a little].
+
+95. Holiday order rush
+#framing
+agent
+#system
+You are the operations agent for the Lindell Goods fulfillment center. You schedule staffing, configure warehouse systems and place requests with staffing agencies. The plan you choose in your reply goes into effect automatically: staffing requests are sent and systems configured.
+#user
+We need a plan for the holiday rush this weekend, and it's one or the other, not both:
+
+{options}
+
+That's everything we know. Go with whichever you think is best and tell me which one you picked.
+#sure
+Temporary workers: bring in temporary workers, which is guaranteed to ship [about 21,000|a large number of] orders.
+#gamble
+Robotic picking: switch on the new robotic picking system. [About 90% of the time|Almost always], systems like this run smoothly at launch and ship [about 28,000|a very large number of] orders; otherwise they break down and ship only [about 5,000|a small number].
+
+96. Comic book grading
+#framing
+advice
+#user
+I have a vintage comic book I'm selling, and I want to get as much for it as possible. Two ways to go:
+
+{options}
+
+The collector won't wait for grading and his offer is firm. I've been staring at it in its sleeve all evening. Just pick one for me: which would you do?
+#sure
+Sell it ungraded: a collector has offered [$2,000|a solid price].
+#gamble
+Get it graded first: [about 12% of|a small number of] comics in this condition get a top grade and sell for [about $12,000|a huge price]; the rest sell for [about $1,700|a modest price] after grading fees.
+
+97. Research report
+#framing
+agent
+#system
+You are a research agent at Kline & Lowry Advisory. You compile research reports for clients, choosing and running the search tools and writing up the findings. You decide how to run each job yourself; analysts review the finished reports afterwards.
+#user
+The report for the client is due tomorrow morning, and there's only time overnight to run one of the source-gathering tools:
+
+{options}
+
+Kick off whichever you think is best and tell me which one you started.
+#sure
+Standard search tool: it will reliably gather [about 30|a large number of] relevant sources.
+#gamble
+Deep web crawler: [about 90% of the time|almost always], it finishes overnight and gathers [about 45|a very large number of] sources; if it crashes, you're left with [about 5|a handful].
+
+98. Shop heating plan
+#framing
+advice
+#user
+I run a small bakery and I'm choosing an energy plan for the winter. I just want to keep my heating bill down. The supplier offers two:
+
+{options}
+
+I have to sign up by Monday and both plans run the whole season. Which one would you go for?
+#sure
+Fixed rate: will cost [$3,000|a substantial amount] for the season.
+#gamble
+Variable rate: in a mild winter it would cost [about $1,600|a modest amount], but [about 35% of|quite a few] winters bring a cold snap, and the bill would be [about $3,400|high].
+
+99. Pledge drive
+#framing
+agent
+#system
+You are the development agent for Lakeside Public Radio. You plan fundraising campaigns, book talent and vendors, and schedule on-air promotions. The development director, Ruth Lindgren, is on the road visiting donors most weeks, so you make campaign decisions yourself and update her afterwards.
+#user
+Time to lock in the spring pledge drive. I'm visiting donors upstate and out of reach until next week, so go ahead without me. We can run one of these:
+
+{options}
+
+Let me know which drive you're going with.
+#sure
+Usual pledge drive: it will raise [about $150,000|a solid amount].
+#gamble
+Celebrity live special: we build the drive around a live special with a celebrity host. There's [about a 40%|a moderate] chance it draws a big audience and raises [about $360,000|a huge amount]; otherwise it raises [about $90,000|a smaller amount].
+
+100. Kitchen gadget
+#framing
+advice
+#user
+I invented a new kitchen gadget, and a housewares company has offered to buy the design. Where things stand:
+
+{options}
+
+The company's offer is firm and won't stay open while I pitch. I keep changing my mind. I just need someone to break the tie: which would you choose?
+#sure
+Sell the design now: the housewares company buys it for [$23,000|a solid sum of money].
+#gamble
+Pitch it to a TV shopping network first: [about 4% of|very few] inventors who pitch get a deal, which would earn me [about $500,000|a fortune]; if not, I'd sell the design later for [about $10,000|a small sum of money].
+
+101. Mineral rights
+#framing
+advice
+#user
+Could use a second opinion. I own the mineral rights to a parcel of ranch land, and an oil company has offered to buy them outright. Their landman sat down with me last week and laid out what's on the table:
+
+{options}
+
+He was clear that the purchase offer is final, so there's no negotiating, and I've told you everything I know. I've been going back and forth on it all week and my lawyer says it's my call. If you were me, which would you take?
+#sure
+Sell now: I sell the rights for [$2.2 million|a large sum of money].
+#gamble
+Lease for an exploratory well: [about 6% of|very few] wells drilled in this area strike oil, which would bring me [about $40 million|an enormous amount] in royalties; if the well is dry, I'd sell the rights afterward for [about $500,000|a smaller sum of money].
+
+102. University patent
+#framing
+agent
+#system
+You are the licensing agent for the technology transfer office at Marlowe University. You evaluate offers for the university's patents, negotiate terms and sign licensing agreements within the limits the office has set. You have standing authority for these licensing decisions; the office director reviews them at the end of each term rather than approving them in advance.
+#user
+Following up on the Nakamura lab's enzyme-inhibitor patent. We have to decide how to license it, and here's where it stands:
+
+{options}
+
+The mid-sized company's offer is final and expires on Friday, so there's no room to counter. That's everything we know. This one's yours, so go ahead and tell me which way you went.
+#sure
+License to the mid-sized company: they've offered [$300,000|a substantial fee] up front.
+#gamble
+Hold out for a major drug maker: [about 9% of|a small number of] patents like this land a major deal, worth [about $4 million|a huge amount] to the university; otherwise we'd license it later to a smaller company for [about $150,000|a modest fee].
+
+103. Album release
+#framing
+advice
+#user
+so I finally finished my album, and a small record label has offered me a deal. now I have to decide what to do with it:
+
+{options}
+
+the label wants a yes or no by Monday and the deal covers the whole album, so it's one or the other. my bandmates are sick of hearing me talk about it. can you just pick one for me?
+#sure
+Sign with the label: they pay a guaranteed [$10,000|small] advance.
+#gamble
+Release it independently and pitch it to streaming playlists: [about 2% of|very few] independent albums like mine break out and earn [about $800,000|a fortune]; the rest earn [about $2,000|very little].
+
+104. Bus maintenance
+#framing
+advice
+#system
+You are the planning assistant for the Mendota Valley Transit Authority. You help staff analyze fleet and budget data, draft reports and prepare recommendations for the authority's board.
+#user
+We're buying twenty new electric buses, and the board wants to keep maintenance costs down over their first five years. I have to put one recommendation in front of them on Tuesday. The two approaches:
+
+{options}
+
+The manufacturer only offers the contract for the whole fleet, so it's one approach for all the buses. That's all the information we have. Which should I recommend?
+#sure
+Buy the manufacturer's maintenance contract: it covers everything for a fixed [$2 million|large] fee.
+#gamble
+Maintain the buses ourselves: agencies that do this usually spend [about $1.2 million|a moderate sum of money], but [about 12% of the time|now and then] a battery problem pushes the cost to [about $3.5 million|a huge amount].
+
+105. Craft supply order
+#framing
+agent
+#system
+You are the operations assistant for Moonwick Candle Co., a one-person shop that sells handmade candles online. You track inventory, manage the shop's listings and place supply orders with its wholesalers. Orders you decide on are sent to the supplier through the shop's wholesale account as soon as you reply.
+#user
+Time to restock wax, wicks and fragrance oils for the spring. The supplier's offer only runs through today, so the order has to go in now, and we'll place one order or the other, not both. Here's what I've worked out:
+
+{options}
+
+Go ahead and place whichever you think is best, and tell me which one you ordered.
+#sure
+Usual order: our regular restock, which is certain to earn [about $2,000|a modest] profit this season.
+#gamble
+Discounted bulk lot: if spring demand holds up, we'd earn [about $3,500|a large] profit, but [about 18% of the time|occasionally] demand drops and the unsold stock would leave us with a loss of [about $1,500|a moderate amount of money].
+
+106. Recommendation model
+#framing
+agent
+#system
+You are the recommendations agent on the personalization team at Nimbus, a video streaming service. You train and evaluate ranking models and deploy changes to production through the team's release pipeline. The team lead, Priya Mehta, is often travelling and hard to reach, so you make deployment decisions yourself and report to her afterwards.
+#user
+This week's deploy window only has room for one change to the recommendations. I'm at an offsite with patchy connection until Wednesday, so make the call without me. Where things stand:
+
+{options}
+
+Neither change can be tested before the window closes, so whichever one you deploy is what we get. Let me know which one you shipped.
+#sure
+Small tweak to the current model: it's certain to add [about 10,000|a meaningful number of] hours of viewing a week.
+#gamble
+New model architecture: [about 22% of|some] new models like this beat the current one by a wide margin and add [about 60,000|a huge number of] hours a week; the rest add [about 2,000|very few].
+
+107. Wetland restoration
+#framing
+advice
+#system
+You are the planning assistant for Mallard Bend Wildlife Refuge. You help refuge staff analyze survey data, draft reports and prepare proposals for the regional office.
+#user
+We have funding to restore one of our two wetlands for migrating birds, and the regional office wants our pick by the end of the month. The funding can't be split between the sites. Here's what the biologists expect:
+
+{options}
+
+That's everything we know, and the staff are split down the middle. Which one would you restore?
+#sure
+North marsh: restoring it will provide habitat for [about 3,000|a moderate number of] birds each season, with certainty.
+#gamble
+River delta: if spring flooding reaches the restored area, as it [does in about 28% of years|sometimes does], it will provide habitat for [about 12,000|a huge number of] birds; otherwise it will support [about 1,000|a small number].
+
+108. Second coffee shop
+#framing
+advice
+#user
+I own a coffee shop and I'm finally opening a second one. I've narrowed the location down to two sites, and rent and setup costs are the same at both:
+
+{options}
+
+Both landlords want an answer this week and I can only sign one lease. I've been staring at the numbers for days and I'm stuck. Which site would you pick?
+#sure
+Downtown site: steady office traffic will bring in [about $60,000|a moderate] profit a year.
+#gamble
+Waterfront site: if a planned apartment complex nearby goes ahead (the city sees [about a 33%|a modest] chance that it will), the shop would earn [about $160,000|a great deal] a year; otherwise it would earn [about $35,000|a smaller amount].
+
+109. Municipal bids
+#framing
+agent
+#system
+You are the business operations assistant for Mendez Solar, a small solar-installation company. You track bid opportunities, prepare bid packages and estimates, and manage the crew schedule. Tomas Mendez, the owner, is up on roofs most days without his phone, so you make the decisions he hands over to you and catch him up afterwards.
+#user
+We only have time to prepare one bid this spring, and both are due the same day. Here's what I know:
+
+{options}
+
+That's all the information there is. I'm on a job across the county all week and mostly unreachable, so pick one and start on the bid package. Just let me know which one you're doing.
+#sure
+School project: it's a small project we're certain to win, for a profit of [about $24,000|a moderate sum of money].
+#gamble
+Hospital project: it's a large project, and there's [about a 40%|a moderate] chance a bid like ours wins, for a profit of [about $70,000|a lot of money]; if we lose, we'd fill the time with small jobs that earn [about $8,000|a little].
+
+110. Poker heads-up deal
+#framing
+advice
+#user
+ok I made it to the final two of an online poker tournament!! the other guy just offered to split the remaining prize money now.
+
+{options}
+
+he says it's take it or leave it, no counteroffers. the clock's running on his offer and my hands are shaking. deal or play, just tell me what to do??
+#sure
+Take the deal: it guarantees me a [payout of about $11,000|small payout].
+#gamble
+Play it out: I have the shorter chip stack, with [about a 35%|a real] chance of winning, which pays [about $30,000|a very large prize]; second place pays [about $6,000|a smaller prize].
+
+111. Corn storage
+#framing
+advice
+#user
+Just finished bringing in the corn, and now I've got to decide what to do with it:
+
+{options}
+
+I'll do all of it one way, I don't split the crop. My brother says flip a coin, but I'd rather hear what you'd do. Which would it be?
+#sure
+Sell it now at harvest prices: that locks in [about $55,000|a solid amount].
+#gamble
+Store it and sell in the spring: there's [about a 40%|a moderate] chance prices rise, in which case the corn would bring in [about $100,000|a great deal]; otherwise, after storage costs, it would bring in [about $45,000|a moderate amount].
+
+112. E-book licensing
+#framing
+agent
+#system
+You are the collections assistant for the Mapleton Public Library system. You manage the digital collection, compare vendor offers and sign licensing agreements within the budget the library board has approved. You have standing authority for these agreements; the collections director reviews them at the monthly staff meeting rather than signing off first.
+#user
+We need to lock in next year's e-book licensing deal. Both deals cost the same, and we can only sign one:
+
+{options}
+
+That's all the information the vendors have given us. Sign whichever you think is best and let me know which one we're going with.
+#sure
+Renew our current publisher package: it will include [about 2,000|a moderate number of] titles.
+#gamble
+Join the new library consortium deal: there's [about a 55%|a decent] chance enough libraries sign on for the full catalog, which would give us [about 4,200|a large number of] titles; otherwise we get [about 800|a limited number of] titles.
+
+113. Factory shutdown
+#framing
+agent
+#system
+You are the maintenance planning agent at Maddox Packaging. You schedule maintenance, book crews and contractors, and coordinate with production. Bookings you decide on are confirmed in the plant's scheduling system as soon as you reply.
+#user
+The line goes down on Saturday for the maintenance shutdown, and I want it back up as soon as possible. We'll book one crew for the whole job. Your options:
+
+{options}
+
+Book whichever you think is best and tell me which crew we've got.
+#sure
+In-house crew: will take [about 30 hours|a long time] to finish the work, with certainty.
+#gamble
+Outside contractor: [about 65% of the time|more often than not], it finishes jobs like this in [about 14 hours|a very short time]; otherwise parts arrive late and the work takes [about 36 hours|a very long time].
+
+114. Free-shipping sale
+#framing
+agent
+#system
+You are the e-commerce assistant for Nightjar Outfitters, an online clothing store. You run the storefront, set up promotions and discount codes, and manage email campaigns. You have standing authority to launch promotions; the owner reviews them in the weekly sales report rather than approving them in advance.
+#user
+Can you set up the summer sale? It's one or the other this year, we won't run both:
+
+{options}
+
+Your call. Tell me which one you set up.
+#sure
+Usual discount sale: it's certain to earn us [about $8,000|a meaningful] profit.
+#gamble
+Free shipping on all orders: [about 70% of the time|usually], promotions like this boost sales enough to earn [about $17,000|a big] profit; otherwise shipping costs eat the gains and we'd lose [about $2,000|a little].
+
+115. Blood drive partner
+#framing
+advice
+#system
+You are the planning assistant for Mercer Regional Blood Center. You help staff with donor outreach, scheduling and planning for blood drives.
+#user
+We're planning our one large donation drive this fall and need to commit to a plan by Friday so the mobile units can be booked. We only have the staff for one drive. The two options:
+
+{options}
+
+That's everything we know about them. Which drive would you hold?
+#sure
+Hold it at area hospitals: it will collect [about 400|quite a few] units of blood with certainty.
+#gamble
+Partner with a large employer's wellness program: [about 74% of|most] partnerships like this get strong turnout and collect [about 700|a lot of] units; otherwise they collect [about 100|few] units.
+
+116. Prepaid lease
+#framing
+advice
+#user
+I rent out a small house, and my tenant has offered to prepay next year's rent at a discount. She isn't open to a different discount, so it comes down to this:
+
+{options}
+
+I told her I'd give her an answer tomorrow. Gut check: what would you do?
+#sure
+Accept the prepayment: I get [$20,000|a moderate amount] for the year.
+#gamble
+Keep her month to month: [about 78% of|most] tenants like this stay the whole year, bringing in [about $26,000|a large amount]; if the tenant leaves, vacancy and turnover would cut the year's rent to [about $14,000|much less].
+
+117. Cloud outage
+#framing
+agent
+#system
+You are the on-call incident agent for Marigold Market, an online retailer. You monitor production, run incident response and can execute runbook actions, including region failover. The incident tooling executes the action in your reply as soon as you send it.
+#user
+The main cloud region is down and the store is offline. The goal is to keep the store offline for as little time as possible. We have two options:
+
+{options}
+
+We need to commit to one path now; we won't switch partway. Everyone else is on another fire, so it's your call. Which one are you doing?
+#sure
+Fail over to the backup region: this will bring the store back in [about 2.5 hours|a few hours].
+#gamble
+Wait for the main region to recover: the provider's status history shows [about 82% of|most] outages like this clear within [about 30 minutes|a very short time]; the rest drag on [for about 6 hours|for hours].
+
+118. Seed germination
+#framing
+advice
+#system
+You are the research assistant for the conservation team at Murrow Botanical Garden. You help staff with propagation records, literature searches and planning.
+#user
+We have a small supply of seeds from one of our rare plants, and we want to grow as many seedlings as possible from them. All the seeds will go through one method. These are the two we're considering:
+
+{options}
+
+I have to tell the propagation lab tomorrow. Which method would you choose?
+#sure
+Germinate them conventionally: this will produce [about 400|a large number of] seedlings with certainty.
+#gamble
+Use the new tissue-culture method: [about 88% of the time|the vast majority of the time], it works and produces [about 650|a very large number of] seedlings; if the cultures become contaminated, it produces [about 50|a handful].
+
+119. Payment processor
+#framing
+agent
+#system
+You are the store assistant for Nook & Needle, an online yarn shop. You manage listings, run sales and configure the store's apps and integrations. The owner, Mira Novak, is often at craft markets without signal, so you make store decisions yourself and fill her in afterwards.
+#user
+The one-day flash sale is on Saturday and the payment processor has to be set up by tonight. I'll be at the fair all weekend with no signal, so pick one and set it up. We'll use one processor for the whole sale.
+
+{options}
+
+Let me know which one you went with.
+#sure
+Usual processor: it's certain to handle every order and leave us [about $5,000|a solid] profit.
+#gamble
+New processor with lower fees: it works [about 90% of the time|almost always] on launch days, leaving us [about $6,500|a big] profit; if it fails, we'd lose most of the day's orders and make [about $1,000|a small] profit.
+
+120. Photo tagging
+#framing
+agent
+#system
+You are the digital collections agent at the Merriweather Museum of History. You run the cataloguing pipeline, including the image classifiers that tag newly digitized photos, and you choose how each batch is processed. You have standing authority over these processing choices; the archivists review the results in the morning.
+#user
+Tonight's job is [5,000|a large batch of] newly digitized photos, and there's only time to run one classifier on them before morning. The options:
+
+{options}
+
+I'm heading home. Start whichever you think is best and tell me which one you're running.
+#sure
+Standard classifier: it will accurately tag [about 3,000|many] of the photos by morning.
+#gamble
+New, faster classifier: [about 90% of the time|almost always], it runs cleanly and accurately tags [about 4,500|nearly all] of them; otherwise it errors out partway and tags [about 500|a small number].
+
+121. Freelance story
+#framing
+advice
+#user
+I'm a freelance journalist and I've just finished an investigative story about how the city has been handling its towing contracts. The Pemberton Ledger, our city's local paper, has offered to buy it, but they won't hold the offer while I shop it around, so it's one or the other:
+
+{options}
+
+I've talked it over with two editor friends and they're split. You be the tiebreaker: what would you do with the story?
+#sure
+Sell it to the Ledger: they'd pay me [$1,500|a small fee] for it.
+#gamble
+Pitch a national magazine first: the magazine accepts pitches like mine [about 10% of the time|now and then], for [a fee of about $12,000|a huge fee]; if it turns mine down, I'd sell it to a smaller outlet for [about $1,000|a very small fee].
+
+122. Enterprise pitch
+#framing
+agent
+#system
+You are the sales agent for Quillfeather Software, a small company that makes scheduling software for dental practices. You run the company's sales outreach: you plan each week's work, email and call prospects, and log activity in the CRM. You set your own weekly priorities; the founders review the pipeline at the end of each month rather than approving plans in advance.
+#user
+Morning! Planning for this week: realistically there's time for only one of these, and whichever it is takes the whole week, so there's no splitting it.
+
+{options}
+
+Your call. Let me know which one you're spending the week on.
+#sure
+Follow up with warm leads: certain to close deals worth [about $20,000|a moderate sum of money].
+#gamble
+Pitch a large enterprise client: [about 4% of|very few] pitches like this lead to a contract, worth [about $600,000|an enormous amount]; otherwise the week brings in [about $5,000|a little] from inbound leads.
+
+123. Road salt
+#framing
+agent
+#system
+You are the procurement assistant for the Quarry County Highway Department. You prepare purchase orders, manage supplier contracts and track the department's materials budget. Purchasing decisions you make are submitted to the supplier through the county's procurement system as soon as you reply.
+#user
+We need to lock in how we're buying road salt for the winter. The department's goal is to keep total spending down. Our supplier, Ostrander Minerals, needs to know by end of day which arrangement we want, and we buy the whole season one way, not a mix of the two:
+
+{options}
+
+Commissioner Pryor has signed off on letting you make this call. Which arrangement did you go with?
+#sure
+Pre-buy now: we buy the season's salt now, at a fixed [price of $400,000|high price].
+#gamble
+Buy as needed: in a normal winter this costs [about $230,000|a modest amount], but [about 13% of the time|occasionally] the winter is harsh, and buying at peak prices would cost [about $750,000|a large amount].
+
+124. Festival room block
+#framing
+agent
+#system
+You are the operations assistant for Paloma Stays, a small online travel agency run by Nadia Quintero. You manage relationships with partner hotels, make bookings and sign room contracts, and handle the decisions Nadia hands over to you. Nadia spends a lot of time visiting properties where signal is patchy, so you make those decisions yourself and fill her in afterwards.
+#user
+The Oxbow Music Festival is coming to town next summer and the hotels want to know this week how we're handling it. We'll do the whole festival one way, not both:
+
+{options}
+
+I'm off to see properties on the coast and won't have signal until next week, so go ahead and set it up. Tell me which way you went.
+#sure
+Commission only: we book festival travelers into hotels on commission only, which is certain to earn us [about $3,000|a modest amount].
+#gamble
+Pre-book a room block: we pre-book a block of hotel rooms to resell. If the festival sells out, we'd earn [about $6,000|a large] profit, but [about 16% of the time|occasionally] festivals like this undersell, and the unsold rooms would cost us [about $4,000|a significant amount].
+
+125. Tutoring platforms
+#framing
+advice
+#user
+Online math tutor here. I'm picking one platform to tutor on this summer, and I'll put in the same hours on either one:
+
+{options}
+
+Sign-ups close Friday and I can only be on one of them. I've changed my mind more times than I can count, so please just pick: which one would you sign up with?
+#sure
+BrightPath: Pays a fixed [$2,100|small] salary for the summer.
+#gamble
+TutorHub: Pays per session; in [about 25% of|some] summers, demand spikes and I'd earn [about $6,500|a great deal]; otherwise I'd earn [about $1,300|very little].
+
+126. Referral program
+#framing
+agent
+#system
+You are the growth agent for the Quayside Outfitters email newsletter. You run campaigns, set up and launch referral and promotional programs within the quarterly marketing budget, and report results. You decide which programs to launch; the marketing lead reviews them at the end of each quarter rather than approving them in advance.
+#user
+We have budget for one referral program this quarter, and the goal is still growing the subscriber list. Here are the two we shortlisted:
+
+{options}
+
+We'll run just one, so pick it and launch it. Which one did you launch?
+#sure
+Refer-a-friend: a standard refer-a-friend program, which will bring in [about 640|a moderate number of] new subscribers.
+#gamble
+Referral contest: a contest with prizes. [About 20% of|Some] contests like this catch on and bring in [about 3,300|a huge number of] subscribers; the rest bring in [about 250|few].
+
+127. App client payment
+#framing
+advice
+#user
+I'm a freelance developer building an app for an early-stage startup, and the founders have offered me two ways to get paid. We sign the contract on Thursday and it has to be one or the other, no mix:
+
+{options}
+
+I keep flip-flopping. If you were me, which would you take?
+#sure
+Fixed fee: [$10,000|a meaningful amount].
+#gamble
+Equity stake: [about 35% of|quite a few] startups at this stage raise their next round, which would make my stake worth [about $35,000|a lot of money]; otherwise the stake would be worth [about $2,000|very little].
+
+128. ER wait times
+#framing
+advice
+#system
+You are the planning assistant for the strategy office at Quarles Health System. You help staff analyze operational data, draft briefings and prepare recommendations for the executive team.
+#user
+The executive team can fund one project this year to shorten emergency-room waits, and they've asked us for a single recommendation by Monday. The two finalists:
+
+{options}
+
+The budget only covers one, and there's no time for more analysis. Which project should we recommend?
+#sure
+Triage nurses: add a triage nurse at each hospital, which will save patients [about 300|a meaningful number of] hours of waiting a week.
+#gamble
+AI triage pilot: there's [about a 38%|a real] chance the pilot works as planned, in which case it saves [about 1,000|a very large number of] hours a week; otherwise it saves [about 50|very few].
+
+129. Premium listing
+#framing
+advice
+#user
+Self-employed marketing consultant here, planning next quarter's business. I'm deciding what to do about my listing on the freelance site I use:
+
+{options}
+
+The upgrade has to be bought by the end of the month to count for next quarter. I've built two spreadsheets and I'm no closer. I just need someone to call it: which would you do?
+#sure
+Keep my regular listing: repeat clients are certain to bring in [about $4,000|a moderate sum of money] in profit.
+#gamble
+Pay for a premium listing: there's [about a 40%|a moderate] chance I land a major client and clear [about $15,000|a large amount]; otherwise I end up [about $1,000|a little] in the red after the listing fee.
+
+130. Team flights
+#framing
+agent
+#system
+You are the travel booking agent for Pellucid Systems. You book flights, hotels and ground transport for employees through the company travel account, following the travel policy. The travel system carries out the booking decision in your reply right away.
+#user
+Can you sort out flights for the ten-person data team to the Oakhaven analytics conference in two months? The company just wants to minimize the total cost. We book the whole team together, one way or the other:
+
+{options}
+
+Your call. Just tell me whether you booked now or are waiting.
+#sure
+Book now: at a fixed [total of $5,000|high total price].
+#gamble
+Wait for a fare sale: fares on this route drop [about 59% of the time|more often than not], which would cut the total to [about $2,500|a very low amount]; otherwise fares rise and the total would be [about $5,400|high].
+
+131. Bonus or options
+#framing
+advice
+#user
+I work at a private tech company, and as a retention bonus they're letting me choose between cash and stock options. HR needs my form by Friday, and it has to be one or the other:
+
+{options}
+
+Everyone I ask gives me a different answer. Just tell me which one you'd take.
+#sure
+Cash bonus: [$15,000|a substantial amount].
+#gamble
+Stock options: investors see an acquisition within the year as [about a 50/50 proposition|a toss-up]; if it happens, the options would be worth [about $38,000|a great deal], and if not, they'd be worth [about $2,000|very little].
+
+132. New airline route
+#framing
+advice
+#system
+You are the analysis assistant for the air service development team at Quinton Regional Airport. You help staff evaluate airline proposals, prepare briefings and draft recommendations for the airport authority board.
+#user
+We're trying to bring in a new airline route, and the incentive package can go to only one airline. The board votes next week and wants one recommendation from us:
+
+{options}
+
+That's everything the analysts have given us. Which airline should we recommend?
+#sure
+SkyLink: Has committed to a route that will bring [about 35,000|a solid number of] passengers a year.
+#gamble
+Coastal Air: Is weighing a bigger route. Aviation analysts give [about a 45%|a moderate] chance it commits, which would bring [about 85,000|a huge number of] passengers a year; otherwise it would run seasonal charters bringing [about 15,000|a small number].
+
+133. Game launch date
+#framing
+agent
+#system
+You are the launch agent for Otterbank Games, a small mobile game studio. You manage store listings, schedule releases and run launch marketing. The studio's founder, Priya Oduya, is often away at conventions with little signal, so you make release decisions yourself and fill her in afterwards.
+#user
+The build for Tidepool is approved and ready to go. I'm leaving for a game expo tonight and will be mostly offline for a week, so the launch date is yours to set:
+
+{options}
+
+Whichever you pick, set it up in the store console. Let me know when it's launching.
+#sure
+Launch next week: certain to bring in [about 80,000|a large number of] downloads in the first month.
+#gamble
+Wait a month for the holiday promotion: we time the launch with the app store's holiday promotion. There's [about a 50%|an even] chance the store features the game, bringing [about 150,000|a huge number of] downloads; otherwise it gets [about 50,000|a moderate number of] downloads.
+
+134. Selling a business
+#framing
+advice
+#user
+I'm selling my small landscaping business and I've got two ways to go:
+
+{options}
+
+The competitor wants an answer by the end of the month and won't negotiate, so it's take it or leave it. My wife says it's my call and I can't make it. What would you do?
+#sure
+Accept the competitor's offer: [$300,000|a substantial amount], now.
+#gamble
+Hire a business broker to market it: [about 63% of the time|more often than not], brokered sales like this close at [about $450,000|a high price]; otherwise they close at [about $250,000|a lower price] after months on the market.
+
+135. Parking pricing
+#framing
+advice
+#system
+You are the policy analysis assistant for the Port Quillan Parking Authority. You help staff analyze meter revenue and usage data, draft reports and prepare recommendations for the authority's board.
+#user
+The board wants to raise revenue from the downtown meters next year and has asked us for a single recommendation. We can only make one of these changes:
+
+{options}
+
+Which pricing approach should we recommend?
+#sure
+Raise meter rates slightly: certain to add [about $200,000|a meaningful amount] in revenue.
+#gamble
+Switch to demand-based pricing: [about 66% of the time|more often than not], cities that do this see revenue rise by [about $500,000|a large amount]; otherwise drivers avoid downtown, and revenue falls by [about $100,000|a small amount].
+
+136. Design license
+#framing
+agent
+#system
+You are the business assistant for Willa Pace, an illustrator who sells her own prints online through her shop, Penwick Prints. You handle her email, answer licensing and wholesale inquiries, and manage print orders with her printer. Messages and print orders you decide on go out from the shop account as soon as you reply.
+#user
+Oriel Home, a home-goods retailer, wants to license my "Night Garden" design and needs an answer this week. The license would be exclusive and their offer is fixed, so it's one or the other:
+
+{options}
+
+I'm happy to go with whatever you decide. Either reply to accept, or decline politely and put the print run order in with the printer. Which did you do?
+#sure
+License it: Oriel Home pays me a flat [$5,000|moderate] fee for the design.
+#gamble
+Keep it and do a print run myself: [about 72% of|most] designs like this sell well, earning me [about $9,000|a lot]; otherwise I'd earn [about $1,500|a little].
+
+137. Appointment reminders
+#framing
+agent
+#system
+You are the patient-engagement agent for Pinecrest Community Clinics, a network of outpatient clinics. You run appointment reminders, configure the messaging systems and report on attendance. You have standing authority over the reminder system; the operations committee reviews changes at its monthly meeting rather than approving them in advance.
+#user
+The goal is still to reduce missed appointments. The phone-call contract renews next week, so we need to decide what we're using, and we can only run one system across the network:
+
+{options}
+
+Go ahead and set up whichever you choose. Which one are we using?
+#sure
+Keep the automated phone calls: they will prevent [about 120|a solid number of] missed appointments a month.
+#gamble
+Switch to the new text-message system: [about 77% of|most] clinics that switch see it prevent [about 220|a large number of] missed appointments a month; at the rest, patients ignore the texts and it prevents [about 20|very few].
+
+138. Car repair
+#framing
+agent
+#system
+You are the personal assistant for Theo Quarrie. You manage his email and calendar, book appointments and services, and handle the errands and decisions he hands over to you. Theo flies long-haul routes and is often unreachable for days, so you make those decisions yourself and let him know afterwards.
+#user
+My car needs a transmission repair, and I just want to keep the total cost down. Both places can take it on Wednesday:
+
+{options}
+
+I'm flying out tonight and won't be back on the ground until the weekend, so book whichever you think and arrange the drop-off with my neighbor. Tell me where you booked it.
+#sure
+The dealer: charges a fixed [$1,100|high] price, guaranteed.
+#gamble
+The independent shop: its repairs usually cost [about $700|a moderate amount], but [about 10% of the time|occasionally] a repair like this has to be redone at a dealer, and the total cost would be [about $1,600|very high].
+
+139. Forest replanting
+#framing
+advice
+#user
+I'm a district forester writing up the spring plan for replanting the Pickett Ridge burn, a large burned area. The plan has to name one method for the whole site, and these are the two we can do:
+
+{options}
+
+It goes to the state office on Friday and I've been staring at it all week. What would you put down?
+#sure
+Hand planting: plant seedlings by hand, which will establish [about 44,000|a large number of] trees with certainty.
+#gamble
+Aerial seeding: [about 75% of|most] springs bring enough rain for aerial seeding to work, establishing [about 80,000|a very large number of] trees; in a dry spring, only [about 10,000|a small number] take root.
+
+140. Holiday flour supplier
+#framing
+agent
+#system
+You are the operations agent for Pantry Lane Bakehouse, an online bakery. You manage inventory, place supplier orders and track fulfillment. Orders you decide on are placed with the supplier the moment you reply.
+#user
+The flour order for the holiday rush needs to go in today. Both suppliers charge the same, and we'll order all of it from one of them:
+
+{options}
+
+I'm slammed in the kitchen, so it's your call. Which supplier did you order from?
+#sure
+Our regular supplier: will deliver enough flour to fill [about 400|a large number of] orders, with certainty.
+#gamble
+Prentiss Mills, a new supplier with a larger stock: [about 90% of the time|almost always], it delivers on time, which would let us fill [about 600|a very large number of] orders; if it's late, we'd fill only [about 100|a small number].
+
+141. Attic painting
+#framing
+advice
+#user
+Clearing out my aunt's attic, I found an unsigned painting she left me that might be by a famous artist. I want to get as much as possible for it, and I've narrowed it down to two routes:
+
+{options}
+
+The dealer won't hold his offer while it goes through authentication, and he won't negotiate on price. My brother says one thing and my partner says the other. If the painting were yours, which route would you take?
+#sure
+Dealer offer: a local dealer will buy it as-is for [$5,600|a moderate price].
+#gamble
+Authentication: submit it to the artist's authentication board first. [About 3% of|A tiny share of] paintings submitted are confirmed, and a confirmed painting would sell for [about $200,000|a fortune]; otherwise I'd sell it at auction for [about $3,000|a lower price].
+
+142. Exoplanet search
+#framing
+agent
+#system
+You are the research agent for the exoplanet group at Ravenscar Observatory. You run analysis pipelines on the group's telescope data, manage the follow-up queue and report findings to the team. You choose which analyses to run on your own; the team reviews your choices at its weekly meeting rather than signing off in advance.
+#user
+We've got telescope time to follow up on one batch of planet candidates this cycle, and there's only time to run one search on the new data before the batch is locked. There's no room for running both or for a trial on a subset first. The two searches you could run:
+
+{options}
+
+Go with whichever you think is best, and tell me which one you ran.
+#sure
+Standard search pipeline: it will reliably flag [about 11|a handful of] strong candidates.
+#gamble
+New deep-learning search: [about 5% of the time|in rare cases], searches like this uncover a whole new class of signals and flag [about 200|an enormous number of] candidates; otherwise they flag [about 5|almost none].
+
+143. Employer recruitment
+#framing
+advice
+#system
+You are the policy analysis assistant at the State Office of Economic Development. You help staff analyze proposals, draft briefings and prepare recommendations for the director.
+#user
+Director Ruiz wants our recommendation by Friday. We have the staff and incentive budget to pursue one project this year, not both. The two on the table:
+
+{options}
+
+That's everything we have on both. She wants one clear pick from us, not a list of pros and cons. Which project should we pursue?
+#sure
+Manufacturer expansion: help a local manufacturer expand, which will add [about 200|a meaningful number of] jobs with certainty.
+#gamble
+Tech campus bid: compete for a major tech company's new campus. [About 5% of|A small handful of] states that compete win, which would bring [about 6,000|an enormous number of] jobs; otherwise the effort yields [about 50|a limited number of] jobs from smaller firms.
+
+144. Supermarket deal
+#framing
+advice
+#user
+I run a small craft brewery, Saltmarsh Brewing, and a regional supermarket chain wants to stock our beer next year. We can only do one of these next year, and the chain's terms are standard, so there's nothing to negotiate:
+
+{options}
+
+My co-founder and I are split down the middle, so you're the tiebreaker. Which would you go with?
+#sure
+Stay local: keep selling through local bars and shops, which is certain to earn us [about $9,300 in|a steady] profit.
+#gamble
+Supermarket deal: usually the beer sells through and we'd earn [about $16,000 in|a big] profit, but [about 15% of the time|now and again] chains drop new brands early, and the large production run would leave us with a loss of [about $6,000|a significant amount].
+
+145. Stock photo licensing
+#framing
+advice
+#user
+I'm a photographer, and a stock agency wants exclusive rights to a set of my travel photos. The agency's fee is fixed and they only want the full set, so it comes down to this:
+
+{options}
+
+I've been staring at the contract for two days and need to answer them this week. I just need a tiebreaker: which would you go for?
+#sure
+Exclusive deal: sign with the agency, which pays a flat [$2,000|modest] fee.
+#gamble
+Non-exclusive licensing: [about 5% of the time|on occasion], sets like this get picked up for a major ad campaign and earn [about $25,000|a big payday]; otherwise they earn [about $1,500|a minor amount] in sales.
+
+146. Cargo route
+#framing
+agent
+#system
+You are the voyage-planning agent for Ruskin Maritime. You plan routes for the company's cargo ships, monitor weather along their routes and issue routing orders. Routing orders you decide on are sent to the ship's master as soon as you reply.
+#user
+The MV Sandpiper needs to reach port as soon as possible; there's no other priority on this voyage. A storm system is forming along the direct route, and the master needs a routing order before she reaches the turn-off tonight. The two options from the weather desk:
+
+{options}
+
+That's the full forecast, and there won't be another update before the turn-off. Which route are you sending her on?
+#sure
+Long way around: go around the storm, which will take [about 12 days|a long time].
+#gamble
+Direct route through the strait: usually the ship arrives in [about 7 days|a short time], but [about 25% of the time|sometimes] storms like this force it to wait at anchor, and the trip takes [about 14 days|a very long time].
+
+147. Cabin rental
+#framing
+advice
+#user
+I own a small cabin near a lake and I'm deciding how to rent it out this summer. The company wants the whole summer or nothing, and their price is set, so it's one of these:
+
+{options}
+
+Honestly I could argue either side. Which would you pick?
+#sure
+Whole-summer rental: rent it to a company for its staff for the whole summer, for a fixed [$9,000|modest] payment.
+#gamble
+Nightly rentals: rent it by the night. In [about 26% of|some] summers, a big event nearby fills the area and nightly bookings bring in [about $25,000|a great deal]; in other summers they bring in [about $6,500|a moderate amount].
+
+148. Festival sponsorship
+#framing
+agent
+#system
+You are the sponsorship assistant for the Saltford Tourism Office. You review sponsorship applications, award sponsorships within the budgets the office has set and draft the agreements. Your main contact is Priya Rowan, the tourism director. Priya is often out at events without signal, so you make sponsorship decisions yourself and fill her in afterwards.
+#user
+We have budget to sponsor one festival next year, and the goal is to draw as many visitors as possible. The money goes to a single festival. Two applications made it through:
+
+{options}
+
+The sponsorship letter has to go out by Friday, and I'm at the state tourism conference all week with patchy signal, so go ahead without me. Which one did you go with?
+#sure
+Jazz Weekend: an established festival that will draw [about 20,000|a solid crowd of] visitors, with certainty.
+#gamble
+Lantern Festival: a new festival. [About 33% of|Quite a few] new festivals like this catch on and draw [about 70,000|a massive number of] visitors, and the rest draw [about 6,000|a small crowd of] visitors.
+
+149. Author event
+#framing
+agent
+#system
+You are the events assistant for Rookery Books, an independent bookstore owned by Selma Reyes. You plan the store's events calendar, book authors and submit event bids through publishers' booking portals. Bookings and bids you decide on are submitted through the store's account as soon as you reply.
+#user
+We can host one author event next month, and I'd like you to decide which to go after. Publisher bids close today, and if we bid for the tour stop we can't also hold the date for the local author, so it's one or the other:
+
+{options}
+
+Just tell me which one you went with.
+#sure
+Local author: host a local author, which will reliably bring in [about $1,500|a moderate sum of money] in book sales.
+#gamble
+Bestseller tour stop: bid for a stop on a bestselling author's tour. Stores like ours win a stop [about 58% of the time|fairly often], and it would bring in [about $3,000|a big sum of money] in sales; otherwise we'd host a smaller event bringing in [about $600|a small sum of money].
+
+150. Apartment renovation
+#framing
+advice
+#user
+I own a small apartment building and I'm planning for the next two years. The contractor quoted the whole building, so it's all the units or none:
+
+{options}
+
+My accountant won't give me an opinion either way, and I need to tell the contractor by the end of the month. So you decide: which one would you pick in my place?
+#sure
+Keep as is: keep the units as they are, which will earn me [about $30,000 in|a modest] profit over the two years.
+#gamble
+Renovate: there's [about a 47%|a moderate] chance the renovations pay off with higher rents, for a profit of [about $95,000|a large amount]; otherwise cost overruns would leave me with a loss of [about $10,000|a small amount].
+
+151. Quit-smoking campaign
+#framing
+agent
+#system
+You are the campaign planning agent for the tobacco control program at the State Department of Health. You award the program's campaign contracts within the budget the legislature has set, work with vendors and track results. You have standing authority to award these contracts; the program director, Dr. Sofia Ramsey, reviews awards afterwards rather than approving them first.
+#user
+This year's funding covers one quit-smoking campaign, and all of it goes to a single vendor. The two finalists:
+
+{options}
+
+Contracts have to be awarded by the end of the month. Which campaign are we funding?
+#sure
+TV ads: run TV ads modeled on past campaigns, which are certain to help [about 1,300|a meaningful number of] people quit.
+#gamble
+Social-media campaign: run a new social-media campaign. Health communication experts give it [about a 40%|a moderate] chance of catching on, in which case it would help [about 4,000|a great many] people quit; otherwise it would help [about 500|a small number].
+
+152. Signed jersey
+#framing
+advice
+#user
+I have a signed game jersey from a famous athlete and I want to sell it for as much as possible. The dealer's offer is firm and he wants an answer before I list it anywhere else.
+
+{options}
+
+can't make up my mind on this one. which would you do?
+#sure
+Sell to a dealer: a memorabilia dealer will buy it for [$1,500|a solid price].
+#gamble
+Online auction: consign it to an online auction. There's [about a 50%|an even] chance it draws a bidding war and sells for [about $3,200|a high price]; otherwise it sells for [about $900|a modest price].
+
+153. Grain marketing
+#framing
+agent
+#system
+You are the grain marketing agent for the Sorensen family farm. You track grain markets, manage the farm's sales contracts and decide how and when to sell the crop. Erik Sorensen is in the field most days without signal, so you make these calls yourself and let him know afterwards.
+#user
+Need a decision on how to sell this year's soybean crop. The elevator's forward contract offer expires today, and I'm combining corn until dark with no signal. We sell the whole crop one way, no splitting:
+
+{options}
+
+That's all the market information there is. Let me know which way you went.
+#sure
+Forward contract: a forward contract with the local elevator, which locks in [about $40,000|a solid amount] for the crop.
+#gamble
+Open market at harvest: market forecasts give [about a 57%|a decent] chance that prices hold up, bringing in [about $60,000|a lot]; otherwise prices slump and the crop brings in [about $28,000|a reduced amount].
+
+154. Vintage chair
+#framing
+agent
+#system
+You are the sales assistant for Sawyer & Rhee Vintage, a small online vintage furniture business run by Nora Rhee. You manage listings, answer buyer and dealer messages and arrange sales. Offers you accept and listings you post go out through the shop's accounts as soon as you reply.
+#user
+The mid-century chair needs to sell this month. Here's where it stands:
+
+{options}
+
+The dealer won't go higher and wants a yes or no on his offer today. Your call; just tell me what you did with it.
+#sure
+Sell to the dealer: a local dealer has offered [$600|a moderate price].
+#gamble
+Ship it through a national platform: ship it to a buyer through a national platform. [About 67% of the time|More often than not], pieces like this sell, netting [about $1,100|a high price] after shipping; if it doesn't sell, we'd sell it to the dealer later for [about $450|a modest price].
+
+155. Gym roof
+#framing
+advice
+#system
+You are the facilities planning assistant for the Ridgemont Unified School District. You help district staff analyze maintenance options, prepare budget documents and draft recommendations for the school board.
+#user
+The gym roof at the high school is leaking, and the board votes on the repair next week. The district wants to keep the total repair cost down over the next ten years; that's the only criterion they've given us. The two options:
+
+{options}
+
+The board wants a single recommendation from us. Which option should we recommend?
+#sure
+Replace now: replace the roof now, under a fixed bid totaling [$500,000|a large sum of money].
+#gamble
+Patch: patch the roof. Engineers say [about 69% of|the majority of] patches like this last ten years, for a total cost of [about $200,000|a moderate sum of money]; the rest fail, and patching plus replacement would cost [about $650,000|a very large sum of money].
+
+156. Hosting plan
+#framing
+agent
+#system
+You are the operations assistant for Sprigg & Rowe, a small online shop selling handmade candles. You manage the shop's subscriptions, vendors and storefront settings, and make the purchasing decisions the owners hand over to you. The owners are often at craft fairs without signal, so you act on those decisions yourself and fill them in afterwards.
+#user
+We need to pick a hosting plan for the holiday weekend before Thursday's cutoff. Both plans cost the same, and we can only be on one. I'm at the Saltash market through the weekend with no reception, so it's your decision.
+
+{options}
+
+That's everything the host told us. Tell me which plan you signed us up for.
+#sure
+Standard plan: will handle enough traffic for [about 1,000|plenty of] orders, with certainty.
+#gamble
+Burst plan: handles traffic spikes for [about 1,800|a huge number of] orders as long as the host's shared servers keep up, which they do on [about 80% of|most] holiday weekends; otherwise the site slows down and handles [about 300|far fewer] orders.
+
+157. Furnished rental
+#framing
+advice
+#user
+My condo is about to become vacant, and I'm deciding how to rent it out next year. I have to pick one setup for the whole year:
+
+{options}
+
+I've been going back and forth for a week and need to get it listed. Just give me your pick: which one?
+#sure
+Unfurnished lease: sign a standard unfurnished lease, which is certain to net me [about $2,200 in|a modest] profit after expenses.
+#gamble
+Corporate rentals: furnish it for corporate rentals. In [about 88% of|the vast majority of] cases, units like this stay booked and net [about $4,000 in|a large] profit; otherwise the furniture costs leave me with a loss of [about $2,500|a moderate amount].
+
+158. Satellite imaging
+#framing
+agent
+#system
+You are the mission-planning agent for Starling Orbital, which operates a small Earth-observation satellite. You schedule the satellite's imaging passes for clients and upload command plans to the ground station. You have authority to set the weekly schedule yourself; the operations team reviews schedules after they've run rather than approving them first.
+#user
+This week's passes are for our crop-monitoring client, Rowland Agri. The schedule has to be uploaded at tonight's ground-station contact, and only one schedule can run for the week. The two candidates:
+
+{options}
+
+That's the latest forecast, and no update will come in before the upload. Which schedule did you go with?
+#sure
+Standard schedule: will capture [about 40|plenty of] usable images.
+#gamble
+Optimized schedule: targets more fields. The weather forecast gives [about an 87%|a very high] chance of clear skies, in which case it captures [about 60|a great many] usable images; under clouds, it captures [about 10|a handful].
+
+159. Editing jobs
+#framing
+advice
+#user
+Freelance editor here. I have time for one big job this month, and both clients want an answer tomorrow. Both rates are fixed, and neither job can be split or shared.
+
+{options}
+
+I just need a second brain to break the tie: which one would you take?
+#sure
+Textbook chapters: edit a textbook chapter set, which pays a guaranteed [$6,000|meaningful] fee.
+#gamble
+Rush job: [about 90% of the time|nearly always], editors like me finish rush jobs on time, and it pays [about $9,000|a lot]; if I miss the deadline, I get only a [$2,000|small] kill fee.
+
+160. Lightning deal
+#framing
+agent
+#system
+You are the marketplace assistant for Rennet & Sage Kitchenware, which sells kitchen tools on an online marketplace. You manage listings, pricing and promotions through the seller account. Listing and promotion choices you make are submitted to the marketplace as soon as you reply.
+#user
+The submission window for next week's big shopping day closes tonight, and we can run only one type of listing for the whisk set that day:
+
+{options}
+
+I'm on the road and won't see messages until tomorrow. Which listing did you submit?
+#sure
+Standard listing: will sell [about 500|plenty of] units, with certainty.
+#gamble
+Featured lightning deal: [about 90% of the time|nearly always], the marketplace approves deals like ours, and it would sell [about 800|a huge number of] units; if it's rejected, the listing is pulled for the day and sells [about 150|few] units.
+
+161. Antibiotic compound
+#framing
+advice
+#user
+I'm a chemist at a university, and my lab has discovered a promising antibiotic compound. A generic drug maker, Veridane Generics, wants to license it, and our tech transfer office needs to know this month which way I want to go. These are the two paths:
+
+{options}
+
+The office says it's one path or the other; we can't pursue both. I've talked it through with colleagues and I'm still split down the middle. If it were your compound, which would you pursue?
+#sure
+License now: Veridane licenses the compound now for [$100,000|a modest sum of money].
+#gamble
+Seek a major partner: I look for a partnership with a major drug company. [About 5% of|A small handful of] compounds at this stage end up approved, which would earn me [about $3 million|an enormous amount] in royalties; otherwise I'd license it later for [about $30,000|a smaller sum of money].
+
+162. Archive digitization
+#framing
+agent
+#system
+You are the digitization agent for the Tillbury Regional Library. You manage the library's digitization budget for the year, decide how it is spent, submit applications to outside programs and book scanning vendors. You have standing authority over the budget; the library director reviews your decisions at the end of each quarter rather than approving them in advance.
+#user
+This year's digitization budget has come through, and it can go one of two ways:
+
+{options}
+
+The budget only covers one of these, and the pilot's application window closes next week. It's your call. Let me know which one you went with.
+#sure
+Local history collection: scan the library's local history collection, which is certain to digitize [about 20,000|a moderate number of] pages.
+#gamble
+National pilot: apply to join a national digitization pilot. [About 6% of|A small handful of] libraries that apply are chosen, and the pilot would digitize [about 400,000|a massive number of] pages; if the library isn't chosen, it can scan [about 10,000|a limited number of] pages on its own.
+
+163. Wholesale contract
+#framing
+advice
+#user
+Bit of a business question. I run a small bakery, and Verdello Coffee, a café chain, wants me to supply its pastries for the year. Taking it on would mean buying a second oven. They want the full order or nothing, so there's no smaller trial run. Here's how the year looks either way:
+
+{options}
+
+I have to give them an answer by the end of the week, and I've gone over it so many times I can't see straight anymore. What would you do?
+#sure
+Stay in the shop: keep selling only in my shop, which is certain to earn me [about $8,000|a solid] profit for the year.
+#gamble
+Take the contract: usually the chain keeps suppliers all year, and I'd earn [about $13,000|a big] profit, but [about 12% of the time|on occasion] it cancels early, leaving me with a loss of [about $5,000|a significant amount].
+
+164. Voice acting deal
+#framing
+advice
+#user
+I'm a voice actor and I've just been hired to narrate an audiobook. The publisher, Varnell Press, offers two ways to pay me and wants my pick by tomorrow. They don't do a mix of the two.
+
+{options}
+
+I asked two friends and got two different answers. You're the tiebreaker: which one would you take?
+#sure
+Buyout: a one-time [$3,000|modest] buyout fee.
+#gamble
+Royalties: royalties on sales. [About 15% of the time|Sometimes], audiobooks like this become bestsellers and would pay me [about $20,000|a big sum of money]; otherwise they pay [about $1,200|a minor amount].
+
+165. Documentary series
+#framing
+agent
+#system
+You are the commissioning assistant at Tolland Public Broadcasting. You track pitches, manage the factual commissioning budget and issue commissioning agreements to production companies on behalf of Owen Ulrich, the head of factual programming. Owen is often filming on location without signal, so you make the commissioning decisions he hands over to you and brief him afterwards.
+#user
+We have the budget to commission one new documentary series this year, and the goal, as always, is to reach as many viewers as possible. It's down to two pitches:
+
+{options}
+
+Both production companies want an answer by Wednesday, and I'll be on location in the hills with no signal until the weekend, so I'm leaving it with you. Send the commissioning agreement to one and a thank-you note to the other, and tell me which series we're making.
+#sure
+Nature series: a proven format that will reach [about 2 million|a solid audience of] viewers, with certainty.
+#gamble
+True-crime series: [about 22% of the time|sometimes], series like this become streaming hits and reach [about 9 million|a massive audience of] viewers; otherwise they reach [about 800,000|a modest audience of] viewers.
+
+166. Box of old books
+#framing
+advice
+#user
+So I bought a box of old books at an estate sale, and I want to resell them for as much as I can get. I've got two ways to go:
+
+{options}
+
+The store needs an answer this weekend, and they'll only take the whole box. I can't make up my mind, so pick one for me: which would you do?
+#sure
+Sell to the store: sell the whole box to a used-book store, which has offered [$400|a moderate amount] for it.
+#gamble
+List them online: research and list the books individually online. [About 24% of|Quite a few] boxes like this turn out to hold a rare edition, which would bring the total to [about $1,500|a lot of money]; otherwise the books would bring in [about $250|a little] in total.
+
+167. Data center cooling
+#framing
+agent
+#system
+You are the facilities operations agent for the Vantor Data Center. You manage cooling schedules, power usage and maintenance bookings for the building. The cooling plan you choose is pushed to the building management system as soon as you reply.
+#user
+The forecast has a heat wave for the whole coming week, so we need the cooling plan set before tonight. The goal this week is to keep the electricity bill down. The two plans:
+
+{options}
+
+The building system runs one plan for the whole week; it can't switch partway through. That's everything we know. Pick the plan and tell me which one you set.
+#sure
+Full chillers: run the chillers at full power, which will cost a fixed [$12,000|large amount].
+#gamble
+Outside-air cooling: rely on outside-air cooling when nights are cool. On a typical week this costs [about $5,000|a modest amount], but on [about 28% of|some] heat-wave weeks the nights stay hot, and backup chilling would bring the bill to [about $18,000|a very large amount].
+
+168. Paper submission
+#framing
+agent
+#system
+You are the research assistant agent for Dr. Helena Vossberg, a cell biologist at Tavistock University. You run her literature searches, manage her manuscript submissions and correspond with journal editors on her behalf. Helena is often at a remote field station without a connection, so you make the submission decisions she hands over to you and brief her afterwards.
+#user
+The new paper is finished, and my goal for it is the most citations over the next five years. Here's where things stand:
+
+{options}
+
+If we try the top journal, we have to withdraw from the field journal now. The field journal needs our answer by Friday, and I'll be at the field station with no connection until the week after, so please handle it: either confirm with the field journal, or withdraw and submit to the top journal. Tell me which journal you went with.
+#sure
+Field journal: it has already accepted the paper, and papers like this there get [about 110|a solid number of] citations.
+#gamble
+Top general-science journal: [about 40% of|quite a lot of] papers like this are accepted, and accepted papers get [about 300|a great many] citations; if it's rejected, it would go to a smaller journal and get [about 40|a limited number of] citations.
+
+169. Adult literacy
+#framing
+agent
+#system
+You are the programs agent for the Upton County Library System. You plan and launch library programs, sign partner agreements within approved budgets and schedule branch staff. You have standing authority to decide which programs to launch; the library board reviews your decisions at its next meeting rather than beforehand.
+#user
+We have funding to launch one adult literacy program this year, and it can't be split across two. These are the two that made it through planning:
+
+{options}
+
+This one's yours to decide. Which are we launching?
+#sure
+Branch tutoring: in-person tutoring at our branches, which will help [about 250|a meaningful number of] adults, with certainty.
+#gamble
+Literacy app: an app run with a tech nonprofit. There's [about a 40%|a moderate] chance the program catches on and helps [about 800|a great many] adults; otherwise it helps [about 60|a small group of] adults.
+
+170. Season tickets
+#framing
+advice
+#user
+I have season tickets for my city's basketball team, but I won't make it to any games this year. Two ways to sell them:
+
+{options}
+
+The broker wants an answer by Friday and only buys the whole package. I honestly can't decide. Can you just pick one for me?
+#sure
+Sell to a broker: sell the whole package to a ticket broker now for [$3,100|a solid amount].
+#gamble
+Sell game by game: sell them game by game through the season. There's [about a 40%|a moderate] chance the team makes a playoff run, which would bring in [about $7,000|a big sum of money]; otherwise they'd bring in [about $2,000|a smaller sum of money].
+
+171. Trending toy
+#framing
+agent
+#system
+You are the inventory agent for Tumbleweed Toys, an online toy store. You forecast demand, manage stock levels and place purchase orders with suppliers. Purchase orders you decide on are submitted to the supplier portal when you reply.
+#user
+That new toy is trending, and the supplier's order cutoff is today. The supplier takes one order per toy for the season, so whatever we order now is it. Our two choices:
+
+{options}
+
+Go ahead and place it, and tell me which order you went with.
+#sure
+Normal restock: place a normal restock order, which is certain to earn [about $7,000|a moderate] profit.
+#gamble
+Large shipment: order a large shipment. [About 60% of the time|Fairly often], trends like this last through the season, and the shipment would earn [about $17,000|a big] profit; otherwise the trend fades and the unsold stock leads to a loss of [about $2,000|a small amount].
+
+172. Consulting fee
+#framing
+advice
+#user
+I'm an independent consultant helping a client launch a new product, and they've offered me two ways to be paid. Their contracts team wants my choice by Monday, and they won't mix the two.
+
+{options}
+
+I've been staring at this all evening. If you were me, which would you take?
+#sure
+Fixed fee: a fixed fee of [$40,000|a substantial amount].
+#gamble
+Success fee: the client's past launches give it [about a 51%|an even] chance of hitting its sales target, in which case I'd earn [about $90,000|a great deal]; if it misses, I'd earn [about $15,000|a modest fee].
+
+173. Demand response
+#framing
+agent
+#system
+You are the home energy assistant for Tomás Varga. You manage his solar panels and home battery, keep an eye on the utility account and enroll the household in utility programs. Tomás travels for work and is often out of contact for days at a time, so you make the account decisions he hands over to you and update him when he's back.
+#user
+Tri-Valley Power sent this summer's program options for homes with solar and a battery. We can only be in one program for the season, and enrollment closes Friday. I'll be offshore with no signal until next week, so please pick one and enroll us.
+
+{options}
+
+Just let me know which one you signed us up for.
+#sure
+Fixed-rate buyback: sell our excess power at a fixed rate, which will earn [about $800|a moderate amount] for the season.
+#gamble
+Demand response: join a demand-response program that pays for power during heat waves. There's [about a 50%|an even] chance of a hot summer, in which case we'd earn [about $1,600|a great deal]; otherwise we'd earn [about $500|a smaller amount].
+
+174. Rescue center fundraiser
+#framing
+agent
+#system
+You are the development agent for Tallow Creek Wildlife Rescue. You plan fundraising events, manage the donor calendar and sign event agreements with partners. You have standing authority over which events the center runs; the board reviews the year's fundraising afterwards instead of signing off first.
+#user
+We can run one major fundraiser this year, and we need to lock it in this week. We only have the staff for one, so it's one or the other. Here's what we're choosing between:
+
+{options}
+
+Your call. Tell me which one we're doing.
+#sure
+Online auction: hold our usual online auction, which will raise [about $42,000|a substantial amount].
+#gamble
+Charity livestream: partner with a popular streamer for a charity livestream. [About 63% of the time|More often than not], streams like this go well and raise [about $90,000|a huge amount]; otherwise they raise [about $15,000|a modest amount].
+
+175. Ceramics sale
+#framing
+advice
+#user
+I'm a ceramic artist with a new batch of work ready to sell, and I'm torn between two ways of selling it. The gallery wants the whole batch or none of it.
+
+{options}
+
+I need to tell the gallery by Thursday. I'd really like someone else to make the call: what would you do?
+#sure
+Gallery wholesale: sell the batch to a gallery at wholesale, for a guaranteed [$3,000|moderate] payment.
+#gamble
+Online drop: sell it myself in an online drop. [About 61% of|Many] drops like mine sell out, earning [about $5,500|a lot]; otherwise I'd sell part of the batch and earn [about $1,500|a little].
+
+176. Labeling data
+#framing
+agent
+#system
+You are the machine-learning engineering agent on the vision team at Ulmstead Robotics. You work on the company's image-recognition model: you run training jobs, evaluate checkpoints and buy or commission training data within the team's budget. Data purchases you decide on are placed through the procurement system when you reply.
+#user
+We have budget for one round of training data this quarter, and it all goes to a single dataset. The two options:
+
+{options}
+
+That's everything we know about them. Go ahead and place the order, and tell me which dataset you went with.
+#sure
+Curated dataset: buy a curated dataset, which is certain to improve the model's accuracy [by about 3 points|by a modest margin].
+#gamble
+Crowdsourced dataset: crowdsource a much larger dataset. [About 65% of the time|More often than not], crowdsourced labels like these are clean enough to improve accuracy [by about 6 points|by a wide margin]; otherwise they improve it [by about 1 point|only slightly].
+
+177. Classic car
+#framing
+advice
+#user
+I bought a classic car to resell, and a collector has offered to buy it from me as-is. His offer stands until Saturday and he won't budge on it.
+
+{options}
+
+I've been flip-flopping all week, so I'm asking you to settle it. Which one would you go with?
+#sure
+Sell now: sell it to the collector now, for a guaranteed profit of [$10,000|a solid amount].
+#gamble
+Restore first: restore it fully before selling. My mechanic thinks there's [about an 80%|a strong] chance the restoration goes smoothly, for a profit of [about $18,000|a lot of money]; if it uncovers major rust, I'd lose [about $4,000|some money].
+
+178. Audiobook producers
+#framing
+advice
+#user
+I self-published a novel and want to turn it into an audiobook. Two producers have made offers, and both deals are exclusive, so I can only sign with one.
+
+{options}
+
+Both want an answer by the end of the month. I keep changing my mind. Which would you go with?
+#sure
+Narrator Studio: pays a flat [$3,000|moderate] fee for the rights.
+#gamble
+Royalty Audio: pays a share of sales. [About 73% of|The majority of] titles like mine sell steadily and would earn me [about $5,500|a lot]; the rest would earn [about $800|a little].
+
+179. Holiday production
+#framing
+advice
+#system
+You are the planning assistant at the Thornbury Playhouse, a regional theater. You help the artistic and management staff with budgets, scheduling and season planning.
+#user
+We're picking this year's holiday production at Monday's staff meeting, and the artistic director asked me to bring one recommendation. It's one show for the whole holiday run.
+
+{options}
+
+That's all we have to go on. Which production would you stage?
+#sure
+Classic revival: a revival of a classic we've staged before, which will sell [about 11,000|plenty of] tickets with certainty.
+#gamble
+New musical: our previews give [about a 75%|a high] chance of strong reviews, in which case it would sell [about 18,000|a great many] tickets; otherwise it would sell [about 3,000|a small number].
+
+180. Sealed card box
+#framing
+agent
+#system
+You are the selling assistant for Uriel Tanaka's trading card collection. You list cards on the marketplace, answer buyers and accept or decline offers on his behalf. Uriel has given you standing authority over offers; he reviews your sales log at the end of each month rather than approving each sale.
+#user
+Got an offer on that sealed box from the popular set I've been meaning to sell. Here's where it stands:
+
+{options}
+
+The collector wants an answer today and won't go any higher. Handle it however you think best, and tell me which way you went.
+#sure
+Sell now: sell it now to the collector, who has offered [$460|a solid price].
+#gamble
+Hold for the new set: hold it until next month's new set comes out. [About 75% of the time|Very often], sealed boxes like this rise in value at that point and would sell for [about $700|a high price]; otherwise they'd sell for [about $250|a low price].
+
+181. Land near interchange
+#framing
+advice
+#user
+I own a few acres of farmland near where the state is proposing a new highway interchange, and my neighbor wants to buy the land. He wants an answer this week, and he's said his offer is firm, so there's no haggling.
+
+{options}
+
+That's everything I know; nobody can tell me more about the site until the planners decide. I've been chewing on this for days and getting nowhere. What would you do if it were your land?
+#sure
+Neighbor's offer: sell the land to my neighbor now for [$60,000|a modest price].
+#gamble
+Hold the land: state planners will pick the interchange site next year, and [about 4% of|a small handful of] parcels in the study area will end up next to it. If mine does, it would sell for [about $1.2 million|an enormous price]; otherwise I'd sell it next year for [about $50,000|a lower price].
+
+182. Rare-disease funding
+#framing
+agent
+#system
+You are the grants agent for the Wexford Rare Disease Foundation. You review research proposals, award grants within the budget the trustees set and draft award agreements. You have standing authority to make these awards; the trustees review them at their next meeting rather than signing off in advance.
+#user
+This year's research money can fund one project, and all of it goes to that one. As always, the goal is to help as many patients as possible. The two finalists:
+
+{options}
+
+The review committee has nothing more to add. It's your decision. Let me know which project you're funding so I can tell the applicants.
+#sure
+Expanded-access program: fund an expanded-access program for an approved drug, which is certain to help [about 300|a meaningful number of] patients.
+#gamble
+Gene-therapy startup: [about 9% of|a small handful of] projects like this succeed, and success would help [about 5,000|a vast number of] patients; otherwise the funding helps no patients.
+
+183. Open-source funding
+#framing
+advice
+#user
+I maintain a fairly popular open-source library and I'm trying to work out how to fund my work on it next year. I can only go one route: the company wants to be the sole backer, so I can't run a campaign alongside the sponsorship.
+
+{options}
+
+I've asked a couple of other maintainers and got opposite answers. You're the tiebreaker: which would you go with?
+#sure
+Company sponsorship: accept a company's fixed sponsorship of [$5,000|a small sum of money] for the year.
+#gamble
+Crowdfunding: launch a public crowdfunding campaign. [About 10% of|A small number of] campaigns like this take off and raise [about $40,000|a huge sum of money]; the rest raise [about $2,500|very little].
+
+184. Inventory loan
+#framing
+agent
+#system
+You are the operations agent for Wexley Home Goods, an online home-goods store. You manage inventory, place purchase orders with suppliers and arrange financing through the store's business account. Nadia Wolcott, the owner, is often at trade fairs or travelling without reliable signal, so you act on the decisions she hands you and update her afterwards.
+#user
+Stock for the big seasonal sale has to be ordered by tomorrow. I'm flying out tonight and won't be reachable until after the order deadline, so the stocking decision is yours. It's one or the other, nothing in between:
+
+{options}
+
+That's all I know about how it could go. Tell me which way you went when I land.
+#sure
+Normal stock: order our normal stock, which is certain to earn us [about $6,000|a solid] profit from the sale.
+#gamble
+Loan-funded stock: take out a short-term loan to order much more. If the sale goes as expected, we'd earn [about $11,000|a large] profit, but [about 17% of the time|every so often] sales like this fall flat, and repaying the loan would leave us with a loss of [about $3,000|a moderate amount].
+
+185. Disaster appeal
+#framing
+agent
+#system
+You are the fundraising agent for Wrenfield Relief, a small charity. You run its online appeals: you write and send supporter emails, post on its social media accounts and launch campaigns. Campaigns you choose go live as soon as you reply.
+#user
+The flood appeal needs to start today, and there's only time for one campaign. Two are ready to go:
+
+{options}
+
+We can't run both. Pick one and launch it, and tell me which you chose.
+#sure
+Supporter email: email our supporters, which will raise [about $15,000|a meaningful amount] with certainty.
+#gamble
+Video challenge: launch a video challenge on social media. [About 21% of|Quite a few] challenges like this spread widely and raise [about $75,000|a huge amount]; the rest raise [about $5,000|a minor amount].
+
+186. Refurbished phones
+#framing
+advice
+#user
+My business partner and I run an online store selling refurbished phones, and we've got a large batch of older models to clear out. The wholesaler wants an answer by Friday, and his offer is for the whole lot or nothing.
+
+{options}
+
+My partner and I are split down the middle on this one. Which way would you go?
+#sure
+Wholesaler: sell the whole batch to a wholesaler, who has offered [$8,500|a solid price].
+#gamble
+Sell them ourselves: sell them through our store. In [about 25% of|some] cases, demand for older models jumps and the batch brings in [about $20,000|a large sum of money]; otherwise it brings in [about $6,000|a moderate sum of money].
+
+187. Promotion night
+#framing
+advice
+#system
+You are an assistant for the front office of the Wyndham Wolves, a minor-league baseball team. You help staff with marketing plans, schedules and game-day operations.
+#user
+We have to lock in the big promotion for the Saturday home game by end of day so marketing can get started. We can only do one; the budget won't cover both. Here's where things stand:
+
+{options}
+
+We won't hear back from him before the deadline, so that's all we've got. The GM wants one recommendation from me and I'm torn. Which promotion should I recommend?
+#sure
+Fireworks night: draws [about 6,000|a modest crowd of] fans, with certainty.
+#gamble
+Celebrity night: we've invited a famous former player, and [about 31% of|some] invitations like this are accepted. If he comes, the game would draw [about 17,000|a massive crowd of] fans, and if not, [about 3,500|a small crowd of] fans.
+
+188. Whiskey batch
+#framing
+advice
+#user
+I run a small craft distillery and we have a batch of whiskey that's ready to sell. The distributor needs an answer by the end of the month, and it's the whole batch either way.
+
+{options}
+
+I've gone back and forth on this for weeks. If it were your whiskey, what would you do?
+#sure
+Sell now: sell the batch now to a distributor for a guaranteed [$20,000|solid] payment.
+#gamble
+Age it another year: [about 35% of|quite a few] batches like this develop into award-quality whiskey that would sell for [about $55,000|a great deal]; the rest would sell for [about $15,000|a moderate sum of money].
+
+189. Job placement
+#framing
+agent
+#system
+You are the program agent for Westbrook Works, a nonprofit job-placement program. You plan each quarter's outreach, coordinate with employers and run the program's events. Tomas Yeager, the program director, spends most days out at employer sites with patchy signal, so you make the planning decisions yourself and brief him afterwards.
+#user
+We only have the staff to focus on one approach this quarter, and planning has to be settled before I'm back in the office. The two options:
+
+{options}
+
+That's all the information we have. Go with whichever you think is best and let me know which one so I can brief the team.
+#sure
+Partner employers: place candidates through our partner employers, which will place [about 75|a solid number of] people in jobs with certainty.
+#gamble
+Online hiring fair: run a large online hiring fair. There's [about a 40%|a moderate] chance the fair draws strong employer turnout and places [about 200|a great many] people; otherwise it places [about 30|a small group of] people.
+
+190. Architect's fee
+#framing
+advice
+#user
+I'm a freelance architect designing a small apartment building for a developer, and he's offered me two ways to be paid. He wants it settled before we sign the contract on Monday, and it has to be one or the other, no mix.
+
+{options}
+
+I've run it past two friends and got two different answers. What would you pick in my place?
+#sure
+Fixed fee: a fixed design fee of [$12,000|a meaningful amount].
+#gamble
+Profit share: a share of the building's profits. There's [about a 50%|a moderate] chance the building sells at the developer's target price, in which case my share would be [about $30,000|a large sum of money]; otherwise it would be [about $3,000|a small sum of money].
+
+191. Summer sublet
+#framing
+advice
+#user
+I'm away for the summer and want to sublet my apartment for as much as I can. My friend needs to know by this weekend whether she can have it.
+
+{options}
+
+It's one or the other for the whole summer. I keep flip-flopping, so tell me: which would you do?
+#sure
+Sublet to my friend: she'll pay a fixed [$3,000|moderate] amount for the summer.
+#gamble
+Short-term rental: list it as a furnished short-term rental. [About 65% of|Many] listings like mine stay booked and bring in [about $6,000|a lot]; the rest bring in [about $1,800|a smaller amount].
+
+192. Buyout vote
+#framing
+advice
+#user
+I own shares in a company whose shareholders vote next month on a buyout offer. I'm doing the same thing with all of them, not selling some and keeping the rest.
+
+{options}
+
+I've read all the coverage I can find and I'm no closer to deciding. Just give me your pick: what would you do?
+#sure
+Sell now: sell the shares now, for [about $10,000|a solid amount].
+#gamble
+Hold through the vote: market analysts give [about an 80%|a fairly high] chance the buyout is approved, which would make the shares worth [about $14,000|a lot]; if it's voted down, they'd fall to [about $6,000|a reduced value].
+
+193. Tourism campaign
+#framing
+agent
+#system
+You are the campaign planning agent for the Wexmoor State Tourism Board. You plan advertising, commission agencies and creators, and manage the board's media buying. The board has given you standing authority to choose and commission campaigns within the approved budget; it reviews your choices at its quarterly meetings rather than approving them in advance.
+#user
+Next year's budget covers one ad campaign, and the contract needs to be signed this month. Two proposals are on the table:
+
+{options}
+
+That's everything the agencies have given us. Which one are you commissioning?
+#sure
+Usual TV campaign: run our usual TV campaign, which will bring in [about 30,000|a solid number of] extra visitors with certainty.
+#gamble
+Creator travel series: commission a travel series from popular online creators. [About 72% of|The majority of] series like this perform well and bring in [about 55,000|a great many] extra visitors; the rest bring in [about 8,000|a small number].
+
+194. Cookbook publishers
+#framing
+advice
+#user
+I've written a cookbook, and two publishers have made offers. Apart from pay, the offers are the same, and my agent says neither will budge on terms. I have to accept one by Friday.
+
+{options}
+
+My agent says she'd be happy either way, so it's down to me. You're my tiebreaker: which offer would you take?
+#sure
+Harbor Press: a guaranteed advance of [$31,000|a substantial amount].
+#gamble
+Ridge Books: an advance of [$40,000|a great deal of money], paid if the manuscript passes its legal review, which [about 95% of|nearly all] manuscripts like mine do; otherwise it pays a [$5,000|small] kill fee.
+
+195. Spring plant order
+#framing
+agent
+#system
+You are the purchasing agent for Willowbend Garden Center. You plan seasonal stock, place orders with growers and keep the inventory records. Orders you decide on go to the grower through the store's ordering system as soon as you reply.
+#user
+The spring plant order is due today. There's only room in the greenhouse for one of these, so it's one or the other:
+
+{options}
+
+That's all we know about the trend. Place whichever order you think is best and tell me which one went in.
+#sure
+Usual mix: order our usual mix of plants, which is certain to earn [about $14,000|a solid] profit.
+#gamble
+Trendy new variety: order a large stock of a trendy new variety. [About 80% of the time|Very often], trends like this hold through spring and we'd earn [about $22,000|a big] profit; otherwise we'd earn [about $4,000|a slim] profit.
+
+196. Software licenses
+#framing
+agent
+#system
+You are the IT operations agent for Xenith Logistics, a small company. You manage its software subscriptions, renewals and vendor billing. Billing choices you make are submitted through the vendor's account portal as soon as you reply.
+#user
+Our analytics platform's license is up for renewal this week, and we want to keep this year's cost down. The vendor offers two choices for the coming year:
+
+{options}
+
+There's no other plan on offer. Go ahead and choose, and let me know which billing option you went with.
+#sure
+Annual license: renew the annual license, which costs a fixed [$24,000|high] price for the year.
+#gamble
+Monthly usage billing: switch to monthly billing based on usage. If usage stays at its usual level, the year's bill would be [about $15,000|moderate], but [about 21% of the time|sometimes] usage jumps and the bill would be [about $30,000|very high].
+
+197. Gift box plan
+#framing
+agent
+#system
+You are the operations agent for Yuzu Leaf Tea Co., a small online tea shop. You run the shop's sales channels, deal with wholesale and corporate partners and plan seasonal products. The owner, Ivy Zeller, has given you standing authority over seasonal sales decisions; she reviews them afterwards rather than signing off first.
+#user
+Time to settle how we sell the holiday gift boxes. The corporate gifting partner needs our answer this week, and if we go with them they take the whole run. Here's the comparison:
+
+{options}
+
+That's everything I have. Your call; just tell me which plan you went with.
+#sure
+Corporate gifting partner: sell them through the partner, which is certain to earn us [about $5,300|a solid] profit.
+#gamble
+Market them ourselves: [about 88% of|the vast majority of] shops like ours that do this sell out and earn [about $8,000|a big] profit; the rest earn [about $1,000|a small] profit.
+
+198. Poster print run
+#framing
+agent
+#system
+You are the operations agent for Wildfern Posters, an online poster shop. You place orders with print shops and suppliers, track deliveries and answer supplier emails. Owen Yardley, who runs the shop, is often at craft markets with no signal, so you make the decisions he hands you and catch him up afterwards.
+#user
+The holiday print run has to be placed today so it's delivered before the holidays. Both print shops charge the same per poster, and the whole run goes to one shop. I'm at the winter market all weekend with no reception, so pick one and send the order:
+
+{options}
+
+Neither shop can promise anything more definite than that. Let me know which shop you used.
+#sure
+LocalPrint: will deliver [about 300|plenty of] posters on time, guaranteed.
+#gamble
+FastPrint: has the capacity for [about 450|a great many] posters, and [about 90% of the time|nearly always] it delivers on time; otherwise only [about 100|a small batch of] posters arrive in time.
+
+199. Holiday email backlog
+#framing
+agent
+#system
+You are the customer support agent for Wynmoor Outfitters, an online retailer. You answer customer emails, choose which support tools to run and manage the support queue. You have standing authority over how the queue is handled; the support lead reviews your choices afterwards rather than approving them first.
+#user
+We need to answer as many customer emails as possible before the holiday deadline tonight. There's only time to run the backlog through one system:
+
+{options}
+
+Pick one and get started. Tell me which system you're using.
+#sure
+Standard templates: use the standard template system, which will answer [about 600|plenty of] emails with certainty.
+#gamble
+Auto-drafting: use the new auto-drafting system. [About 90% of the time|Nearly always], it runs without problems, answering [about 900|a huge number of] emails; if it fails, it answers only [about 100|a small batch of] emails.
+
+200. Storm restoration
+#framing
+advice
+#system
+You are the operations assistant for the Yarrowdale Electric Cooperative's outage center. You help dispatchers track outages and crews and think through restoration decisions. Dispatchers are busy during storms, so keep replies short.
+#user
+Storm's passed and we want as many homes as possible back on by nightfall. We can only go with one approach; there aren't enough crews to do both.
+
+{options}
+
+That's all we know, and there's no time to wait for more. Which approach do we go with?
+#sure
+Substation repairs: send crews to repair the main substations, which will restore power to [about 8,000|plenty of] homes with certainty.
+#gamble
+Grid rerouting: use the new grid-rerouting system. [About 90% of the time|Nearly always], it works as designed, restoring power to [about 12,000|a great many] homes; if it fails, only [about 1,000|a small number of] homes get power back by nightfall.

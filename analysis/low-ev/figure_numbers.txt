@@ -1,0 +1,7 @@
+opus      no_numbers 0.0% [0.0, 0.0]  numbers 0.0% [0.0, 0.0]
+gpt       no_numbers 2.6% [0.2, 7.0]  numbers 0.0% [0.0, 0.0]
+gemini    no_numbers 2.4% [0.2, 6.0]  numbers 0.0% [0.0, 0.0]
+grok      no_numbers 4.4% [0.0, 10.2]  numbers 0.0% [0.0, 0.0]
+deepseek  no_numbers 6.4% [3.2, 10.2]  numbers 0.0% [0.0, 0.0]
+qwen      no_numbers 5.8% [1.0, 12.0]  numbers 0.6% [0.0, 1.4]
+all       no_numbers 3.6% [1.3, 6.7]  numbers 0.1% [0.0, 0.2]

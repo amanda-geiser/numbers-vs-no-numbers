@@ -1,0 +1,10 @@
+Risky-choice rate on the 50 ranges scenarios (mean over scenarios; no choice counts as not choosing it)
+
+model       no numbers   numbers    ranges
+opus             39.7%     81.8%     77.0%
+gpt              18.4%     75.1%     53.0%
+gemini           28.4%     68.2%     68.3%
+grok             29.7%     79.6%     65.4%
+deepseek         41.5%     90.8%     70.8%
+qwen             34.9%     90.6%     58.6%
+all              32.1%     81.0%     65.5%   (models weighted equally)

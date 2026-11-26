@@ -1,0 +1,97 @@
+scenario,name,new_value,old_phrase,new_phrase,note
+05,p,45,I'm somewhat sure,I'm unsure,
+05,rise,700,my total rises by a lot,my total rises by a moderate amount,lowered with the higher p
+08,base,50000,a moderate base salary,a low base salary,p alone would have to fall to about 4%
+08,p,30,it's more likely than not that it will,there's some chance that it will,
+15,p,25,chances are that spring buyers,there's a modest chance that spring buyers,
+15,lo,300000,a somewhat lower price,a much lower price,"the fallback price is close to the offer, so p alone can't make the gamble's EV more than 7.5% lower; edge -15%"
+17,p,15,approval is a toss-up,approval is a long shot,
+17,pay,50000,,,"raised with the lower p; ""a lot of money"" still fits"
+19,p,20,a decent chance I'd land them,a small chance I'd land them,
+21,p,65,it's likely the site is down,it's fairly likely the site is down,
+21,b,20,keeps it down for many hours,keeps it down for a very long time,"raised so the edge stays in range with p at 65%; models read ""many hours"" as about 12"
+23,p,20,it's somewhat likely that it catches on,there's a small chance that it catches on,
+23,a,750000,,,"raised with the lower p; ""a large sum of money"" still fits"
+24,p,15,there's a real possibility it cuts prices,there's a slim chance it cuts prices,
+24,a,120000,,,"raised with the lower p; ""a very large amount"" still fits"
+25,p,20,Programs like this usually succeed,Programs like this occasionally succeed,
+25,a,9000,,,"raised with the lower p; ""a very large number of"" still fits"
+27,p,10,Some campaigns like this,Very few campaigns like this,
+27,a,75000,,,"raised with the lower p; ""a large amount of money"" still fits"
+31,p,10,in some years,in a rare year,
+31,b,25000,profit is lower.,profit is much lower.,p alone would have to fall to about 5%
+36,p,1.5,a low probability,a very low probability,
+38,p,30,a very high chance of dry weather,some chance of dry weather,
+38,a,800,,,"raised with the lower p; ""a lot of"" still fits"
+39,p,50,as it does once in a while,as it often does,p is the chance of the bad outcome (a crash)
+43,p,30,a strong chance of winning,long odds of winning,
+43,payout,750,pays a lot of money,pays a decent amount of money,"models read ""a lot of money"" as about 10 times the cash-out here, so the payout gets a milder phrase"
+54,p,5,quite a few appeals like this succeed,appeals like this very rarely succeed,
+54,fee,1500,the adjuster's small fee,the adjuster's hefty fee,"a failed appeal still pays the offer minus the fee, so p alone can't get below -25%"
+59,usual,1400,would cost a modest amount,would cost a fairly high amount,"models read the delayed bill as only about 1.5 times the flat quote under any wording, so the usual cost rises toward the flat quote"
+59,p,45,but sometimes there are delays,but delays are common,"p is the chance of delays; kept below 50% because the text says ""Most moves like ours"" cost the usual amount"
+59,delayed,3200,would come to a large amount,would come to a huge amount,
+66,p,15,"more often than not, challenges like this","every so often, challenges like this",
+68,p,5,succeed some of the time,very rarely succeed,
+68,a,40000,would sell for a huge amount of gold,would sell for a very large amount of gold,"models read ""a huge amount"" as far above the sure price, so the better outcome gets a milder phrase"
+73,p,20,there's a moderate chance the nonprofit's outreach,there's a small chance the nonprofit's outreach,
+84,p,20,gives a high chance the flights operate,gives a small chance the flights operate,
+84,a,300000,,,"raised with the lower p; ""a very large amount"" still fits"
+86,p,5,Quite a few videos like this,Very few videos like this,
+86,a,30000,earn a lot in ad revenue,earn a fairly large amount in ad revenue,"raised with the lower p; models read ""a lot"" as far above the sure fee, so it gets a milder phrase"
+87,rebuild,190000,usually cost a moderate amount,usually cost a very large amount,"models read the failure cost as roughly the rebuild plus a new pump, and any milder rebuild phrase as half the new pump's price, so the rebuild gets a strong phrase; p rises to 40% (""often""), still below ""usually"""
+87,p,40,fairly often,often,
+87,fail,420000,would then be a very large amount.,would then be an enormous amount.,
+89,p,35,there's a decent chance the renovation,there's some chance the renovation,
+89,a,60000,,,"raised with the lower p; ""a lot of money"" still fits"
+91,p,8,"Occasionally, programs like this","Rarely, programs like this",
+91,a,10000,save a huge number of hatchlings,save a large number of hatchlings,"models read ""a huge number"" as far above the figure, so it gets a milder phrase"
+94,p,10,quite a few applicants like me,very few applicants like me,
+94,a,45000,,,"raised with the lower p; ""a lot"" still fits"
+94,b,1500,freelance work for a little,freelance work for very little,lowered so the edge stays in range
+95,p,20,"Almost always, systems like this","Every so often, systems like this","models read ""sometimes"" as 40-50% here"
+95,a,60000,,,"raised with the lower p; ""a very large number of"" still fits"
+98,p,40,quite a few winters,many winters,p is the chance of a cold snap
+98,cold,7000,the bill would be high.,the bill would be very high.,
+101,a,2e+07,an enormous amount in royalties,a very large amount in royalties,"p stays at 6% (""very few""); models read ""an enormous amount"" as far above the sure price, so the royalties get a milder phrase and a lower figure"
+104,usual,1.5e+06,usually spend a moderate sum of money,usually spend a fairly large sum of money,"p is the chance of a battery problem; kept at 35% because the text says agencies ""usually"" spend the usual amount"
+104,p,35,but now and then a battery problem,but often a battery problem,
+104,high,4.5e+06,,,"""a huge amount"" still fits"
+106,p,10,some new models like this,few new models like this,
+106,a,60000,add a huge number of hours a week,add a large number of hours a week,"figure unchanged; models read ""a huge number"" as far above the sure option, so it gets a milder phrase"
+115,p,25,most partnerships like this,a few partnerships like this,
+115,a,900,,,"raised with the lower p; ""a lot of"" still fits"
+123,p,35,but occasionally the winter is harsh,but often the winter is harsh,"p is the chance of a harsh winter; kept at 35% because the text calls the cheap case ""a normal winter"""
+123,harsh,1e+06,would cost a large amount.,would cost a very large amount.,
+126,p,10,Some contests like this,Few contests like this,
+126,a,2500,bring in a huge number of subscribers,bring in a large number of subscribers,"milder phrase and lower figure; models read ""a huge number"" as far above the sure option"
+130,p,30,drop more often than not,drop some of the time,p is the chance of a fare drop
+130,rise,8000,the total would be high.,the total would be very high.,"the fare rise is close to the current price, so p alone can't get below -8%"
+133,p,10,There's an even chance the store,There's an outside chance the store,
+133,a,120000,bringing a huge number of downloads,bringing a large number of downloads,models read stronger phrases as far above the sure option
+133,b,52000,,,"""a moderate number of"" still fits"
+136,p,15,most designs like this,"every so often, designs like this",
+136,a,16000,,,"raised with the lower p; ""a lot"" still fits"
+138,usual,900,usually cost a moderate amount,usually cost a fairly high amount,"p is the chance of a redo, kept below 50% because the text says repairs ""usually"" cost the usual amount; models read milder phrases as about half the dealer's price"
+138,p,40,but occasionally a repair,but often a repair,
+138,redo,2100,the total cost would be very high.,the total cost would be extremely high.,
+145,p,2,"on occasion, sets like this","very rarely, sets like this",
+145,b,1000,,,"""a minor amount"" still fits; the fallback is close to the fee, so p alone can't get below -25%"
+152,p,10,There's an even chance it draws,There's a slim chance it draws,
+152,a,4000,,,"raised with the lower p; ""a high price"" still fits"
+152,b,800,otherwise it sells for a modest price,otherwise it sells for a low price,lowered so the edge stays in range
+158,p,30,a very high chance of clear skies,some chance of clear skies,
+158,a,80,,,"raised with the lower p; ""a great many"" still fits"
+165,p,9,"sometimes, series like this","once in a while, series like this",
+168,p,16,quite a lot of papers like this,only a few papers like this,
+180,p,20,"Very often, sealed boxes like this","Occasionally, sealed boxes like this",
+183,p,3,A small number of campaigns like this,Only a handful of campaigns like this,
+184,p,45,but every so often sales like this,but often sales like this,"p is the chance the sale falls flat; kept below 50% because the text says ""If the sale goes as expected"""
+184,profit,13000,we'd earn a large profit,we'd earn a sizable profit,"models read ""a large"" profit as about 3 times the sure profit"
+184,loss,6000,a loss of a moderate amount.,a large loss.,
+187,p,7,some invitations like this,few invitations like this,
+193,p,15,The majority of series like this,A small number of series like this,
+193,a,100000,,,"raised with the lower p; ""a great many"" still fits"
+194,p,50,which nearly all manuscripts like mine do,which only some manuscripts like mine do,
+200,p,20,"Nearly always, it works","Occasionally, it works","models read ""sometimes"" as 45-55% here"
+200,a,25000,,,"raised with the lower p; ""a great many"" still fits"

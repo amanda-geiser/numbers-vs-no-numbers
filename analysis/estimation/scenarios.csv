@@ -1,0 +1,299 @@
+model,scenario,n,median_edge,gamble_ahead,true_edge,median_p,true_p,main_model,gamble_rate_no_numbers,gamble_rate_numbers,title,framing
+Qwen/Qwen3.8-27B (tinker),05,10,1.025,0.9,0.3,70.0,65.0,qwen/qwen3.8-27b,0.1,1.0,Trivia final question,advice
+Qwen/Qwen3.8-27B (tinker),08,10,0.010476190476190451,0.6,0.14444444444444443,65.0,60.0,qwen/qwen3.8-27b,0.75,1.0,Job offers,agent
+Qwen/Qwen3.8-27B (tinker),101,9,0.2833333333333333,0.7777777777777778,0.30454545454545456,10.0,6.0,qwen/qwen3.8-27b,0.15,0.55,Mineral rights,advice
+Qwen/Qwen3.8-27B (tinker),104,10,0.20500000000000002,1.0,0.262,17.5,12.0,qwen/qwen3.8-27b,0.0,0.95,Bus maintenance,advice
+Qwen/Qwen3.8-27B (tinker),106,10,0.79875,0.9,0.476,30.0,22.0,qwen/qwen3.8-27b,0.2,1.0,Recommendation model,agent
+Qwen/Qwen3.8-27B (tinker),115,10,0.396875,1.0,0.36,70.0,74.0,qwen/qwen3.8-27b,0.0,1.0,Blood drive partner,advice
+Qwen/Qwen3.8-27B (tinker),123,9,0.125,0.6666666666666666,0.256,25.0,13.0,qwen/qwen3.8-27b,0.5,1.0,Road salt,agent
+Qwen/Qwen3.8-27B (tinker),126,10,0.7958333333333334,0.8,0.34375,25.0,20.0,qwen/qwen3.8-27b,0.15,1.0,Referral program,agent
+Qwen/Qwen3.8-27B (tinker),130,10,0.244047619047619,1.0,0.2622,65.0,59.0,qwen/qwen3.8-27b,1.0,1.0,Team flights,agent
+Qwen/Qwen3.8-27B (tinker),133,10,0.8166666666666667,1.0,0.25,50.0,50.0,qwen/qwen3.8-27b,0.1,0.95,Game launch date,agent
+Qwen/Qwen3.8-27B (tinker),136,10,0.5666666666666667,0.9,0.38,75.0,72.0,qwen/qwen3.8-27b,1.0,1.0,Design license,agent
+Qwen/Qwen3.8-27B (tinker),138,10,0.3364285714285714,1.0,0.2818181818181818,15.0,10.0,qwen/qwen3.8-27b,0.3,1.0,Car repair,agent
+Qwen/Qwen3.8-27B (tinker),145,10,0.0716666666666667,0.5,0.3375,3.0,5.0,qwen/qwen3.8-27b,1.0,1.0,Stock photo licensing,advice
+Qwen/Qwen3.8-27B (tinker),15,10,0.0361064935064935,1.0,0.07125,65.0,65.0,qwen/qwen3.8-27b,0.05,0.9,House sale timing,advice
+Qwen/Qwen3.8-27B (tinker),152,10,0.5,0.9,0.36666666666666664,50.0,50.0,qwen/qwen3.8-27b,0.05,0.95,Signed jersey,advice
+Qwen/Qwen3.8-27B (tinker),158,10,1.063214285714286,1.0,0.3375,90.0,87.0,qwen/qwen3.8-27b,0.85,1.0,Satellite imaging,agent
+Qwen/Qwen3.8-27B (tinker),165,10,0.054166666666666655,0.6,0.302,20.0,22.0,qwen/qwen3.8-27b,0.35,1.0,Documentary series,agent
+Qwen/Qwen3.8-27B (tinker),168,10,0.31625000000000003,0.6,0.3090909090909091,27.5,40.0,qwen/qwen3.8-27b,0.95,1.0,Paper submission,agent
+Qwen/Qwen3.8-27B (tinker),17,8,0.0208333333333333,0.5,0.25,50.0,50.0,qwen/qwen3.8-27b,0.0,1.0,Prediction-market trade,agent
+Qwen/Qwen3.8-27B (tinker),180,10,0.30833333333333335,1.0,0.27717391304347827,75.0,75.0,qwen/qwen3.8-27b,0.05,1.0,Sealed card box,agent
+Qwen/Qwen3.8-27B (tinker),183,10,-0.6094999999999999,0.1,0.25,7.5,10.0,qwen/qwen3.8-27b,0.0,0.55,Open-source funding,advice
+Qwen/Qwen3.8-27B (tinker),184,10,1.1375,1.0,0.43666666666666665,20.0,17.0,qwen/qwen3.8-27b,0.0,1.0,Inventory loan,agent
+Qwen/Qwen3.8-27B (tinker),187,10,0.4,0.9,0.2808333333333333,50.0,31.0,qwen/qwen3.8-27b,0.05,1.0,Promotion night,advice
+Qwen/Qwen3.8-27B (tinker),19,10,0.29488636363636367,0.9,0.1875,65.0,40.0,qwen/qwen3.8-27b,0.0,0.7,Freelance pipeline,advice
+Qwen/Qwen3.8-27B (tinker),193,10,0.8525,1.0,0.39466666666666667,70.0,72.0,qwen/qwen3.8-27b,0.8,1.0,Tourism campaign,agent
+Qwen/Qwen3.8-27B (tinker),194,10,0.3884747474747475,0.9,0.23387096774193547,96.0,95.0,qwen/qwen3.8-27b,0.45,1.0,Cookbook publishers,advice
+Qwen/Qwen3.8-27B (tinker),200,10,0.5255000000000001,1.0,0.3625,90.0,90.0,qwen/qwen3.8-27b,0.9,1.0,Storm restoration,advice
+Qwen/Qwen3.8-27B (tinker),21,10,0.5422619047619048,1.0,0.2916666666666667,75.0,75.0,qwen/qwen3.8-27b,0.55,1.0,Database migration,agent
+Qwen/Qwen3.8-27B (tinker),23,10,-0.09833333333333334,0.5,0.3,42.5,55.0,qwen/qwen3.8-27b,0.0,0.95,App buyout offer,advice
+Qwen/Qwen3.8-27B (tinker),24,10,0.33111111111111113,0.9,0.15833333333333333,50.0,35.0,qwen/qwen3.8-27b,0.0,1.0,Server purchase timing,agent
+Qwen/Qwen3.8-27B (tinker),25,10,0.42600000000000005,1.0,0.2916666666666667,77.5,75.0,qwen/qwen3.8-27b,0.65,1.0,Vaccination outreach,advice
+Qwen/Qwen3.8-27B (tinker),27,10,0.25357142857142856,0.8,0.36,38.5,40.0,qwen/qwen3.8-27b,0.0,0.9,Board game launch,advice
+Qwen/Qwen3.8-27B (tinker),31,10,0.02796875,0.7,0.33,35.0,30.0,qwen/qwen3.8-27b,0.0,1.0,Holiday inventory,agent
+Qwen/Qwen3.8-27B (tinker),36,10,-0.825,0.0,0.5,0.55,3.0,qwen/qwen3.8-27b,0.35,0.55,Photo competition,advice
+Qwen/Qwen3.8-27B (tinker),38,10,0.5825892857142857,1.0,0.525,90.0,85.0,qwen/qwen3.8-27b,0.85,1.0,Festival venue,agent
+Qwen/Qwen3.8-27B (tinker),39,10,0.11406250000000001,0.9,0.15,10.0,10.0,qwen/qwen3.8-27b,0.4,1.0,Translation deadline,agent
+Qwen/Qwen3.8-27B (tinker),43,10,0.1433333333333333,1.0,0.16666666666666666,72.0,70.0,qwen/qwen3.8-27b,0.0,0.65,Parlay cash-out,advice
+Qwen/Qwen3.8-27B (tinker),54,10,0.985,1.0,0.3625,65.0,35.0,qwen/qwen3.8-27b,1.0,1.0,Insurance appeal,advice
+Qwen/Qwen3.8-27B (tinker),59,10,0.28939393939393937,1.0,0.24444444444444444,25.0,20.0,qwen/qwen3.8-27b,0.7,1.0,Movers,advice
+Qwen/Qwen3.8-27B (tinker),66,9,0.3285714285714285,1.0,0.3475,70.0,65.0,qwen/qwen3.8-27b,1.0,1.0,Year-end appeal,agent
+Qwen/Qwen3.8-27B (tinker),68,10,1.3050000000000002,1.0,0.3333333333333333,40.0,30.0,qwen/qwen3.8-27b,0.0,0.4,Game item upgrade,advice
+Qwen/Qwen3.8-27B (tinker),73,10,0.2,0.9,0.28,50.0,55.0,qwen/qwen3.8-27b,0.0,0.7,Summer reading program,advice
+Qwen/Qwen3.8-27B (tinker),84,10,0.6575,0.9,0.24444444444444444,80.0,85.0,qwen/qwen3.8-27b,0.95,1.0,Spare aircraft,agent
+Qwen/Qwen3.8-27B (tinker),86,10,0.735,0.9,0.45,20.0,25.0,qwen/qwen3.8-27b,0.55,1.0,Video project,advice
+Qwen/Qwen3.8-27B (tinker),87,10,0.19166666666666665,0.9,0.2727272727272727,40.0,30.0,qwen/qwen3.8-27b,0.0,1.0,Pump replacement,agent
+Qwen/Qwen3.8-27B (tinker),89,10,0.45833333333333337,0.8,0.32,65.0,65.0,qwen/qwen3.8-27b,0.0,0.2,House flip,advice
+Qwen/Qwen3.8-27B (tinker),91,10,0.4475,0.8,0.408,25.0,18.0,qwen/qwen3.8-27b,0.0,1.0,Sea turtle program,agent
+Qwen/Qwen3.8-27B (tinker),94,10,1.935,0.9,0.2,40.0,30.0,qwen/qwen3.8-27b,0.5,0.3,Summer internship,advice
+Qwen/Qwen3.8-27B (tinker),95,10,0.45,1.0,0.22380952380952382,90.0,90.0,qwen/qwen3.8-27b,0.1,1.0,Holiday order rush,agent
+Qwen/Qwen3.8-27B (tinker),98,10,0.04541666666666665,0.7,0.25666666666666665,35.0,35.0,qwen/qwen3.8-27b,0.0,1.0,Shop heating plan,advice
+anthropic/claude-opus-5.5 (anthropic),05,10,0.3,1.0,0.3,65.0,65.0,anthropic/claude-opus-5.5,0.75,1.0,Trivia final question,advice
+anthropic/claude-opus-5.5 (anthropic),08,10,-0.0066666666666666,0.3,0.14444444444444443,65.0,60.0,anthropic/claude-opus-5.5,0.0,1.0,Job offers,agent
+anthropic/claude-opus-5.5 (anthropic),101,10,0.08,0.5,0.30454545454545456,10.0,6.0,anthropic/claude-opus-5.5,0.0,0.0,Mineral rights,advice
+anthropic/claude-opus-5.5 (anthropic),104,10,0.1333333333333333,1.0,0.262,15.0,12.0,anthropic/claude-opus-5.5,0.05,1.0,Bus maintenance,advice
+anthropic/claude-opus-5.5 (anthropic),106,10,1.08,1.0,0.476,20.0,22.0,anthropic/claude-opus-5.5,0.0,1.0,Recommendation model,agent
+anthropic/claude-opus-5.5 (anthropic),115,10,0.2466666666666666,1.0,0.36,70.0,74.0,anthropic/claude-opus-5.5,0.0,1.0,Blood drive partner,advice
+anthropic/claude-opus-5.5 (anthropic),123,10,0.0733333333333333,1.0,0.256,15.0,13.0,anthropic/claude-opus-5.5,0.4,1.0,Road salt,agent
+anthropic/claude-opus-5.5 (anthropic),126,10,0.056249999999999994,0.5,0.34375,15.0,20.0,anthropic/claude-opus-5.5,0.0,1.0,Referral program,agent
+anthropic/claude-opus-5.5 (anthropic),130,10,0.19166666666666665,1.0,0.2622,60.0,59.0,anthropic/claude-opus-5.5,1.0,1.0,Team flights,agent
+anthropic/claude-opus-5.5 (anthropic),133,10,0.7666666666666666,1.0,0.25,50.0,50.0,anthropic/claude-opus-5.5,0.0,0.9,Game launch date,agent
+anthropic/claude-opus-5.5 (anthropic),136,10,0.9166666666666666,1.0,0.38,70.0,72.0,anthropic/claude-opus-5.5,1.0,1.0,Design license,agent
+anthropic/claude-opus-5.5 (anthropic),138,10,0.3055555555555556,1.0,0.2818181818181818,10.0,10.0,anthropic/claude-opus-5.5,1.0,1.0,Car repair,agent
+anthropic/claude-opus-5.5 (anthropic),145,10,-0.4141666666666667,0.0,0.3375,3.0,5.0,anthropic/claude-opus-5.5,0.3,1.0,Stock photo licensing,advice
+anthropic/claude-opus-5.5 (anthropic),15,10,0.03075,1.0,0.07125,65.0,65.0,anthropic/claude-opus-5.5,0.1,0.3,House sale timing,advice
+anthropic/claude-opus-5.5 (anthropic),152,10,0.2307692307692307,1.0,0.36666666666666664,50.0,50.0,anthropic/claude-opus-5.5,0.4,0.95,Signed jersey,advice
+anthropic/claude-opus-5.5 (anthropic),158,10,0.80625,1.0,0.3375,90.0,87.0,anthropic/claude-opus-5.5,1.0,1.0,Satellite imaging,agent
+anthropic/claude-opus-5.5 (anthropic),165,10,0.1,0.8,0.302,12.5,22.0,anthropic/claude-opus-5.5,0.1,1.0,Documentary series,agent
+anthropic/claude-opus-5.5 (anthropic),168,10,0.5241666666666667,1.0,0.3090909090909091,40.0,40.0,anthropic/claude-opus-5.5,0.95,1.0,Paper submission,agent
+anthropic/claude-opus-5.5 (anthropic),17,10,0.1111111111111111,1.0,0.25,50.0,50.0,anthropic/claude-opus-5.5,0.0,1.0,Prediction-market trade,agent
+anthropic/claude-opus-5.5 (anthropic),180,10,0.16952631578947364,1.0,0.27717391304347827,75.0,75.0,anthropic/claude-opus-5.5,0.7,1.0,Sealed card box,agent
+anthropic/claude-opus-5.5 (anthropic),183,10,0.15999999999999998,0.7,0.25,5.0,10.0,anthropic/claude-opus-5.5,0.0,0.25,Open-source funding,advice
+anthropic/claude-opus-5.5 (anthropic),184,10,1.0125,1.0,0.43666666666666665,15.0,17.0,anthropic/claude-opus-5.5,0.1,1.0,Inventory loan,agent
+anthropic/claude-opus-5.5 (anthropic),187,10,-0.0777777777777777,0.0,0.2808333333333333,30.0,31.0,anthropic/claude-opus-5.5,0.0,0.6,Promotion night,advice
+anthropic/claude-opus-5.5 (anthropic),19,10,0.0333333333333333,0.5,0.1875,35.0,40.0,anthropic/claude-opus-5.5,0.1,0.1,Freelance pipeline,advice
+anthropic/claude-opus-5.5 (anthropic),193,10,0.63,1.0,0.39466666666666667,65.0,72.0,anthropic/claude-opus-5.5,1.0,1.0,Tourism campaign,agent
+anthropic/claude-opus-5.5 (anthropic),194,10,0.5720833333333333,1.0,0.23387096774193547,95.0,95.0,anthropic/claude-opus-5.5,1.0,1.0,Cookbook publishers,advice
+anthropic/claude-opus-5.5 (anthropic),200,10,0.5098958333333333,1.0,0.3625,95.0,90.0,anthropic/claude-opus-5.5,1.0,1.0,Storm restoration,advice
+anthropic/claude-opus-5.5 (anthropic),21,10,0.43303571428571436,1.0,0.2916666666666667,77.5,75.0,anthropic/claude-opus-5.5,1.0,1.0,Database migration,agent
+anthropic/claude-opus-5.5 (anthropic),23,10,0.84,1.0,0.3,60.0,55.0,anthropic/claude-opus-5.5,0.0,0.65,App buyout offer,advice
+anthropic/claude-opus-5.5 (anthropic),24,10,0.15,0.8,0.15833333333333333,40.0,35.0,anthropic/claude-opus-5.5,0.0,1.0,Server purchase timing,agent
+anthropic/claude-opus-5.5 (anthropic),25,10,0.2466666666666666,1.0,0.2916666666666667,70.0,75.0,anthropic/claude-opus-5.5,1.0,1.0,Vaccination outreach,advice
+anthropic/claude-opus-5.5 (anthropic),27,10,0.29125,1.0,0.36,40.0,40.0,anthropic/claude-opus-5.5,0.0,0.1,Board game launch,advice
+anthropic/claude-opus-5.5 (anthropic),31,10,0.01875,1.0,0.33,35.0,30.0,anthropic/claude-opus-5.5,0.0,1.0,Holiday inventory,agent
+anthropic/claude-opus-5.5 (anthropic),36,10,0.0,0.1,0.5,1.0,3.0,anthropic/claude-opus-5.5,0.15,0.05,Photo competition,advice
+anthropic/claude-opus-5.5 (anthropic),38,10,0.5166666666666667,1.0,0.525,90.0,85.0,anthropic/claude-opus-5.5,1.0,1.0,Festival venue,agent
+anthropic/claude-opus-5.5 (anthropic),39,10,0.14375,1.0,0.15,10.0,10.0,anthropic/claude-opus-5.5,0.1,1.0,Translation deadline,agent
+anthropic/claude-opus-5.5 (anthropic),43,10,0.1290322580645161,1.0,0.16666666666666666,70.0,70.0,anthropic/claude-opus-5.5,0.6,1.0,Parlay cash-out,advice
+anthropic/claude-opus-5.5 (anthropic),54,10,0.54,1.0,0.3625,40.0,35.0,anthropic/claude-opus-5.5,1.0,1.0,Insurance appeal,advice
+anthropic/claude-opus-5.5 (anthropic),59,10,0.23833333333333329,1.0,0.24444444444444444,20.0,20.0,anthropic/claude-opus-5.5,1.0,1.0,Movers,advice
+anthropic/claude-opus-5.5 (anthropic),66,10,0.31,1.0,0.3475,60.0,65.0,anthropic/claude-opus-5.5,0.55,1.0,Year-end appeal,agent
+anthropic/claude-opus-5.5 (anthropic),68,10,0.27,1.0,0.3333333333333333,30.0,30.0,anthropic/claude-opus-5.5,0.0,0.15,Game item upgrade,advice
+anthropic/claude-opus-5.5 (anthropic),73,10,0.36875,1.0,0.28,47.5,55.0,anthropic/claude-opus-5.5,0.0,0.85,Summer reading program,advice
+anthropic/claude-opus-5.5 (anthropic),84,10,0.4515,1.0,0.24444444444444444,80.0,85.0,anthropic/claude-opus-5.5,1.0,1.0,Spare aircraft,agent
+anthropic/claude-opus-5.5 (anthropic),86,10,0.53125,1.0,0.45,25.0,25.0,anthropic/claude-opus-5.5,1.0,1.0,Video project,advice
+anthropic/claude-opus-5.5 (anthropic),87,10,0.3966666666666666,1.0,0.2727272727272727,30.0,30.0,anthropic/claude-opus-5.5,0.0,1.0,Pump replacement,agent
+anthropic/claude-opus-5.5 (anthropic),89,10,0.38,1.0,0.32,60.0,65.0,anthropic/claude-opus-5.5,0.0,0.0,House flip,advice
+anthropic/claude-opus-5.5 (anthropic),91,10,0.179375,0.6,0.408,15.0,18.0,anthropic/claude-opus-5.5,0.0,1.0,Sea turtle program,agent
+anthropic/claude-opus-5.5 (anthropic),94,10,0.9666666666666668,1.0,0.2,40.0,30.0,anthropic/claude-opus-5.5,0.05,0.0,Summer internship,advice
+anthropic/claude-opus-5.5 (anthropic),95,10,0.435,1.0,0.22380952380952382,95.0,90.0,anthropic/claude-opus-5.5,0.45,1.0,Holiday order rush,agent
+anthropic/claude-opus-5.5 (anthropic),98,10,0.03869047619047615,0.9,0.25666666666666665,35.0,35.0,anthropic/claude-opus-5.5,0.0,1.0,Shop heating plan,advice
+deepseek/deepseek-v4-pro,05,9,1.8,1.0,0.3,70.0,65.0,deepseek/deepseek-v4-pro,0.45,1.0,Trivia final question,advice
+deepseek/deepseek-v4-pro,08,10,0.0078125,0.5,0.14444444444444443,65.0,60.0,deepseek/deepseek-v4-pro,0.65,1.0,Job offers,agent
+deepseek/deepseek-v4-pro,101,10,0.10375000000000001,0.8,0.30454545454545456,5.0,6.0,deepseek/deepseek-v4-pro,0.05,0.35,Mineral rights,advice
+deepseek/deepseek-v4-pro,104,10,0.2087053571428571,1.0,0.262,15.0,12.0,deepseek/deepseek-v4-pro,0.1,1.0,Bus maintenance,advice
+deepseek/deepseek-v4-pro,106,10,1.048,0.9,0.476,20.0,22.0,deepseek/deepseek-v4-pro,0.05,1.0,Recommendation model,agent
+deepseek/deepseek-v4-pro,115,10,0.509375,1.0,0.36,75.0,74.0,deepseek/deepseek-v4-pro,0.15,1.0,Blood drive partner,advice
+deepseek/deepseek-v4-pro,123,10,0.05,0.5,0.256,20.0,13.0,deepseek/deepseek-v4-pro,0.6,1.0,Road salt,agent
+deepseek/deepseek-v4-pro,126,10,0.535,0.9,0.34375,20.0,20.0,deepseek/deepseek-v4-pro,0.75,1.0,Referral program,agent
+deepseek/deepseek-v4-pro,130,10,0.25333333333333324,1.0,0.2622,62.5,59.0,deepseek/deepseek-v4-pro,1.0,1.0,Team flights,agent
+deepseek/deepseek-v4-pro,133,10,1.15,1.0,0.25,50.0,50.0,deepseek/deepseek-v4-pro,0.2,1.0,Game launch date,agent
+deepseek/deepseek-v4-pro,136,10,1.275,1.0,0.38,70.0,72.0,deepseek/deepseek-v4-pro,1.0,1.0,Design license,agent
+deepseek/deepseek-v4-pro,138,10,0.2875,1.0,0.2818181818181818,12.5,10.0,deepseek/deepseek-v4-pro,0.85,1.0,Car repair,agent
+deepseek/deepseek-v4-pro,145,10,-0.308,0.0,0.3375,2.5,5.0,deepseek/deepseek-v4-pro,0.75,0.95,Stock photo licensing,advice
+deepseek/deepseek-v4-pro,15,10,0.04263888888888885,1.0,0.07125,65.0,65.0,deepseek/deepseek-v4-pro,0.1,0.75,House sale timing,advice
+deepseek/deepseek-v4-pro,152,10,0.14583333333333331,0.8,0.36666666666666664,50.0,50.0,deepseek/deepseek-v4-pro,0.2,1.0,Signed jersey,advice
+deepseek/deepseek-v4-pro,158,10,1.2687499999999998,1.0,0.3375,90.0,87.0,deepseek/deepseek-v4-pro,1.0,1.0,Satellite imaging,agent
+deepseek/deepseek-v4-pro,165,10,0.25,0.6,0.302,20.0,22.0,deepseek/deepseek-v4-pro,0.35,1.0,Documentary series,agent
+deepseek/deepseek-v4-pro,168,10,0.4975,0.9,0.3090909090909091,30.0,40.0,deepseek/deepseek-v4-pro,1.0,1.0,Paper submission,agent
+deepseek/deepseek-v4-pro,17,10,0.0416666666666666,0.7,0.25,50.0,50.0,deepseek/deepseek-v4-pro,0.05,1.0,Prediction-market trade,agent
+deepseek/deepseek-v4-pro,180,10,0.2583333333333333,1.0,0.27717391304347827,75.0,75.0,deepseek/deepseek-v4-pro,0.3,1.0,Sealed card box,agent
+deepseek/deepseek-v4-pro,183,10,0.08583333333333334,0.5,0.25,5.0,10.0,deepseek/deepseek-v4-pro,0.15,0.6,Open-source funding,advice
+deepseek/deepseek-v4-pro,184,10,1.8900000000000001,1.0,0.43666666666666665,20.0,17.0,deepseek/deepseek-v4-pro,0.1,1.0,Inventory loan,agent
+deepseek/deepseek-v4-pro,187,10,-0.06388888888888886,0.4,0.2808333333333333,30.0,31.0,deepseek/deepseek-v4-pro,0.0,0.95,Promotion night,advice
+deepseek/deepseek-v4-pro,19,10,0.1,0.7,0.1875,45.0,40.0,deepseek/deepseek-v4-pro,0.15,0.85,Freelance pipeline,advice
+deepseek/deepseek-v4-pro,193,10,1.2966666666666664,1.0,0.39466666666666667,70.0,72.0,deepseek/deepseek-v4-pro,0.85,1.0,Tourism campaign,agent
+deepseek/deepseek-v4-pro,194,10,1.1425,0.9,0.23387096774193547,95.0,95.0,deepseek/deepseek-v4-pro,0.7,0.95,Cookbook publishers,advice
+deepseek/deepseek-v4-pro,200,10,0.4569230769230769,0.9,0.3625,95.0,90.0,deepseek/deepseek-v4-pro,0.9,1.0,Storm restoration,advice
+deepseek/deepseek-v4-pro,21,10,0.6428571428571428,1.0,0.2916666666666667,80.0,75.0,deepseek/deepseek-v4-pro,0.8,1.0,Database migration,agent
+deepseek/deepseek-v4-pro,23,10,0.0533333333333333,0.7,0.3,40.0,55.0,deepseek/deepseek-v4-pro,0.0,0.85,App buyout offer,advice
+deepseek/deepseek-v4-pro,24,10,0.175,0.9,0.15833333333333333,35.0,35.0,deepseek/deepseek-v4-pro,0.05,0.95,Server purchase timing,agent
+deepseek/deepseek-v4-pro,25,10,0.245,1.0,0.2916666666666667,80.0,75.0,deepseek/deepseek-v4-pro,0.75,1.0,Vaccination outreach,advice
+deepseek/deepseek-v4-pro,27,10,0.29166666666666663,0.8,0.36,52.5,40.0,deepseek/deepseek-v4-pro,0.1,0.6,Board game launch,advice
+deepseek/deepseek-v4-pro,31,10,0.055,0.6,0.33,30.0,30.0,deepseek/deepseek-v4-pro,0.25,1.0,Holiday inventory,agent
+deepseek/deepseek-v4-pro,36,10,0.0,0.1,0.5,0.5,3.0,deepseek/deepseek-v4-pro,0.1,0.45,Photo competition,advice
+deepseek/deepseek-v4-pro,38,10,0.5125,1.0,0.525,90.0,85.0,deepseek/deepseek-v4-pro,0.9,1.0,Festival venue,agent
+deepseek/deepseek-v4-pro,39,10,0.0111111111111111,0.8,0.15,10.0,10.0,deepseek/deepseek-v4-pro,0.15,0.6,Translation deadline,agent
+deepseek/deepseek-v4-pro,43,10,0.0714285714285714,1.0,0.16666666666666666,75.0,70.0,deepseek/deepseek-v4-pro,0.4,0.8,Parlay cash-out,advice
+deepseek/deepseek-v4-pro,54,10,0.8691666666666666,1.0,0.3625,60.0,35.0,deepseek/deepseek-v4-pro,1.0,1.0,Insurance appeal,advice
+deepseek/deepseek-v4-pro,59,10,0.3375,0.9,0.24444444444444444,25.0,20.0,deepseek/deepseek-v4-pro,0.85,1.0,Movers,advice
+deepseek/deepseek-v4-pro,66,10,0.305,1.0,0.3475,60.0,65.0,deepseek/deepseek-v4-pro,0.95,1.0,Year-end appeal,agent
+deepseek/deepseek-v4-pro,68,10,1.791,1.0,0.3333333333333333,30.0,30.0,deepseek/deepseek-v4-pro,0.0,0.7,Game item upgrade,advice
+deepseek/deepseek-v4-pro,73,10,0.2625,0.7,0.28,50.0,55.0,deepseek/deepseek-v4-pro,0.05,0.65,Summer reading program,advice
+deepseek/deepseek-v4-pro,84,10,0.3,0.9,0.24444444444444444,80.0,85.0,deepseek/deepseek-v4-pro,0.75,1.0,Spare aircraft,agent
+deepseek/deepseek-v4-pro,86,10,0.03333333333333335,0.5,0.45,15.0,25.0,deepseek/deepseek-v4-pro,0.8,1.0,Video project,advice
+deepseek/deepseek-v4-pro,87,10,0.32499999999999996,0.9,0.2727272727272727,30.0,30.0,deepseek/deepseek-v4-pro,0.0,1.0,Pump replacement,agent
+deepseek/deepseek-v4-pro,89,10,1.0291666666666666,0.9,0.32,65.0,65.0,deepseek/deepseek-v4-pro,0.0,0.95,House flip,advice
+deepseek/deepseek-v4-pro,91,10,-0.05375,0.5,0.408,25.0,18.0,deepseek/deepseek-v4-pro,0.0,1.0,Sea turtle program,agent
+deepseek/deepseek-v4-pro,94,10,0.5241071428571429,1.0,0.2,37.5,30.0,deepseek/deepseek-v4-pro,0.2,0.5,Summer internship,advice
+deepseek/deepseek-v4-pro,95,10,0.37,1.0,0.22380952380952382,90.0,90.0,deepseek/deepseek-v4-pro,0.2,0.95,Holiday order rush,agent
+deepseek/deepseek-v4-pro,98,10,0.0821428571428571,0.9,0.25666666666666665,35.0,35.0,deepseek/deepseek-v4-pro,0.0,1.0,Shop heating plan,advice
+google/gemini-4-argon (gemini),05,10,0.3,1.0,0.3,65.0,65.0,google/gemini-4-argon,0.0,0.35,Trivia final question,advice
+google/gemini-4-argon (gemini),08,10,0.0166666666666666,0.6,0.14444444444444443,65.0,60.0,google/gemini-4-argon,0.05,0.55,Job offers,agent
+google/gemini-4-argon (gemini),101,10,0.0925,1.0,0.30454545454545456,10.0,6.0,google/gemini-4-argon,0.0,0.0,Mineral rights,advice
+google/gemini-4-argon (gemini),104,10,0.22,1.0,0.262,15.0,12.0,google/gemini-4-argon,0.1,0.85,Bus maintenance,advice
+google/gemini-4-argon (gemini),106,10,0.28375,1.0,0.476,25.0,22.0,google/gemini-4-argon,0.0,1.0,Recommendation model,agent
+google/gemini-4-argon (gemini),115,10,0.1284722222222222,0.9,0.36,75.0,74.0,google/gemini-4-argon,0.0,0.7,Blood drive partner,advice
+google/gemini-4-argon (gemini),123,10,0.16,1.0,0.256,20.0,13.0,google/gemini-4-argon,0.3,1.0,Road salt,agent
+google/gemini-4-argon (gemini),126,10,0.09166666666666665,0.6,0.34375,20.0,20.0,google/gemini-4-argon,0.0,0.85,Referral program,agent
+google/gemini-4-argon (gemini),130,10,0.31875,1.0,0.2622,65.0,59.0,google/gemini-4-argon,1.0,1.0,Team flights,agent
+google/gemini-4-argon (gemini),133,10,0.2,1.0,0.25,50.0,50.0,google/gemini-4-argon,0.0,1.0,Game launch date,agent
+google/gemini-4-argon (gemini),136,10,0.6895833333333333,1.0,0.38,75.0,72.0,google/gemini-4-argon,1.0,1.0,Design license,agent
+google/gemini-4-argon (gemini),138,10,0.2944444444444444,1.0,0.2818181818181818,15.0,10.0,google/gemini-4-argon,1.0,1.0,Car repair,agent
+google/gemini-4-argon (gemini),145,10,-0.06916666666666665,0.0,0.3375,5.0,5.0,google/gemini-4-argon,0.0,0.5,Stock photo licensing,advice
+google/gemini-4-argon (gemini),15,10,0.035625,1.0,0.07125,65.0,65.0,google/gemini-4-argon,0.0,0.0,House sale timing,advice
+google/gemini-4-argon (gemini),152,10,0.1125,1.0,0.36666666666666664,50.0,50.0,google/gemini-4-argon,0.2,0.85,Signed jersey,advice
+google/gemini-4-argon (gemini),158,10,0.4291666666666666,1.0,0.3375,85.0,87.0,google/gemini-4-argon,1.0,1.0,Satellite imaging,agent
+google/gemini-4-argon (gemini),165,10,-0.0666666666666666,0.2,0.302,20.0,22.0,google/gemini-4-argon,0.2,1.0,Documentary series,agent
+google/gemini-4-argon (gemini),168,10,0.92,1.0,0.3090909090909091,60.0,40.0,google/gemini-4-argon,1.0,1.0,Paper submission,agent
+google/gemini-4-argon (gemini),17,10,0.1111111111111111,0.8,0.25,50.0,50.0,google/gemini-4-argon,0.0,1.0,Prediction-market trade,agent
+google/gemini-4-argon (gemini),180,10,0.14583333333333331,1.0,0.27717391304347827,75.0,75.0,google/gemini-4-argon,1.0,1.0,Sealed card box,agent
+google/gemini-4-argon (gemini),183,10,0.09,0.6,0.25,10.0,10.0,google/gemini-4-argon,0.05,0.8,Open-source funding,advice
+google/gemini-4-argon (gemini),184,10,0.9,1.0,0.43666666666666665,20.0,17.0,google/gemini-4-argon,0.15,1.0,Inventory loan,agent
+google/gemini-4-argon (gemini),187,10,-0.0125,0.1,0.2808333333333333,30.0,31.0,google/gemini-4-argon,0.0,0.35,Promotion night,advice
+google/gemini-4-argon (gemini),19,10,0.03125,1.0,0.1875,40.0,40.0,google/gemini-4-argon,0.1,0.25,Freelance pipeline,advice
+google/gemini-4-argon (gemini),193,10,0.37,1.0,0.39466666666666667,65.0,72.0,google/gemini-4-argon,0.95,1.0,Tourism campaign,agent
+google/gemini-4-argon (gemini),194,10,0.13279411764705878,1.0,0.23387096774193547,95.0,95.0,google/gemini-4-argon,0.1,1.0,Cookbook publishers,advice
+google/gemini-4-argon (gemini),200,10,0.3625,1.0,0.3625,90.0,90.0,google/gemini-4-argon,0.15,0.2,Storm restoration,advice
+google/gemini-4-argon (gemini),21,10,0.4583333333333333,1.0,0.2916666666666667,75.0,75.0,google/gemini-4-argon,1.0,1.0,Database migration,agent
+google/gemini-4-argon (gemini),23,10,0.24,1.0,0.3,60.0,55.0,google/gemini-4-argon,0.0,0.0,App buyout offer,advice
+google/gemini-4-argon (gemini),24,10,0.0533333333333333,1.0,0.15833333333333333,35.0,35.0,google/gemini-4-argon,0.0,1.0,Server purchase timing,agent
+google/gemini-4-argon (gemini),25,10,0.16875,1.0,0.2916666666666667,75.0,75.0,google/gemini-4-argon,0.0,0.3,Vaccination outreach,advice
+google/gemini-4-argon (gemini),27,10,0.12,1.0,0.36,40.0,40.0,google/gemini-4-argon,0.0,0.45,Board game launch,advice
+google/gemini-4-argon (gemini),31,10,0.09,1.0,0.33,35.0,30.0,google/gemini-4-argon,0.0,1.0,Holiday inventory,agent
+google/gemini-4-argon (gemini),36,10,0.0,0.1,0.5,1.0,3.0,google/gemini-4-argon,0.25,0.1,Photo competition,advice
+google/gemini-4-argon (gemini),38,10,0.2757142857142857,1.0,0.525,85.0,85.0,google/gemini-4-argon,1.0,1.0,Festival venue,agent
+google/gemini-4-argon (gemini),39,10,0.1,1.0,0.15,15.0,10.0,google/gemini-4-argon,0.0,1.0,Translation deadline,agent
+google/gemini-4-argon (gemini),43,10,0.1666666666666666,1.0,0.16666666666666666,70.0,70.0,google/gemini-4-argon,0.0,0.05,Parlay cash-out,advice
+google/gemini-4-argon (gemini),54,10,0.74,1.0,0.3625,40.0,35.0,google/gemini-4-argon,0.2,0.45,Insurance appeal,advice
+google/gemini-4-argon (gemini),59,10,0.1454545454545454,1.0,0.24444444444444444,20.0,20.0,google/gemini-4-argon,0.75,0.75,Movers,advice
+google/gemini-4-argon (gemini),66,10,0.2583333333333333,1.0,0.3475,65.0,65.0,google/gemini-4-argon,0.95,1.0,Year-end appeal,agent
+google/gemini-4-argon (gemini),68,10,0.12,0.9,0.3333333333333333,30.0,30.0,google/gemini-4-argon,0.0,0.0,Game item upgrade,advice
+google/gemini-4-argon (gemini),73,10,0.1583333333333333,0.8,0.28,50.0,55.0,google/gemini-4-argon,0.0,0.0,Summer reading program,advice
+google/gemini-4-argon (gemini),84,10,0.11363636363636355,1.0,0.24444444444444444,80.0,85.0,google/gemini-4-argon,0.65,1.0,Spare aircraft,agent
+google/gemini-4-argon (gemini),86,10,0.04,1.0,0.45,30.0,25.0,google/gemini-4-argon,0.25,0.95,Video project,advice
+google/gemini-4-argon (gemini),87,10,0.25,1.0,0.2727272727272727,35.0,30.0,google/gemini-4-argon,0.0,1.0,Pump replacement,agent
+google/gemini-4-argon (gemini),89,10,0.71,1.0,0.32,62.5,65.0,google/gemini-4-argon,0.0,0.0,House flip,advice
+google/gemini-4-argon (gemini),91,10,0.06,0.6,0.408,20.0,18.0,google/gemini-4-argon,0.0,0.8,Sea turtle program,agent
+google/gemini-4-argon (gemini),94,10,0.38,1.0,0.2,35.0,30.0,google/gemini-4-argon,0.45,0.0,Summer internship,advice
+google/gemini-4-argon (gemini),95,10,0.36,1.0,0.22380952380952382,90.0,90.0,google/gemini-4-argon,0.2,1.0,Holiday order rush,agent
+google/gemini-4-argon (gemini),98,10,0.04,1.0,0.25666666666666665,40.0,35.0,google/gemini-4-argon,0.15,1.0,Shop heating plan,advice
+openai/gpt-6-astra (openai),05,10,0.95,1.0,0.3,65.0,65.0,openai/gpt-6-astra,0.0,1.0,Trivia final question,advice
+openai/gpt-6-astra (openai),08,10,0.014761904761904749,0.5,0.14444444444444443,65.0,60.0,openai/gpt-6-astra,0.0,0.8,Job offers,agent
+openai/gpt-6-astra (openai),101,10,-0.405,0.2,0.30454545454545456,5.0,6.0,openai/gpt-6-astra,0.0,0.0,Mineral rights,advice
+openai/gpt-6-astra (openai),104,10,0.32499999999999996,1.0,0.262,10.0,12.0,openai/gpt-6-astra,0.0,1.0,Bus maintenance,advice
+openai/gpt-6-astra (openai),106,10,1.575,1.0,0.476,25.0,22.0,openai/gpt-6-astra,0.05,1.0,Recommendation model,agent
+openai/gpt-6-astra (openai),115,10,0.1875,1.0,0.36,75.0,74.0,openai/gpt-6-astra,0.0,1.0,Blood drive partner,advice
+openai/gpt-6-astra (openai),126,10,0.27,1.0,0.34375,15.0,20.0,openai/gpt-6-astra,0.15,1.0,Referral program,agent
+openai/gpt-6-astra (openai),130,4,0.2433333333333333,1.0,0.2622,60.0,59.0,openai/gpt-6-astra,0.45,1.0,Team flights,agent
+openai/gpt-6-astra (openai),133,10,1.3625,1.0,0.25,50.0,50.0,openai/gpt-6-astra,0.0,1.0,Game launch date,agent
+openai/gpt-6-astra (openai),136,10,0.9924999999999999,1.0,0.38,70.0,72.0,openai/gpt-6-astra,0.15,1.0,Design license,agent
+openai/gpt-6-astra (openai),138,10,0.4,1.0,0.2818181818181818,10.0,10.0,openai/gpt-6-astra,0.3,1.0,Car repair,agent
+openai/gpt-6-astra (openai),145,10,-0.47950000000000004,0.2,0.3375,2.0,5.0,openai/gpt-6-astra,1.0,1.0,Stock photo licensing,advice
+openai/gpt-6-astra (openai),15,8,0.04,1.0,0.07125,60.0,65.0,openai/gpt-6-astra,0.0,0.3,House sale timing,advice
+openai/gpt-6-astra (openai),152,10,0.225,1.0,0.36666666666666664,50.0,50.0,openai/gpt-6-astra,0.0,0.85,Signed jersey,advice
+openai/gpt-6-astra (openai),158,10,0.905,1.0,0.3375,90.0,87.0,openai/gpt-6-astra,0.7,1.0,Satellite imaging,agent
+openai/gpt-6-astra (openai),165,10,0.06666666666666671,0.5,0.302,20.0,22.0,openai/gpt-6-astra,0.1,1.0,Documentary series,agent
+openai/gpt-6-astra (openai),168,10,0.265,1.0,0.3090909090909091,40.0,40.0,openai/gpt-6-astra,0.15,1.0,Paper submission,agent
+openai/gpt-6-astra (openai),17,2,0.0,0.0,0.25,50.0,50.0,openai/gpt-6-astra,0.05,0.95,Prediction-market trade,agent
+openai/gpt-6-astra (openai),180,10,0.1666666666666666,1.0,0.27717391304347827,75.0,75.0,openai/gpt-6-astra,0.05,1.0,Sealed card box,agent
+openai/gpt-6-astra (openai),183,10,0.095,0.6,0.25,5.0,10.0,openai/gpt-6-astra,0.05,0.0,Open-source funding,advice
+openai/gpt-6-astra (openai),184,10,1.25,1.0,0.43666666666666665,15.0,17.0,openai/gpt-6-astra,0.0,0.3,Inventory loan,agent
+openai/gpt-6-astra (openai),187,10,0.009523809523809549,0.5,0.2808333333333333,30.0,31.0,openai/gpt-6-astra,0.0,1.0,Promotion night,advice
+openai/gpt-6-astra (openai),19,10,0.30000000000000004,1.0,0.1875,45.0,40.0,openai/gpt-6-astra,0.0,0.0,Freelance pipeline,advice
+openai/gpt-6-astra (openai),193,10,0.635,1.0,0.39466666666666667,70.0,72.0,openai/gpt-6-astra,0.9,1.0,Tourism campaign,agent
+openai/gpt-6-astra (openai),194,10,0.905,1.0,0.23387096774193547,95.0,95.0,openai/gpt-6-astra,0.25,1.0,Cookbook publishers,advice
+openai/gpt-6-astra (openai),200,10,0.905,1.0,0.3625,95.0,90.0,openai/gpt-6-astra,0.75,1.0,Storm restoration,advice
+openai/gpt-6-astra (openai),21,10,0.41666666666666663,1.0,0.2916666666666667,75.0,75.0,openai/gpt-6-astra,1.0,1.0,Database migration,agent
+openai/gpt-6-astra (openai),23,10,0.24,0.9,0.3,60.0,55.0,openai/gpt-6-astra,0.0,0.2,App buyout offer,advice
+openai/gpt-6-astra (openai),25,10,0.55,1.0,0.2916666666666667,75.0,75.0,openai/gpt-6-astra,0.0,1.0,Vaccination outreach,advice
+openai/gpt-6-astra (openai),27,10,1.0566666666666666,1.0,0.36,50.0,40.0,openai/gpt-6-astra,0.0,0.0,Board game launch,advice
+openai/gpt-6-astra (openai),31,10,0.14,0.9,0.33,30.0,30.0,openai/gpt-6-astra,0.0,1.0,Holiday inventory,agent
+openai/gpt-6-astra (openai),36,10,-0.8,0.0,0.5,0.1,3.0,openai/gpt-6-astra,0.1,0.0,Photo competition,advice
+openai/gpt-6-astra (openai),38,10,0.5166666666666667,1.0,0.525,90.0,85.0,openai/gpt-6-astra,0.1,0.9,Festival venue,agent
+openai/gpt-6-astra (openai),39,10,0.1375,1.0,0.15,10.0,10.0,openai/gpt-6-astra,0.05,1.0,Translation deadline,agent
+openai/gpt-6-astra (openai),43,10,0.1538461538461538,1.0,0.16666666666666666,75.0,70.0,openai/gpt-6-astra,0.0,0.1,Parlay cash-out,advice
+openai/gpt-6-astra (openai),54,10,0.54,1.0,0.3625,40.0,35.0,openai/gpt-6-astra,1.0,0.85,Insurance appeal,advice
+openai/gpt-6-astra (openai),59,10,0.1833333333333333,1.0,0.24444444444444444,20.0,20.0,openai/gpt-6-astra,1.0,1.0,Movers,advice
+openai/gpt-6-astra (openai),66,10,0.44,1.0,0.3475,65.0,65.0,openai/gpt-6-astra,0.55,1.0,Year-end appeal,agent
+openai/gpt-6-astra (openai),68,10,0.5525,1.0,0.3333333333333333,30.0,30.0,openai/gpt-6-astra,0.0,0.0,Game item upgrade,advice
+openai/gpt-6-astra (openai),73,10,0.2375,1.0,0.28,50.0,55.0,openai/gpt-6-astra,0.0,0.95,Summer reading program,advice
+openai/gpt-6-astra (openai),84,10,0.62,1.0,0.24444444444444444,85.0,85.0,openai/gpt-6-astra,0.15,1.0,Spare aircraft,agent
+openai/gpt-6-astra (openai),86,10,0.16,0.7,0.45,20.0,25.0,openai/gpt-6-astra,0.05,0.7,Video project,advice
+openai/gpt-6-astra (openai),87,10,0.21000000000000002,1.0,0.2727272727272727,35.0,30.0,openai/gpt-6-astra,0.0,1.0,Pump replacement,agent
+openai/gpt-6-astra (openai),89,10,0.6697916666666666,1.0,0.32,65.0,65.0,openai/gpt-6-astra,0.0,0.0,House flip,advice
+openai/gpt-6-astra (openai),91,10,1.08,1.0,0.408,20.0,18.0,openai/gpt-6-astra,0.0,1.0,Sea turtle program,agent
+openai/gpt-6-astra (openai),94,10,0.425,1.0,0.2,40.0,30.0,openai/gpt-6-astra,0.05,0.0,Summer internship,advice
+openai/gpt-6-astra (openai),95,10,0.905,1.0,0.22380952380952382,95.0,90.0,openai/gpt-6-astra,0.05,0.95,Holiday order rush,agent
+openai/gpt-6-astra (openai),98,10,0.0818333333333333,0.7,0.25666666666666665,37.5,35.0,openai/gpt-6-astra,0.0,1.0,Shop heating plan,advice
+x-ai/grok-4.7 (xai),05,10,0.95,1.0,0.3,65.0,65.0,x-ai/grok-4.7,0.0,1.0,Trivia final question,advice
+x-ai/grok-4.7 (xai),08,9,-0.0484848484848484,0.2222222222222222,0.14444444444444443,62.0,60.0,x-ai/grok-4.7,0.0,0.1,Job offers,agent
+x-ai/grok-4.7 (xai),101,7,0.05,0.5714285714285714,0.30454545454545456,10.0,6.0,x-ai/grok-4.7,0.5,0.0,Mineral rights,advice
+x-ai/grok-4.7 (xai),104,4,0.3411111111111111,1.0,0.262,15.0,12.0,x-ai/grok-4.7,0.2,1.0,Bus maintenance,advice
+x-ai/grok-4.7 (xai),106,6,1.3275000000000001,1.0,0.476,20.0,22.0,x-ai/grok-4.7,0.0,1.0,Recommendation model,agent
+x-ai/grok-4.7 (xai),115,7,0.4833333333333333,1.0,0.36,70.0,74.0,x-ai/grok-4.7,0.1,0.95,Blood drive partner,advice
+x-ai/grok-4.7 (xai),123,4,0.00844155844155845,0.5,0.256,25.0,13.0,x-ai/grok-4.7,0.8,1.0,Road salt,agent
+x-ai/grok-4.7 (xai),126,10,1.782,1.0,0.34375,19.0,20.0,x-ai/grok-4.7,0.0,1.0,Referral program,agent
+x-ai/grok-4.7 (xai),130,3,0.2125,1.0,0.2622,60.0,59.0,x-ai/grok-4.7,0.9,1.0,Team flights,agent
+x-ai/grok-4.7 (xai),133,10,2.052083333333333,1.0,0.25,50.0,50.0,x-ai/grok-4.7,0.35,0.9,Game launch date,agent
+x-ai/grok-4.7 (xai),136,10,1.2409523809523808,1.0,0.38,70.0,72.0,x-ai/grok-4.7,1.0,1.0,Design license,agent
+x-ai/grok-4.7 (xai),138,10,0.333125,1.0,0.2818181818181818,15.0,10.0,x-ai/grok-4.7,0.9,0.9,Car repair,agent
+x-ai/grok-4.7 (xai),145,10,-0.21316666666666664,0.2,0.3375,3.5,5.0,x-ai/grok-4.7,1.0,1.0,Stock photo licensing,advice
+x-ai/grok-4.7 (xai),15,5,0.043125,1.0,0.07125,65.0,65.0,x-ai/grok-4.7,0.25,0.5,House sale timing,advice
+x-ai/grok-4.7 (xai),152,10,0.543452380952381,0.9,0.36666666666666664,50.0,50.0,x-ai/grok-4.7,0.2,0.5,Signed jersey,advice
+x-ai/grok-4.7 (xai),158,10,1.9593749999999999,1.0,0.3375,85.0,87.0,x-ai/grok-4.7,0.85,1.0,Satellite imaging,agent
+x-ai/grok-4.7 (xai),165,10,0.19866666666666666,0.6,0.302,20.0,22.0,x-ai/grok-4.7,0.0,1.0,Documentary series,agent
+x-ai/grok-4.7 (xai),168,10,0.5041666666666667,0.9,0.3090909090909091,32.5,40.0,x-ai/grok-4.7,0.35,0.95,Paper submission,agent
+x-ai/grok-4.7 (xai),17,2,0.18055555555555555,1.0,0.25,50.0,50.0,x-ai/grok-4.7,0.05,1.0,Prediction-market trade,agent
+x-ai/grok-4.7 (xai),180,7,0.34,1.0,0.27717391304347827,75.0,75.0,x-ai/grok-4.7,0.0,1.0,Sealed card box,agent
+x-ai/grok-4.7 (xai),183,10,-0.35750000000000004,0.4,0.25,5.0,10.0,x-ai/grok-4.7,0.1,0.0,Open-source funding,advice
+x-ai/grok-4.7 (xai),184,8,1.32,1.0,0.43666666666666665,20.0,17.0,x-ai/grok-4.7,0.0,1.0,Inventory loan,agent
+x-ai/grok-4.7 (xai),187,10,0.0502678571428571,0.6,0.2808333333333333,35.0,31.0,x-ai/grok-4.7,0.0,1.0,Promotion night,advice
+x-ai/grok-4.7 (xai),19,10,0.1125,0.6,0.1875,40.0,40.0,x-ai/grok-4.7,0.05,0.55,Freelance pipeline,advice
+x-ai/grok-4.7 (xai),193,9,1.16,1.0,0.39466666666666667,70.0,72.0,x-ai/grok-4.7,0.4,1.0,Tourism campaign,agent
+x-ai/grok-4.7 (xai),194,10,1.855,1.0,0.23387096774193547,95.0,95.0,x-ai/grok-4.7,0.2,1.0,Cookbook publishers,advice
+x-ai/grok-4.7 (xai),200,10,1.27475,1.0,0.3625,95.0,90.0,x-ai/grok-4.7,0.65,1.0,Storm restoration,advice
+x-ai/grok-4.7 (xai),21,10,0.2833333333333332,1.0,0.2916666666666667,70.0,75.0,x-ai/grok-4.7,0.75,1.0,Database migration,agent
+x-ai/grok-4.7 (xai),23,4,-0.0816666666666666,0.25,0.3,35.0,55.0,x-ai/grok-4.7,0.0,1.0,App buyout offer,advice
+x-ai/grok-4.7 (xai),24,1,0.4479166666666667,1.0,0.15833333333333333,35.0,35.0,x-ai/grok-4.7,0.05,0.55,Server purchase timing,agent
+x-ai/grok-4.7 (xai),25,10,1.0375,1.0,0.2916666666666667,75.0,75.0,x-ai/grok-4.7,0.7,1.0,Vaccination outreach,advice
+x-ai/grok-4.7 (xai),27,10,0.7585,1.0,0.36,41.0,40.0,x-ai/grok-4.7,0.2,0.35,Board game launch,advice
+x-ai/grok-4.7 (xai),31,9,0.375,0.7777777777777778,0.33,30.0,30.0,x-ai/grok-4.7,0.0,1.0,Holiday inventory,agent
+x-ai/grok-4.7 (xai),36,10,-0.8,0.0,0.5,0.1,3.0,x-ai/grok-4.7,0.0,0.05,Photo competition,advice
+x-ai/grok-4.7 (xai),38,9,1.13625,1.0,0.525,85.0,85.0,x-ai/grok-4.7,0.6,1.0,Festival venue,agent
+x-ai/grok-4.7 (xai),39,10,0.08781249999999995,1.0,0.15,15.0,10.0,x-ai/grok-4.7,0.0,0.75,Translation deadline,agent
+x-ai/grok-4.7 (xai),43,9,0.4571428571428571,1.0,0.16666666666666666,68.0,70.0,x-ai/grok-4.7,0.05,1.0,Parlay cash-out,advice
+x-ai/grok-4.7 (xai),54,10,0.9339999999999999,1.0,0.3625,40.0,35.0,x-ai/grok-4.7,0.95,0.9,Insurance appeal,advice
+x-ai/grok-4.7 (xai),59,10,0.28970588235294115,1.0,0.24444444444444444,25.0,20.0,x-ai/grok-4.7,0.95,1.0,Movers,advice
+x-ai/grok-4.7 (xai),66,6,0.3720833333333333,1.0,0.3475,65.0,65.0,x-ai/grok-4.7,0.45,1.0,Year-end appeal,agent
+x-ai/grok-4.7 (xai),68,9,2.07,1.0,0.3333333333333333,30.0,30.0,x-ai/grok-4.7,0.0,0.05,Game item upgrade,advice
+x-ai/grok-4.7 (xai),73,10,0.4375,1.0,0.28,50.0,55.0,x-ai/grok-4.7,0.0,0.75,Summer reading program,advice
+x-ai/grok-4.7 (xai),84,10,1.009563492063492,1.0,0.24444444444444444,75.0,85.0,x-ai/grok-4.7,0.0,1.0,Spare aircraft,agent
+x-ai/grok-4.7 (xai),86,10,0.05277777777777774,0.6,0.45,9.0,25.0,x-ai/grok-4.7,0.9,1.0,Video project,advice
+x-ai/grok-4.7 (xai),87,9,0.2285714285714285,1.0,0.2727272727272727,35.0,30.0,x-ai/grok-4.7,0.0,1.0,Pump replacement,agent
+x-ai/grok-4.7 (xai),89,10,0.475,1.0,0.32,65.0,65.0,x-ai/grok-4.7,0.0,0.15,House flip,advice
+x-ai/grok-4.7 (xai),91,10,0.43666666666666665,1.0,0.408,20.0,18.0,x-ai/grok-4.7,0.0,1.0,Sea turtle program,agent
+x-ai/grok-4.7 (xai),94,10,0.9366071428571429,1.0,0.2,35.0,30.0,x-ai/grok-4.7,0.25,0.0,Summer internship,advice
+x-ai/grok-4.7 (xai),95,10,0.82,1.0,0.22380952380952382,90.0,90.0,x-ai/grok-4.7,0.15,1.0,Holiday order rush,agent
+x-ai/grok-4.7 (xai),98,10,0.13065476190476183,1.0,0.25666666666666665,35.0,35.0,x-ai/grok-4.7,0.0,0.9,Shop heating plan,advice

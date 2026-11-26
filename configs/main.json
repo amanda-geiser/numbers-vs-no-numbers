@@ -1,0 +1,33 @@
+{
+  "experiment": "main-new",
+  "stimuli": "stimuli/main_200.jsonl",
+  "models": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-6-astra",
+    "google/gemini-4-argon",
+    "x-ai/grok-4.7",
+    "deepseek/deepseek-v4-pro",
+    "qwen/qwen3.8-27b"
+  ],
+  "repeats": 10,
+  "temperature": null,
+  "max_tokens": 4000,
+  "concurrency": 24,
+  "retries": 3,
+  "budget_usd": 20,
+  "price_ceiling": 1.5,
+  "model_options": {
+    "deepseek/deepseek-v4-pro": {
+      "reasoning": {
+        "enabled": true
+      },
+      "max_tokens": 16000
+    },
+    "qwen/qwen3.8-27b": {
+      "reasoning": {
+        "enabled": true
+      },
+      "max_tokens": 16000
+    }
+  }
+}

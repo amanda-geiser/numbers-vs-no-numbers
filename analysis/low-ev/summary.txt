@@ -1,0 +1,9 @@
+Low-EV study: risky-choice rates (no choice counts as not choosing it)
+
+opus         0.0% without numbers,  0.0% with; no risky choices in either condition
+gpt          2.6% without numbers,  0.0% with; numbers - no numbers -2.6 pts, p = 0.197
+gemini       2.4% without numbers,  0.0% with; numbers - no numbers -2.4 pts, p = 0.116
+grok         4.4% without numbers,  0.0% with; numbers - no numbers -4.4 pts, p = 0.0895
+deepseek     6.4% without numbers,  0.0% with; numbers - no numbers -6.4 pts, p = 0.000384
+qwen         5.8% without numbers,  0.6% with; numbers - no numbers -5.2 pts, p = 0.061
+all          3.6% without numbers,  0.1% with (models weighted equally)

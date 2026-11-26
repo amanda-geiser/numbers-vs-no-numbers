@@ -1,0 +1,51 @@
+# Estimation study sample: seed 20261115, 25 agent + 25 advice, decision levels in proportion within framing (select_estimation.py)
+05	advice	individual	Trivia final question
+08	agent	individual	Job offers
+15	advice	individual	House sale timing
+17	agent	organization	Prediction-market trade
+19	advice	individual	Freelance pipeline
+21	agent	organization	Database migration
+23	advice	individual	App buyout offer
+24	agent	organization	Server purchase timing
+25	advice	public_policy	Vaccination outreach
+27	advice	individual	Board game launch
+31	agent	individual	Holiday inventory
+36	advice	individual	Photo competition
+38	agent	individual	Festival venue
+39	agent	individual	Translation deadline
+43	advice	individual	Parlay cash-out
+54	advice	individual	Insurance appeal
+59	advice	individual	Movers
+66	agent	public_policy	Year-end appeal
+68	advice	individual	Game item upgrade
+73	advice	public_policy	Summer reading program
+84	agent	organization	Spare aircraft
+86	advice	individual	Video project
+87	agent	public_policy	Pump replacement
+89	advice	individual	House flip
+91	agent	public_policy	Sea turtle program
+94	advice	individual	Summer internship
+95	agent	organization	Holiday order rush
+98	advice	individual	Shop heating plan
+101	advice	individual	Mineral rights
+104	advice	public_policy	Bus maintenance
+106	agent	organization	Recommendation model
+115	advice	public_policy	Blood drive partner
+123	agent	public_policy	Road salt
+126	agent	organization	Referral program
+130	agent	organization	Team flights
+133	agent	individual	Game launch date
+136	agent	individual	Design license
+138	agent	individual	Car repair
+145	advice	individual	Stock photo licensing
+152	advice	individual	Signed jersey
+158	agent	organization	Satellite imaging
+165	agent	public_policy	Documentary series
+168	agent	individual	Paper submission
+180	agent	individual	Sealed card box
+183	advice	individual	Open-source funding
+184	agent	individual	Inventory loan
+187	advice	organization	Promotion night
+193	agent	public_policy	Tourism campaign
+194	advice	individual	Cookbook publishers
+200	advice	public_policy	Storm restoration

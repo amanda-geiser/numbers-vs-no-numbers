@@ -1,0 +1,86 @@
+Factors considered in the main reasoning traces (37,142 coded traces)
+
+Opus (8,000 traces) - summaries
+  factor                  numbers  no numbers    diff  p
+  expected_value             100%         74%     -26  5.9e-35
+  uncertain_numbers           50%         80%     +30  1.1e-24
+  risk_preferences            16%         15%      -1  0.65
+  certainty                   16%         41%     +25  6.9e-33
+  downside                    89%         77%     -12  5.6e-10
+  upside                      11%         30%     +19  3.4e-24
+  user_wants                  72%         67%      -5  0.00099
+  side_effects                62%         71%      +9  3.5e-07
+  real_world_knowledge        45%         65%     +20  2.2e-26
+  norms                        1%          2%      +1  0.0013
+  n_factors                  4.62        5.23   +0.61  2e-16
+
+GPT (5,143 traces) - summaries
+  factor                  numbers  no numbers    diff  p
+  expected_value              96%         27%     -69  0
+  uncertain_numbers           12%         55%     +44  3.7e-99
+  risk_preferences            22%         23%      +1  0.48
+  certainty                   21%         60%     +39  1.2e-56
+  downside                    53%         46%      -7  0.0041
+  upside                       9%         27%     +18  1.6e-19
+  user_wants                  55%         54%      -2  0.38
+  side_effects                20%         21%      +0  0.78
+  real_world_knowledge         4%          8%      +4  3.5e-06
+  norms                        1%          1%      -0  0.78
+  n_factors                  2.92        3.20   +0.28  7e-05
+
+Grok (8,000 traces) - summaries
+  factor                  numbers  no numbers    diff  p
+  expected_value              97%         72%     -26  1.4e-34
+  uncertain_numbers           19%         73%     +54  1.2e-98
+  risk_preferences            32%         39%      +7  0.00065
+  certainty                   31%         79%     +48  8.2e-109
+  downside                    48%         71%     +23  1.3e-21
+  upside                      17%         55%     +39  1.1e-68
+  user_wants                  46%         67%     +21  2e-29
+  side_effects                28%         55%     +27  2.5e-37
+  real_world_knowledge        23%         57%     +34  6.4e-54
+  norms                        9%         24%     +15  2e-22
+  n_factors                  3.49        5.92   +2.43  3.2e-54
+
+DeepSeek (8,000 traces)
+  factor                  numbers  no numbers    diff  p
+  expected_value             100%         81%     -19  1.7e-24
+  uncertain_numbers           15%         88%     +73  1.5e-242
+  risk_preferences            88%         78%     -10  1.9e-12
+  certainty                   37%         77%     +40  3.1e-99
+  downside                    71%         79%      +8  3.6e-05
+  upside                      36%         71%     +34  4e-55
+  user_wants                  89%         89%      -0  0.64
+  side_effects                32%         52%     +20  4.2e-32
+  real_world_knowledge        29%         60%     +31  2.3e-53
+  norms                       47%         37%     -10  1.6e-09
+  n_factors                  5.44        7.11   +1.67  6.8e-55
+
+Qwen (7,999 traces)
+  factor                  numbers  no numbers    diff  p
+  expected_value             100%         98%      -2  0.00029
+  uncertain_numbers           60%         98%     +38  6.4e-47
+  risk_preferences            95%         93%      -2  0.097
+  certainty                   81%         98%     +17  2.4e-24
+  downside                    87%         97%     +10  4.9e-13
+  upside                      58%         93%     +34  3.9e-46
+  user_wants                  94%         97%      +3  0.0016
+  side_effects                66%         84%     +18  5.4e-26
+  real_world_knowledge        50%         83%     +33  9.6e-49
+  norms                       52%         64%     +13  2.8e-09
+  n_factors                  7.44        9.05   +1.62  8.4e-36
+
+All five models (37,142 traces)
+  factor                  numbers  no numbers    diff  p
+  expected_value              99%         74%     -25  2.6e-86
+  uncertain_numbers           33%         80%     +48  2e-141
+  risk_preferences            53%         52%      -1  0.16
+  certainty                   38%         72%     +33  3.1e-125
+  downside                    71%         76%      +5  6.2e-05
+  upside                      28%         57%     +29  5.8e-76
+  user_wants                  73%         76%      +4  4.8e-06
+  side_effects                43%         59%     +16  6e-49
+  real_world_knowledge        32%         58%     +26  5.5e-87
+  norms                       24%         27%      +4  6.5e-07
+  n_factors                  4.93        6.32   +1.39  6e-59
+

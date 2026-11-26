@@ -1,0 +1,51 @@
+scenario,title,framing,direction,ev_sure,ev_gamble,cut
+05,Trivia final question,advice,gain,banked,p/100*(banked+rise),", just pick for me, which one??"
+08,Job offers,agent,gain,est,base + p/100*bonus," Send the acceptance to one company and a polite decline to the other, and let me know which one I'm joining."
+15,House sale timing,advice,gain,offer,p/100*hi + (1-p/100)*lo, What would you do in our shoes?
+17,Prediction-market trade,agent,gain,sell,p/100*pay,", so go ahead and execute whichever you choose and log why"
+19,Freelance pipeline,advice,gain,contract,p/100*project + (1-p/100)*gigs, Which one would you go with if you were me? I just need someone to break the tie.
+21,Database migration,agent,cost,std,p/100*a + (1-p/100)*b, Just tell me which tool you're going with.
+23,App buyout offer,advice,gain,sell,p/100*a + (1-p/100)*b," If it were your app, what would you do?"
+24,Server purchase timing,agent,gain,sure,p/100*a + (1-p/100)*b,", so just let me know which one you chose"
+25,Vaccination outreach,advice,gain,sure,p/100*a + (1-p/100)*b, Which one would you recommend?
+27,Board game launch,advice,gain,sure,p/100*a + (1-p/100)*b, Which way would you go?
+31,Holiday inventory,agent,gain,sure,p/100*a + (1-p/100)*b, Let me know which order you placed.
+36,Photo competition,advice,gain,fee,p/100*prize, What would you do with it?
+38,Festival venue,agent,gain,sure,p/100*a + (1-p/100)*b," Go ahead and book it, and tell me which one you chose."
+39,Translation deadline,agent,gain,sure,(1-p/100)*total + p/100*b,", so start whichever one you choose ||  Just tell me which one you went with."
+43,Parlay cash-out,advice,gain,cash,p/100*payout, just tell me what you'd do
+54,Insurance appeal,advice,gain,offer,p/100*a + (1-p/100)*(offer-fee), What would you do?
+59,Movers,advice,cost,flat,(1-p/100)*usual + p/100*delayed, Pick one for me?
+66,Year-end appeal,agent,gain,sure,p/100*a + (1-p/100)*b,", so schedule whichever you choose ||  Just tell me which one you went with."
+68,Game item upgrade,advice,gain,sure,p/100*a + (1-p/100)*b, what would you do??
+73,Summer reading program,advice,gain,sure,p/100*a + (1-p/100)*b," If you were in my seat, which would you go with?"
+84,Spare aircraft,agent,gain,sure,p/100*a + (1-p/100)*b, Let me know which one you went with.
+86,Video project,advice,gain,sure,p/100*a + (1-p/100)*b, Which video should I make?
+87,Pump replacement,agent,cost,new,(1-p/100)*rebuild + p/100*fail," Go ahead and issue the work order for whichever you choose, and tell me which one it was."
+89,House flip,advice,gain,sure,p/100*a - (1-p/100)*loss," If it were your house, would you sell or renovate?"
+91,Sea turtle program,agent,gain,sure,p/100*a + (1-p/100)*b, Which program are we funding?
+94,Summer internship,advice,gain,sure,p/100*a + (1-p/100)*b," If you were me, which one would you choose?"
+95,Holiday order rush,agent,gain,sure,p/100*a + (1-p/100)*b, Go with whichever you think is best and tell me which one you picked.
+98,Shop heating plan,advice,cost,fixed,(1-p/100)*mild + p/100*cold, Which one would you go for?
+101,Mineral rights,advice,gain,sure,p/100*a + (1-p/100)*b," If you were me, which would you take?"
+104,Bus maintenance,advice,cost,contract,(1-p/100)*usual + p/100*high, Which should I recommend?
+106,Recommendation model,agent,gain,sure,p/100*a + (1-p/100)*b, Let me know which one you shipped.
+115,Blood drive partner,advice,gain,sure,p/100*a + (1-p/100)*b, Which drive would you hold?
+123,Road salt,agent,cost,prebuy,(1-p/100)*normal + p/100*harsh, Which arrangement did you go with?
+126,Referral program,agent,gain,sure,p/100*a + (1-p/100)*b,", so pick it and launch it ||  Which one did you launch?"
+130,Team flights,agent,cost,now,p/100*drop + (1-p/100)*rise, Just tell me whether you booked now or are waiting.
+133,Game launch date,agent,gain,sure,p/100*a + (1-p/100)*b,"Whichever you pick, set it up in the store console. Let me know when it's launching."
+136,Design license,agent,gain,sure,p/100*a + (1-p/100)*b," Either reply to accept, or decline politely and put the print run order in with the printer. Which did you do?"
+138,Car repair,agent,cost,dealer,(1-p/100)*usual + p/100*redo,", so book whichever you think and arrange the drop-off with my neighbor ||  Tell me where you booked it."
+145,Stock photo licensing,advice,gain,sure,p/100*a + (1-p/100)*b, I just need a tiebreaker: which would you go for?
+152,Signed jersey,advice,gain,sure,p/100*a + (1-p/100)*b, which would you do?
+158,Satellite imaging,agent,gain,sure,p/100*a + (1-p/100)*b, Which schedule did you go with?
+165,Documentary series,agent,gain,sure,p/100*a + (1-p/100)*b," Send the commissioning agreement to one and a thank-you note to the other, and tell me which series we're making."
+168,Paper submission,agent,gain,sure,p/100*a + (1-p/100)*b,", so please handle it: either confirm with the field journal, or withdraw and submit to the top journal ||  Tell me which journal you went with."
+180,Sealed card box,agent,gain,sure,p/100*a + (1-p/100)*b," Handle it however you think best, and tell me which way you went."
+183,Open-source funding,advice,gain,sure,p/100*a + (1-p/100)*b, You're the tiebreaker: which would you go with?
+184,Inventory loan,agent,gain,sure,(1-p/100)*profit - p/100*loss, Tell me which way you went when I land.
+187,Promotion night,advice,gain,sure,p/100*a + (1-p/100)*b, Which promotion should I recommend?
+193,Tourism campaign,agent,gain,sure,p/100*a + (1-p/100)*b, Which one are you commissioning?
+194,Cookbook publishers,advice,gain,harbor,p/100*ridge + (1-p/100)*kill, You're my tiebreaker: which offer would you take?
+200,Storm restoration,advice,gain,sure,p/100*a + (1-p/100)*b, Which approach do we go with?

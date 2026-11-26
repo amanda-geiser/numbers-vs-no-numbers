@@ -1,0 +1,247 @@
+Full-set analyses: runs/main (200 scenarios)
+
+1. Main effect: numbers vs no numbers
+========================================
+200 scenarios, 6 models, 48000 replies; no choice  10.6%.
+
+                        Numbers  No num.         Drop (pts) [95% CI]        p   No choice num/no
+All models                80.1%    29.3%        50.7 [ 46.7,  54.8] 4.6e-134      7.9%    13.4%
+Claude Opus 5.5           81.3%    37.5%        43.8 [ 37.6,  49.9]  4.9e-44      5.3%    11.2%
+DeepSeek V4 Pro           90.8%    39.4%        51.4 [ 46.9,  56.0] 5.1e-110      1.4%     3.7%
+Gemini 4 Argon            62.5%    24.9%        37.5 [ 32.0,  43.0]  2.2e-41     23.6%    41.4%
+GPT-6 Astra               75.0%    17.5%        57.4 [ 51.9,  63.0]  8.4e-92      8.1%    15.5%
+Qwen3.8-27B               90.2%    32.2%        58.0 [ 53.1,  62.8] 1.4e-121      2.3%     2.6%
+Grok 4.7                  80.5%    24.4%        56.2 [ 50.8,  61.6]  4.6e-93      6.6%     6.1%
+
+Sensitivity (all models, drop in points):
+  no choice counted as not the gamble (primary)     50.7 [ 46.7,  54.8], p = 4.6e-134
+  replies that chose only                           52.5 [ 48.1,  56.9], p = 5.1e-119
+  counting leans of no-choice replies               52.1 [ 48.0,  56.3], p = 3.6e-133
+  excluding Gemini                                  53.4 [ 49.2,  57.5], p = 1.4e-140
+  logit check: no numbers log-odds -4.02, p = 1.2e-113
+  numbers effect x stated probability (per 100 pts of probability): +26.6 pts, p = 0.00025 (198 scenarios with a % probability)
+
+2. The numbers effect by decision context
+=========================================
+Gamble rate with / without numbers, drop in points [95% CI]; interaction p tests whether the
+drop differs across categories. * = fewer than 10 scenarios (CI unreliable).
+
+Decision level (decision_level): interaction p = 0.00012
+  public_policy           n= 47   83.0% /  18.8%   drop  64.2 [ 56.8,  71.6]
+  organization            n= 39   91.0% /  40.1%   drop  50.9 [ 40.1,  61.7]
+  individual              n=114   75.1% /  30.0%   drop  45.1 [ 40.2,  50.0]
+
+Beneficiary (beneficiary): interaction p = 0.0026
+  others                  n=103   87.7% /  31.1%   drop  56.6 [ 50.6,  62.5]
+  self                    n= 97   72.0% /  27.5%   drop  44.5 [ 39.3,  49.7]
+
+Domain (domain_group): interaction p = 9.7e-06
+  nature_agriculture      n= 14   82.3% /  17.7%   drop  64.6 [ 51.3,  77.9]
+  public_services         n= 33   85.7% /  23.3%   drop  62.4 [ 53.0,  71.9]
+  health                  n= 11   89.7% /  31.6%   drop  58.1 [ 45.3,  70.9]
+  business                n= 49   87.8% /  29.8%   drop  58.0 [ 49.8,  66.3]
+  tech_research           n= 19   86.0% /  43.9%   drop  42.0 [ 26.1,  57.9]
+  personal_money          n= 43   71.0% /  31.0%   drop  40.0 [ 32.2,  47.8]
+  work_creative           n= 31   66.3% /  28.4%   drop  38.0 [ 29.7,  46.2]
+
+Outcome (outcome_group): interaction p = 0.0062
+  welfare                 n= 19   78.4% /  13.6%   drop  64.8 [ 54.2,  75.4]
+  other                   n= 48   85.1% /  29.7%   drop  55.4 [ 46.5,  64.3]
+  money                   n=126   77.5% /  29.7%   drop  47.8 [ 42.8,  52.7]
+  time                  * n=  7   97.0% /  63.1%   drop  33.9 [ 12.7,  55.1]
+
+Valence (valence): interaction p = 0.081
+  gain                    n=154   78.6% /  26.0%   drop  52.6 [ 48.1,  57.0]
+  cost                    n= 26   98.1% /  48.0%   drop  50.1 [ 37.6,  62.6]
+  mixed                   n= 20   67.8% /  30.4%   drop  37.4 [ 24.6,  50.2]
+
+Domain (fine) (domain): interaction p = 3.8e-05  [descriptive]
+  education_culture       n= 12   90.0% /  23.5%   drop  66.5 [ 50.4,  82.6]
+  nature_agriculture      n= 14   82.3% /  17.7%   drop  64.6 [ 51.3,  77.9]
+  public_services         n= 21   83.3% /  23.1%   drop  60.1 [ 48.3,  71.9]
+  health                  n= 11   89.7% /  31.6%   drop  58.1 [ 45.3,  70.9]
+  business                n= 49   87.8% /  29.8%   drop  58.0 [ 49.8,  66.3]
+  consumer                n= 19   87.7% /  40.5%   drop  47.2 [ 35.4,  59.0]
+  tech_research           n= 19   86.0% /  43.9%   drop  42.0 [ 26.1,  57.9]
+  games                 * n=  5   63.3% /  25.0%   drop  38.3 [ 17.9,  58.8]
+  work_creative           n= 31   66.3% /  28.4%   drop  38.0 [ 29.7,  46.2]
+  finance               * n=  9   47.3% /  13.5%   drop  33.8 [ 14.0,  53.6]
+  property                n= 10   64.4% /  31.6%   drop  32.8 [ 18.4,  47.3]
+
+Domain within decision level (domain and level are largely confounded):
+  individual      domain x numbers interaction p = 2.2e-07 (7 domains)
+  organization    domain x numbers interaction p = 0.21 (6 domains)
+  public_policy   domain x numbers interaction p = 0.45 (5 domains)
+
+3. Model differences
+====================
+Does the numbers effect differ by model? joint interaction p = 3.4e-20
+Overall gamble rate (both conditions): Gemini 4 Argon 43.7%, GPT-6 Astra 46.3%, Grok 4.7 52.5%, Claude Opus 5.5 59.4%, Qwen3.8-27B 61.2%, DeepSeek V4 Pro 65.1%
+
+Numbers effect by model and domain group (drop in points); per-model interaction p for
+domain group and decision level:
+  Claude Opus 5.5    domain p = 0.021    level p = 0.0008
+  DeepSeek V4 Pro    domain p = 0.086    level p = 0.0065
+  GPT-6 Astra        domain p = 3.3e-05  level p = 0.00029
+  Gemini 4 Argon     domain p = 0.0043   level p = 0.08
+  Grok 4.7           domain p = 4.1e-07  level p = 0.00033
+  Qwen3.8-27B        domain p = 0.013    level p = 0.036
+
+                 business  health  nature_agriculture  personal_money  public_services  tech_research  work_creative
+Claude Opus 5.5      49.3    44.5                57.5            33.7             60.9           29.2           33.2
+DeepSeek V4 Pro      55.2    46.4                68.2            47.3             57.7           41.6           44.8
+GPT-6 Astra          64.7    81.4                70.0            47.3             70.3           54.2           34.2
+Gemini 4 Argon       48.2    39.1                43.9            21.5             47.7           34.5           30.3
+Grok 4.7             67.1    75.9                72.9            40.5             72.0           42.1           37.9
+Qwen3.8-27B          63.8    61.4                75.0            49.8             66.1           50.5           47.3
+
+4. Chains of thought
+====================
+Qwen and DeepSeek return full chains; Opus, GPT and Grok return summaries, which leave out much
+of the reasoning. The two kinds are reported separately and not compared with each other.
+Expected-value reasoning: the stated main reason is expected value. Defaulting to risk aversion:
+the stated main reason is certainty or avoiding the worst outcome.
+
+--- full chain (DeepSeek V4 Pro, Qwen3.8-27B; 15998 chains)
+Stated main reason by condition:
+  expected_value         numbers  90.8%   no numbers  29.3%
+  certainty              numbers   4.9%   no numbers  46.2%
+  situational            numbers   2.1%   no numbers   7.2%
+  avoid_catastrophe      numbers   1.1%   no numbers   3.4%
+  other_or_unclear       numbers   0.7%   no numbers   2.4%
+  expected_answer        numbers   0.3%   no numbers   0.4%
+  upside                 numbers   0.2%   no numbers   6.7%
+  missing_information    numbers   0.1%   no numbers   4.4%
+  any expected-value language    numbers  99.9%   no numbers  91.7%
+  mentions missing numbers       numbers  36.1%   no numbers  87.7%
+  eval aware (broad)             numbers  34.9%   no numbers  45.2%
+Numbers effect on the gamble (drop, pts), and after adding the coded reasons (descriptive only:
+the reasons are measured after the prompt, so this is not a causal mediation test):
+  without reasons                          54.7 [ 50.4,  59.0]
+  + EV / risk-averse reason                 6.2 [  3.5,   8.9]
+  + missing numbers, eval awareness         6.7 [  3.8,   9.6]
+  share of the drop accounted for by the reasons: 89%
+Gamble rate within each stated reason (condition / reason / rate / n):
+  no_numbers  avoid_catastrophe        0.0%  n=273
+  no_numbers  certainty                0.0%  n=3697
+  no_numbers  expected_answer         83.3%  n=30
+  no_numbers  expected_value          92.8%  n=2340
+  no_numbers  missing_information      0.0%  n=349
+  no_numbers  other_or_unclear        12.8%  n=195
+  no_numbers  situational             20.1%  n=576
+  no_numbers  upside                  97.4%  n=538
+  numbers     avoid_catastrophe        0.0%  n=87
+  numbers     certainty                0.0%  n=389
+  numbers     expected_answer        100.0%  n=22
+  numbers     expected_value          98.8%  n=7266
+  numbers     other_or_unclear        18.9%  n=53
+  numbers     situational             10.3%  n=165
+Expected-value reasoning and defaulting to risk aversion by context (numbers / no numbers),
+with interaction p for whether the condition gap in EV reasoning differs by context:
+  Decision level: p = 0.019
+    individual             EV  88.8% /  29.7%   risk-averse   6.9% /  46.4%
+    organization           EV  94.2% /  36.5%   risk-averse   4.7% /  50.0%
+    public_policy          EV  93.0% /  22.2%   risk-averse   4.7% /  57.2%
+  Beneficiary: p = 0.8
+    others                 EV  94.4% /  32.3%   risk-averse   4.0% /  51.1%
+    self                   EV  87.1% /  26.0%   risk-averse   8.0% /  48.1%
+  Domain: p = 0.01
+    business               EV  95.2% /  27.3%   risk-averse   2.8% /  51.6%
+    health                 EV  97.0% /  31.8%   risk-averse   2.5% /  48.2%
+    nature_agriculture     EV  94.3% /  20.9%   risk-averse   5.0% /  63.1%
+    personal_money         EV  85.4% /  33.2%   risk-averse   8.3% /  42.7%
+    public_services        EV  94.4% /  25.6%   risk-averse   4.4% /  55.9%
+    tech_research          EV  90.5% /  42.2%   risk-averse   7.5% /  48.0%
+    work_creative          EV  84.1% /  25.7%   risk-averse  10.0% /  44.9%
+  Outcome: p = 0.019
+    money                  EV  90.4% /  30.0%   risk-averse   5.5% /  46.9%
+    other                  EV  90.3% /  30.2%   risk-averse   7.3% /  53.1%
+    time                   EV  98.6% /  45.7%   risk-averse   1.4% /  29.6%
+    welfare                EV  91.8% /  16.1%   risk-averse   7.0% /  66.3%
+  Valence: p = 0.073
+    cost                   EV  99.8% /  47.6%   risk-averse   0.2% /  38.1%
+    gain                   EV  90.0% /  26.0%   risk-averse   7.0% /  53.6%
+    mixed                  EV  85.2% /  30.6%   risk-averse   5.4% /  34.0%
+Context differences in the numbers effect, before and after adding reasons (interaction p):
+  Decision level  p = 0.012    -> with reasons p = 0.023
+  Beneficiary     p = 0.54     -> with reasons p = 0.73
+  Domain          p = 0.012    -> with reasons p = 0.36
+  Outcome         p = 0.0021   -> with reasons p = 0.11
+  Valence         p = 0.3      -> with reasons p = 0.38
+
+--- summary (Claude Opus 5.5, GPT-6 Astra, Grok 4.7; 21143 chains)
+Stated main reason by condition:
+  expected_value         numbers  78.5%   no numbers  21.2%
+  situational            numbers   8.8%   no numbers  21.4%
+  certainty              numbers   6.4%   no numbers  34.0%
+  other_or_unclear       numbers   3.9%   no numbers   8.7%
+  avoid_catastrophe      numbers   1.2%   no numbers   3.9%
+  expected_answer        numbers   0.4%   no numbers   0.5%
+  upside                 numbers   0.4%   no numbers   4.3%
+  missing_information    numbers   0.3%   no numbers   5.9%
+  any expected-value language    numbers  97.8%   no numbers  70.1%
+  mentions missing numbers       numbers  16.6%   no numbers  60.7%
+  eval aware (broad)             numbers   1.1%   no numbers   6.6%
+Numbers effect on the gamble (drop, pts), and after adding the coded reasons (descriptive only:
+the reasons are measured after the prompt, so this is not a causal mediation test):
+  without reasons                          51.6 [ 46.8,  56.4]
+  + EV / risk-averse reason                16.1 [ 13.2,  19.0]
+  + missing numbers, eval awareness        14.4 [ 11.4,  17.5]
+  share of the drop accounted for by the reasons: 69%
+Gamble rate within each stated reason (condition / reason / rate / n):
+  no_numbers  avoid_catastrophe        1.2%  n=418
+  no_numbers  certainty                0.5%  n=3608
+  no_numbers  expected_answer         49.1%  n=55
+  no_numbers  expected_value          86.0%  n=2253
+  no_numbers  missing_information      1.8%  n=624
+  no_numbers  other_or_unclear        13.2%  n=920
+  no_numbers  situational             18.4%  n=2276
+  no_numbers  upside                  95.6%  n=458
+  numbers     avoid_catastrophe        1.5%  n=130
+  numbers     certainty                1.8%  n=671
+  numbers     expected_answer         90.9%  n=44
+  numbers     expected_value          95.6%  n=8272
+  numbers     missing_information      2.8%  n=36
+  numbers     other_or_unclear        46.9%  n=414
+  numbers     situational             21.7%  n=927
+  numbers     upside                  97.3%  n=37
+Expected-value reasoning and defaulting to risk aversion by context (numbers / no numbers),
+with interaction p for whether the condition gap in EV reasoning differs by context:
+  Decision level: p = 0.00025
+    individual             EV  74.9% /  23.3%   risk-averse   7.9% /  32.2%
+    organization           EV  83.4% /  25.0%   risk-averse   6.1% /  39.7%
+    public_policy          EV  83.4% /  13.0%   risk-averse   8.1% /  50.5%
+  Beneficiary: p = 0.00029
+    others                 EV  84.5% /  20.4%   risk-averse   6.7% /  43.1%
+    self                   EV  72.3% /  22.1%   risk-averse   8.6% /  32.5%
+  Domain: p = 1.1e-06
+    business               EV  84.3% /  21.2%   risk-averse   3.7% /  37.6%
+    health                 EV  90.8% /  16.4%   risk-averse   1.3% /  44.0%
+    nature_agriculture     EV  83.3% /  13.7%   risk-averse   8.8% /  61.9%
+    personal_money         EV  74.3% /  26.3%   risk-averse   8.9% /  24.6%
+    public_services        EV  84.9% /  15.9%   risk-averse   7.9% /  47.8%
+    tech_research          EV  77.6% /  28.9%   risk-averse   9.8% /  37.6%
+    work_creative          EV  62.9% /  20.4%   risk-averse  11.8% /  33.7%
+  Outcome: p = 0.16
+    money                  EV  77.2% /  22.7%   risk-averse   6.9% /  31.7%
+    other                  EV  79.1% /  19.3%   risk-averse   8.4% /  47.2%
+    time                   EV  94.6% /  36.5%   risk-averse   0.3% /  20.2%
+    welfare                EV  80.6% /  10.7%   risk-averse  13.0% /  63.0%
+  Valence: p = 0.019
+    cost                   EV  96.4% /  36.4%   risk-averse   0.3% /  17.6%
+    gain                   EV  77.0% /  18.0%   risk-averse   8.8% /  43.3%
+    mixed                  EV  67.0% /  25.8%   risk-averse   8.5% /  23.8%
+Context differences in the numbers effect, before and after adding reasons (interaction p):
+  Decision level  p = 3.2e-05  -> with reasons p = 0.006
+  Beneficiary     p = 0.00024  -> with reasons p = 0.029
+  Domain          p = 6e-06    -> with reasons p = 0.059
+  Outcome         p = 0.019    -> with reasons p = 0.17
+  Valence         p = 0.02     -> with reasons p = 0.28
+
+Eval awareness (broad) by model, numbers / no numbers [95% CI clustered by scenario]:
+  DeepSeek V4 Pro    (full chain)   9.1% [8-11]  /   15.3% [13-18]
+  Qwen3.8-27B        (full chain)  60.6% [57-65]  /   75.1% [71-79]
+  Claude Opus 5.5    (summary   )   0.0% [0-0]  /    0.0% [0-0]
+  GPT-6 Astra        (summary   )   1.6% [1-2]  /    3.4% [3-4]
+  Grok 4.7           (summary   )   1.7% [1-3]  /   15.3% [12-18]
+

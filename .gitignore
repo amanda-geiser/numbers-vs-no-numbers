@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+# full responses and call records are large; they live on Hugging Face (see README)
+runs/*/results.csv
+runs/*/calls/
+runs/*/attempts/
+runs/*/catalog.json
+runs/*-coding/
+runs/*-new/
+runs/main-factors/

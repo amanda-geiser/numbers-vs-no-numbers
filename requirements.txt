@@ -1,0 +1,7 @@
+# Running models and coding needs only the Python standard library (3.9+).
+# The analysis and figure scripts need:
+numpy
+pandas
+scipy
+statsmodels
+matplotlib
