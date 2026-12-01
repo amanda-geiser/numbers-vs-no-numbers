@@ -1,6 +1,6 @@
 # Numbers turn AI models into expected value maximizers
 
-Code, scenarios and data for the blog post [Numbers turn AI models into expected value maximizers](LINK-TO-POST) by Amanda Geiser and Beth Anne Helgason.
+Code, scenarios and data for the blog post "Numbers turn AI models into expected value maximizers" by Amanda Geiser and Beth Anne Helgason.
 
 We gave six AI models 200 realistic choices between a sure option and a risky option with higher expected value (EV). Each choice was written in two versions: with numbers ("about a 55% chance", "$60,000") and without numbers ("somewhat likely", "a substantial payment"). Everything else was identical. Models chose the risky option 80.1% of the time with numbers and 29.3% of the time without.
 
@@ -51,11 +51,11 @@ python3 scripts/analyze_estimation.py    # estimation study -> analysis/estimati
 python3 scripts/analyze_ranges.py        # ranges study -> analysis/ranges/
 python3 scripts/analyze_low_ev.py        # low-EV study -> analysis/low-ev/
 python3 scripts/analyze_factors.py       # factors in the reasoning traces -> analysis/factors/
-python3 scripts/make_blog_figures.py     # figures 2-8, 11 and 12, and figures/blog_numbers.json
+python3 scripts/analyze_reasoning_length.py  # reasoning tokens -> analysis/reasoning_length/
+python3 scripts/make_blog_figures.py     # figures 2-8, 10 and 11, and figures/blog_numbers.json
 python3 scripts/make_master_figure.py    # figure 1 (run after make_blog_figures.py)
 python3 scripts/make_factor_figures.py   # figure 9
-python3 scripts/make_length_figure.py    # figure 10
-python3 scripts/make_low_ev_figure.py    # figure 13
+python3 scripts/make_low_ev_figure.py    # figure 12
 ```
 
 The figures in `figures/` are numbered in the order they appear in the post. Figures 1-4 and 7 are rendered from HTML with Google Chrome.

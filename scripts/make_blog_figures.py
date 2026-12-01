@@ -6,7 +6,7 @@ Reads only coded data in the repo:
   runs/estimation/estimates.csv                                     estimation study (50 scenarios)
   runs/ranges-<model>/choices.csv   ranges study (50 scenarios)
   stimuli/main_200.jsonl, design/Context codes.csv
-Writes figures 2-8 and 11-12 of the post (PNG at 300 dpi; file names in POST_NAMES) and the numbers behind
+Writes figures 2-8, 10 and 11 of the post (PNG at 300 dpi; file names in POST_NAMES) and the numbers behind
 them to figures/blog_numbers.json. The example conversations (figures 2-4 and 7) are rendered from HTML with
 Google Chrome.
 
@@ -167,8 +167,8 @@ POST_NAMES = {"fig0_master": "fig01_overview", "fig1_example_assistant": "fig02_
               "fig1_example_agent": "fig03_example_agent", "fig1_example_user": "fig04_example_user",
               "fig2_main_effect": "fig05_main_effect", "fig3_implied_ev": "fig06_implied_ev",
               "fig5_cot_example": "fig07_reasoning_example", "fig4_ev_mentions": "fig08_ev_mentions",
-              "fig7c_factors_difference": "fig09_factors", "fig8_reasoning_length": "fig10_reasoning_length",
-              "fig4c_main_reason": "fig11_main_reason", "fig6_robustness": "fig12_ranges", "fig9_low_ev": "fig13_low_ev"}
+              "fig7c_factors_difference": "fig09_factors", "fig4c_main_reason": "fig10_main_reason",
+              "fig6_robustness": "fig11_ranges", "fig9_low_ev": "fig12_low_ev"}
 
 
 def save(fig, name):

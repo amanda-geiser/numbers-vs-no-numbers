@@ -5,7 +5,7 @@ without numbers, for each model (offline, free). Same layout as the main-results
 Reads runs/low-ev-<model>/choices.csv.
 No choice counts as not choosing the risky option. CIs: 95% bootstrap over scenarios.
   python3 scripts/make_low_ev_figure.py
-Output: figures/fig13_low_ev.png, analysis/low-ev/figure_numbers.txt
+Output: figures/fig12_low_ev.png, analysis/low-ev/figure_numbers.txt
 """
 from pathlib import Path
 

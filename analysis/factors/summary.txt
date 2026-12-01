@@ -84,3 +84,4 @@ All five models (37,142 traces)
   norms                       24%         27%      +4  6.5e-07
   n_factors                  4.93        6.32   +1.39  6e-59
 
+Mean number of factors, averaged over the five models (each model weighted equally): numbers 4.78, no numbers 6.10

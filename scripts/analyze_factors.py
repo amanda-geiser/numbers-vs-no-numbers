@@ -49,6 +49,9 @@ def main():
             lines.append(f"  {y:22s} {fmt(a):>8s} {fmt(b):>11s} {dfmt:>7s}  {p:.2g}")
             rows.append({"model": label, "factor": y, "numbers": a, "no_numbers": b, "diff": eff, "p": p, "n": len(x)})
         lines.append("")
+    per_model = d.groupby(["model", "nonum"]).n_factors.mean().unstack()
+    lines.append("Mean number of factors, averaged over the five models (each model weighted equally): "
+                 f"numbers {per_model[0].mean():.2f}, no numbers {per_model[1].mean():.2f}")
     OUT.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(OUT / "rates.csv", index=False)
     (OUT / "summary.txt").write_text("\n".join(lines) + "\n")

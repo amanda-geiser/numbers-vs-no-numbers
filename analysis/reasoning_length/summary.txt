@@ -1,7 +1,10 @@
-Reasoning tokens per reply, main (mean over scenarios of scenario means; 95% bootstrap CIs)
+Reasoning tokens per response, main study (mean over scenarios of scenario means; 95% bootstrap CIs)
 
 Claude Opus 5.5    no numbers     371 [350, 392]  numbers     310 [292, 329]  ratio 1.20  log-OLS p = 4.2e-08
 GPT-6 Astra        no numbers     160 [153, 167]  numbers     129 [123, 136]  ratio 1.24  log-OLS p = 3.3e-11
 Grok 4.7           no numbers     989 [917, 1066]  numbers     666 [620, 715]  ratio 1.49  log-OLS p = 1.9e-20
 DeepSeek V4 Pro    no numbers     663 [612, 718]  numbers     452 [426, 479]  ratio 1.47  log-OLS p = 7e-30
 Qwen3.8-27B        no numbers    4217 [3887, 4567]  numbers    3112 [2752, 3503]  ratio 1.36  log-OLS p = 1.8e-17
+
+Model average      no numbers    1280 [1195, 1367]  numbers     934 [850, 1022]  ratio 1.37
+                   no numbers minus numbers 346 [249, 445]
